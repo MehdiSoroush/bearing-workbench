@@ -9,14 +9,15 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'29,692');
- assert.equal(await page.locator('#brandCount').innerText(),'11');
+ assert.equal(await page.locator('#recordCount').innerText(),'33,044');
+ assert.equal(await page.locator('#brandCount').innerText(),'12');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'26');
+ assert.equal(await page.locator('#familyCount').innerText(),'29');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
+  ['ZKL','30202','ZKL Rolling Bearings'],
   ['IKO','NA 4905UU','IKO Needle Roller Bearings'],
   ['IKO','CRBS 508 A UU','IKO Crossed Roller Bearings'],
   ['THK','RB 2508','THK Cross-Roller Ring'],

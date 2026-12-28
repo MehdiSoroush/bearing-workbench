@@ -1,10 +1,11 @@
-# Catalog provenance — v0.7.0
+# Catalog provenance — v0.8.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
+| ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
 | JTEKT / Koyo | 4,135 | BS004EN and six product pages |
 | NACHI | 4,026 | B2100E-4, including two individually sourced records |
 | SKF | 3,911 | SKF Rolling bearings, PUB BU/P1 17000/1 EN, October 2018 |
@@ -15,7 +16,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 29,692 | 26 distinct bearing family labels |
+| Total | 33,044 | 29 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -190,10 +191,18 @@ The reference speed and limiting speed occupy separate fields. The closure footn
 
 Both manufacturers tabulate radial load ratings. Use the manufacturer’s equivalent load procedure for axial loads and overturning moments. The generic life calculation accepts an externally determined equivalent load. It does not resolve applied moments, mounting stiffness or preload. See [THK nominal life and equivalent load](https://tech.thk.com/en/products/pdf/en_a18_010.pdf). All 445 crossed roller records lack a confirmed speed limit and are excluded from default speed screening.
 
+## ZKL
+
+The [ZKL Rolling Bearings catalog](https://www.zkl.cz/getmedia/0c3989ae-e08c-4da0-958b-dab059fe394b/ZKL_ROLLING_BEARINGS.pdf.aspx?ext=.pdf) describes the product range at the end of 2012. Its PDF has 644 pages; SHA-256 `728d91e188a5bdbb1bf54fffef169a9e0c536f04d3d4e2d711d4752de68c40a0`. The two normalized files contain 1,095 ball-bearing and 2,257 roller-bearing records. Each record identifies the printed facing pages and first PDF page. The extraction covers selected radial sections 12.1–12.6 and 12.10, not the complete catalog.
+
+Rows were aligned by table spread and group bore; printed decimal-comma notation was converted to decimal-point notation. Metric tapered rollers use total mounting width T, not ring width or chamfer dimension. Ratings are directly in kN. Tapered and cylindrical bore spherical variants retain the listed designations and the corresponding mass column. Seven implausible mass readings were withheld. Conflicting repeated codes, source designation anomalies and unresolved dimensional conflicts were excluded; no competing brand's ratings were substituted.
+
+Section 6.2.1 describes nominal oil speeds as thermal reference speeds under defined conditions. The 2,761 confirmed oil thermal reference values occupy the reference field; corresponding grease thermal values appear in record notes. All ZKL records lack independently confirmed speed limits and are excluded from default speed screening. Closure-specific speeds are withheld pending interpretation. Split bearings require manufacturer-specific mounting and operating checks. The extracted factual values do not establish current availability or redistribution rights.
+
 ## Source-link examples
 The separate source-linked dataset is recorded in `data/seed.csv` with row-specific public OEM sources, accessed 28 December 2026. Data status: Source-linked. Unknown values remain blank. Two NACHI entries omit speed limits because the lubricant-specific column interpretation has not been confirmed. All listed Timken C1 ratings are for one million revolutions.
 
 Four SKF overlaps (6205, 6305, 22212 E and W 6305) agree on the primary dimensions and C/C0 ratings. The 2018 catalog baseline takes precedence without modification. The alternative values and manufacturer product-page URLs remain available in the seed dataset and application bearing-details panel; the duplicate source observations do not inflate the searchable designation count or create duplicate screening candidates. Mass and family-label differences are not forcibly reconciled across editions.
 
 ## Expansion and use
-The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 11 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
+The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 12 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
