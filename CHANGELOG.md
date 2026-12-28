@@ -1,5 +1,10 @@
 # Version history
 
+## 0.3.0 — NTN catalog expansion
+
+- Added 3,622 NTN designations across six families with page-level catalog references.
+- Preserved the existing 3,936 records and added coverage checks for variant ratings and speed fields.
+
 ## 0.2.0 — Development preview
 
 - Offline browser application and optional Windows launcher.
