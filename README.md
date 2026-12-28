@@ -103,6 +103,8 @@ Imported datasets are processed locally. Browser storage support varies; export 
 
 ## Attribution and data rights
 
-Bearing Workbench is independently implemented. The SKF catalog extraction originates from *Bearing Engineering Studio v1.0*, credited to Ramin Zarei, and SKF *Rolling bearings*, publication 17000/1 EN (2018). The extraction is reproduced with redistribution permission. The original software implementation is not included.
+Bearing Workbench is an independently developed engineering application intended for educational purposes, academic research and engineering training. It is not affiliated with or endorsed by any bearing manufacturer.
 
-Manufacturer names and product designations are used for identification. No affiliation or endorsement is claimed. Catalog data remains subject to applicable third-party rights; additional bulk datasets require separate redistribution authorization. No license to third-party OEM catalog material is implied.
+Manufacturer names, product designations and technical catalog data are used for identification and engineering reference. Third-party catalog data remains subject to applicable intellectual property rights, database rights and manufacturer terms. Its inclusion in this repository does not grant permission to reproduce, redistribute, commercially exploit or incorporate that data into other products.
+
+Users of the application or repository are responsible for obtaining any permissions or licenses required for their intended use, reproduction or redistribution of third-party manufacturer data, and for complying with applicable rights and terms. Rights to use the software do not extend to third-party catalog data. Educational intent does not replace any required authorization.
