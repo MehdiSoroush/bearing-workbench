@@ -1,18 +1,18 @@
-# Catalog provenance — v0.5.0
+# Catalog provenance — v0.6.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
-| SKF | 3,911 | SKF Rolling bearings, PUB BU/P1 17000/1 EN, October 2018; authorized catalog extraction |
+| JTEKT / Koyo | 4,135 | BS004EN and six product pages |
+| NACHI | 4,026 | B2100E-4, including two individually sourced records |
+| SKF | 3,911 | SKF Rolling bearings, PUB BU/P1 17000/1 EN, October 2018 |
 | NTN | 3,627 | NTN 2203E and individual product pages |
 | FAG | 3,062 | Schaeffler HR 1 (2006) and three individual product sheets |
 | NSK | 2,492 | NSK E1103c, E1237d and individual product pages |
+| Timken | 2,234 | Four product catalogs and four product pages |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
-| JTEKT / Koyo | 6 | Individual manufacturer product pages |
-| Timken | 4 | Individual manufacturer product pages |
-| NACHI | 2 | B2100E-4, individual catalog rows |
-| Total | 13,646 | 21 distinct bearing family labels |
+| Total | 24,029 | 22 distinct bearing family labels |
 
 ## SKF original source
 The data extraction originates from Bearing Engineering Studio v1.0, credited to Ramin Zarei, and is redistributed with permission. The original extraction is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -95,10 +95,68 @@ The `page` field identifies the printed page containing the designation. For tab
 
 The catalog reflects its publication date. Confirm current suffixes, ratings and operating limits against the exact product before selection.
 
+## JTEKT / Koyo, NACHI and Timken
+
+The following counts cover the 10,383 records added in version 0.6.0. The twelve existing product records for these brands remain in `data/seed.csv` and take precedence over overlapping catalog entries.
+
+| Family | JTEKT / Koyo | NACHI | Timken |
+|---|---:|---:|---:|
+| Angular contact ball | 313 | 168 | — |
+| Cylindrical roller | 721 | 721 | 190 |
+| Deep groove ball | 915 | 1,112 | 767 |
+| Double row angular contact ball | 110 | 184 | — |
+| Double row cylindrical roller | 102 | 82 | 57 |
+| Double row deep groove ball | 16 | — | — |
+| Full complement cylindrical roller | — | — | 37 |
+| Matched angular contact ball pair | 717 | 498 | — |
+| Self-aligning ball | 128 | 155 | — |
+| Spherical roller | 585 | 625 | 180 |
+| Tapered roller | 252 | 238 | 999 |
+| Tapered roller (metric) | 270 | 241 | — |
+| Total additions | 4,129 | 4,024 | 2,230 |
+
+### JTEKT / Koyo
+
+The two files `data/koyo_ball.csv` and `data/koyo_roller.csv` contain 2,199 ball bearing and 1,930 roller bearing records from [Koyo Ball & Roller Bearings, BS004EN, section B](https://koyo.jtekt.co.jp/en/support/catalog-download/uploads/catbs004en_b.pdf). Page ranges use the printed B series. The [Japanese BS004 catalog](https://koyo.jtekt.co.jp/support/catalog-download/uploads/catbs004ja_b.pdf) served as a second transcription for checking designation, outside diameter, width and basic ratings.
+
+- The open, shielded and sealed deep groove bearing tables distinguish grease speeds for ZZ, 2RU, 2RD and 2RS variants. Oil speeds apply only to the configurations specified in the table.
+- Single and paired angular contact bearings use the machined-cage ratings. The matched pair table gives overall width B1. The single-row cylindrical roller table also specifies a machined cage. The speed fields for these cage-dependent rows remain blank.
+- Single-row tapered roller bearings use the total mounting width T. Where cone and cup numbers are listed separately, a slash joins them in the order inner ring / outer ring.
+
+### NACHI
+
+The file `data/nachi.csv` contains 4,024 records from [NACHI Ball & Roller Bearings, B2100E-4](https://www.nachi.de/media/2014_-04-01_no-b2100e-4_brg_bearings-main-catalogue_bro_en_web.pdf). The printed spread appears in the page field. Additional copies of B2100E-4 hosted by [Tri-State Bearing](https://www.tristate-bearing.com/ASSETS/DOCUMENTS/CMS/EN/BrandsCatalogPdf/Ball%26Roller-Bearings.pdf) and [Ložiska Chomutov](https://loziska-chomutov.cz/wp-content/uploads/2019/10/nachi_ball_roller_bearings_catalogue_b2100e-4_.pdf) provided a second reading of the tables. Copies of the same publication support transcription checks only.
+
+- Load ratings printed in N were divided by 1,000. The inch-series tapered roller tables already give ratings in kN.
+- The cylindrical roller tables share the numerical designation across labeled type columns. Only populated type positions were expanded. The manufacturer-specific series suffix was retained. Single-row cylindrical roller speeds depend on the cage and remain blank.
+- Single and duplex angular contact ratings occupy separate columns. The duplex mounting diagrams identify the complete pair width as 2B. Each pair was checked against its single bearing designation.
+- Grease speeds for NSE and 2NSE contact seals use the corresponding contact seal column. Unresolved lubricant-specific fields remain blank.
+
+### Timken
+
+The file `data/timken.csv` contains 2,230 records. The printed page and catalog title identify the source table.
+
+| Catalog | Printed pages used | Records | Interpretation |
+|---|---:|---:|---|
+| [Deep Groove Ball Bearing Catalog 10857](https://www.timken.com/wp-content/uploads/2022/05/Deep-Groove-Ball-Bearing-Catalog_10857.pdf) | 21–29 | 767 | Base numbers and individual features marked as available |
+| [Tapered Roller Bearing Catalog](https://engineering.timken.com/wp-content/uploads/2025/05/Timken-Tapered-Roller-Bearing-Catalog_2024-05.pdf) | 82–198 | 999 | Single-row TS assemblies, inner and outer ring numbers, overall width T |
+| [Cylindrical Roller Bearing Catalog](https://engineering.timken.com/wp-content/uploads/2023/07/Timken-Cylindrical-Roller-Bearing-Catalog.pdf) | 58–80 | 284 | Single-row ISO, full complement and double-row bearings |
+| [Spherical Roller Bearing Catalog](https://engineering.timken.com/wp-content/uploads/2025/03/Spherical-Roller-Bearing-Catalog_2024-09.pdf) | 56–82 | 180 | Base numbers with the reported cage type in the note |
+
+The deep groove tables identify 464 individual closure or snap-ring variants in this extraction. Each suffix corresponds to a marked feature on its own row. Combinations of feature columns were excluded. Open-bearing speeds were withheld for those variants. Confirm availability and the full ordering specification with Timken.
+
+The tapered roller tables report C1 in N for one million revolutions. The database uses C1 divided by 1,000. C90 and Ca90 use a different rating basis and are excluded from the life input. Conversion checks compared metric dimensions with the inch columns and load ratings with the corresponding lbf columns. The cylindrical roller tables put static C0 before dynamic C1. The application stores each value by its rating type. Thermal speed ratings remain separate from permissible operating limits. Spherical roller entries use the explicit limiting speed where available.
+
+### Acceptance checks
+
+The extraction excluded unresolved duplicate identities, conflicting readings and implausible dimensions. For the new Koyo and NACHI rows, the review compared the principal dimensions with another manufacturer's corresponding series or ring pair. Catalog loads were taken from the named manufacturer. The review did not transfer another manufacturer's ratings or establish interchangeability. Unconfirmed optional values remain blank.
+
+Of the new records, 5,660 have a limiting speed or at least one lubricant-specific speed. The other 4,723 are available for lookup and comparison. Default screening requires an applicable speed limit for the selected mode.
+
 ## Source-link examples
 The separate source-linked dataset is recorded in `data/seed.csv` with row-specific public OEM sources, accessed 28 December 2026. Data status: Source-linked. Unknown values remain blank. Two NACHI entries omit speed limits because the lubricant-specific column interpretation has not been confirmed. All listed Timken C1 ratings are for one million revolutions.
 
 Four SKF overlaps (6205, 6305, 22212 E and W 6305) agree on the primary dimensions and C/C0 ratings. The 2018 catalog baseline takes precedence without modification. The alternative values and manufacturer product-page URLs remain available in the seed dataset and application bearing-details panel; the duplicate source observations do not inflate the searchable designation count or create duplicate screening candidates. Mass and family-label differences are not forcibly reconciled across editions.
 
 ## Expansion and use
-The authorized SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage of NTN, NSK, FAG and INA is partial. JTEKT / Koyo, Timken and NACHI have selected product records. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
+The authorized SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all eight manufacturers. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.

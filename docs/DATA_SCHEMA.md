@@ -18,6 +18,8 @@ Required columns:
 
 Optional: Pu (fatigue load limit, kN), reference, limiting, grease, oil (rpm), mass (kg), url (HTTP(S)), page, pdf_page, note, status. Do not treat blank as zero. Reference speed is not a limit. Grease and oil speed limits are kept separate; generic catalog limiting speed is used when the chosen lubricant-specific field is absent. A generic limit does not certify performance in that lubrication condition.
 
+A matched angular contact ball pair is a single catalog entry. Its code retains the DB, DF or DT arrangement, B is the total mounting width and C and C0 apply to the pair. For separately numbered tapered roller components, the designation joins the inner and outer ring numbers with a slash. Preserve leading zeros when importing codes into spreadsheets.
+
 For combined INA NKIA and NKIB assemblies, C, C0 and Pu refer to the radial component. The note records the axial component ratings, fatigue load limit and load direction. Mixed families remain available for dimensional comparison and CSV export.
 
 For CSV without brand, select the manufacturer in the application. The legacy input is compatible with the legacy SKF catalog.csv (fields code,family,d,D,B,C,C0,Pu,reference,limiting,mass,page,source,pdf_page). The full authorized SKF CSV is bundled unchanged; the builder maps it into the multi-brand schema and adds manufacturer source URLs using the retained PDF page indices.

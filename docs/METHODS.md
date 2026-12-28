@@ -19,6 +19,8 @@ Searches the local records with matching bore and mounting envelope, basic life,
 
 A single life exponent applies only to a family identified as either ball or roller. A combined INA NKIA or NKIB assembly has a radial needle roller component (p = 10/3) and an axial ball component (p = 3). The application excludes such assemblies from automatic life transfer and candidate screening. Assess each component with the corresponding rating and equivalent load. The catalog detail and dimensional comparison retain the axial data in the record note.
 
+For a matched angular contact pair, calculate equivalent loads for the complete arrangement using manufacturer data for DB (back-to-back), DF (face-to-face) or DT (tandem). The catalog already provides the pair ratings and overall mounting width. Applying a second multiplier to the dynamic rating or width would double-count the pair.
+
 ## References
 - ISO 281, Rolling bearings — Dynamic load ratings and rating life.
 - ISO 76, Rolling bearings — Static load ratings.

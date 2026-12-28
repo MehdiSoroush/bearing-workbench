@@ -34,21 +34,24 @@ test('authorized SKF source dataset has exact row count, unique identities and v
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,13646);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,13646);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,24029);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,24029);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,13621);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
- assert.equal(new Set(rows.map(r=>r.family)).size,21);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,24004);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ assert.equal(new Set(rows.map(r=>r.family)).size,22);
+ const counts={};
+ for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,13646);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,24029);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -195,4 +198,113 @@ test('HR 1 mass exclusions remain explicit and plausible values survive normaliz
   const envelopeKg=Math.PI/4*(r.D**2-r.d**2)*r.B*7.85e-6;
   assert.ok(r.mass<=envelopeKg,r.code);
  }
+});
+
+const expansionFiles=[
+ ['koyo_ball','JTEKT / Koyo',2199],
+ ['koyo_roller','JTEKT / Koyo',1930],
+ ['nachi','NACHI',4024],
+ ['timken','Timken',2230]
+];
+const batches=expansionFiles.map(([file,brand,count])=>{
+ const text=fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8');
+ return {file,brand,count,rows:C.parseCSV(text)};
+});
+const expansion=batches.flatMap(b=>b.rows.map(r=>C.validate(r,'',r.status)));
+const byPart=new Map(expansion.map(r=>[C.key(r),r]));
+function part(brand,code){
+ const r=byPart.get(C.key({brand,code}));
+ assert.ok(r,brand+' '+code);
+ return r;
+}
+test('Koyo, NACHI and Timken catalog identities, page references and source status',()=>{
+ assert.equal(byPart.size,10383);
+ assert.equal(C.merge(seed.records,[],expansion).skipped,0);
+ for(const {file,brand,count,rows} of batches){
+  assert.equal(rows.length,count,file);
+  for(const r of rows){
+   assert.equal(r.brand,brand);
+   assert.equal(r.status,'Catalog-derived');
+   assert.ok(r.source && r.url.startsWith('https://'));
+   if(file.startsWith('koyo')){
+    assert.equal(r.family.includes('ball'),file==='koyo_ball');
+    assert.match(r.page,/^B \d+–\d+$/);
+    assert.ok(r.url.endsWith('/catbs004en_b.pdf'));
+   }else if(file==='nachi'){
+    assert.match(r.page,/^\d+–\d+$/);
+    assert.equal(r.source,'NACHI B2100E-4');
+   }else assert.match(r.page,/^\d+$/);
+  }
+ }
+});
+test('Timken ring pairs retain assembly width T and the one-million-revolution rating',()=>{
+ const ts=expansion.filter(r=>r.brand==='Timken' && r.family==='Tapered roller');
+ assert.equal(ts.length,999);
+ for(const r of ts){
+  assert.match(r.code,/^[A-Z0-9-]+\/[A-Z0-9-]+$/);
+  assert.match(r.note,/C1/);
+  assert.equal(B.speedLimit(r,'oil'),null);
+ }
+ const r=part('Timken','09067/09195');
+ assert.deepEqual([r.d,r.D,r.B,r.C,r.C0],[19.05,49.225,18.034,42.8,40.5]);
+ const wider=part('Timken','09078/09195');
+ assert.deepEqual([wider.d,wider.D,wider.B,wider.C,wider.C0],[19.05,49.225,19.845,42.8,40.5]);
+ const other=part('Timken','A2037/A2126');
+ assert.deepEqual([other.d,other.D,other.B,other.C,other.C0],[9.525,31.991,10.008,10.8,9.23]);
+});
+test('Timken C0 and C1 columns are mapped by rating type and thermal speeds remain separate',()=>{
+ for(const [code,c,c0] of [['NU219EMA',248,271],['NU2319EMA',525,593],['NNU4930MAW33',374,668],['NCF2922V',146,223]]){
+  const r=part('Timken',code);
+  assert.deepEqual([r.C,r.C0,r.limiting,r.grease,r.oil],[c,c0,null,null,null],code);
+ }
+ const r=part('Timken','22205');
+ assert.deepEqual([r.C,r.C0,r.limiting,r.grease,r.oil],[50.6,43.1,17220,null,null]);
+});
+test('Shield, non-contact and contact seal speeds use the specified manufacturer column',()=>{
+ for(const [brand,code,grease,oil] of [
+  ['JTEKT / Koyo','6205 ZZ',13000,null],['JTEKT / Koyo','6205 2RD',12000,null],
+  ['JTEKT / Koyo','6205 2RS',8400,null],['NACHI','6205',13000,16000],
+  ['NACHI','6205-2NSE',9000,null],['Timken','6205-ZZ',null,null]
+ ]){
+  const r=part(brand,code);
+  assert.deepEqual([r.grease,r.oil],[grease,oil],code);
+ }
+ const v={d:25,maxD:52,maxB:15,P:1,P0:1,rpm:10000,target:1,safety:1,mode:'grease'};
+ const candidates=['6205 ZZ','6205 2RS'].map(s=>part('JTEKT / Koyo',s));
+ assert.deepEqual(B.screen(candidates,v).map(x=>x.r.code),['6205 ZZ']);
+ assert.equal(B.screen(candidates,{...v,mode:'oil'}).length,0);
+});
+test('NACHI and Koyo variants preserve manufacturer-specific ratings and mounting dimensions',()=>{
+ for(const [brand,code,d,D,width,c,c0] of [
+  ['NACHI','NU205',25,52,15,17.7,15.7],['NACHI','NU205EG',25,52,15,29.3,27.7],
+  ['NACHI','H-E30205J',25,52,16.25,31.5,33.7],['NACHI','H-11590/H-11520',15.875,42.863,14.288,17.8,17.7],
+  ['NACHI','22205EX',25,52,18,63,48],['JTEKT / Koyo','22205RZ',25,52,18,56.8,48.1],
+  ['JTEKT / Koyo','NU205R',25,52,15,36.7,27.7],['JTEKT / Koyo','30205JR',25,52,16.25,39.3,33.7]
+ ]){
+  const r=part(brand,code);
+  assert.deepEqual([r.d,r.D,r.B,r.C,r.C0],[d,D,width,c,c0],code);
+ }
+});
+test('Matched DB, DF and DT records use complete pair dimensions and ratings',()=>{
+ const pairs=expansion.filter(r=>r.family==='Matched angular contact ball pair');
+ assert.equal(pairs.length,1215);
+ for(const r of pairs){
+  assert.match(r.code,/D[BFT]$/);
+  const single=part(r.brand,r.code.slice(0,-2));
+  assert.equal(single.family,'Angular contact ball');
+  assert.deepEqual([r.d,r.D,r.B],[single.d,single.D,2*single.B],r.code);
+  assert.ok(r.C>single.C && r.C0>single.C0);
+ }
+ for(const [brand,c,c0] of [['JTEKT / Koyo',31.2,19],['NACHI',26.3,20.5]]){
+  const r=part(brand,'7205DB');
+  assert.deepEqual([r.B,r.C,r.C0],[30,c,c0]);
+ }
+});
+test('Catalog expansion respects speed classifications and the solid annulus mass check',()=>{
+ for(const r of expansion){
+  if(r.mass!==null)assert.ok(r.mass<=Math.PI/4*(r.D**2-r.d**2)*r.B*7.85e-6,r.code);
+  if(r.grease && r.oil)assert.ok(r.grease<=r.oil,r.code);
+  if(r.family==='Cylindrical roller')assert.deepEqual([r.limiting,r.grease,r.oil],[null,null,null]);
+ }
+ assert.equal(expansion.filter(r=>r.limiting || r.grease || r.oil).length,5660);
 });

@@ -1,5 +1,12 @@
 # Version history
 
+## 0.6.0 — JTEKT / Koyo, NACHI and Timken catalogs
+
+- Added 4,129 JTEKT / Koyo, 4,024 NACHI and 2,230 Timken records. The catalog now contains 24,029 unique manufacturer and designation combinations.
+- Added 1,215 matched angular contact pairs with assembly widths and pair ratings.
+- Preserved the original 13,646 records and four alternate SKF sources.
+- Extended verification to cover Timken C1 ratings, tapered ring combinations, seal-specific speed limits and transfer of catalog ratings into the life calculation.
+
 ## 0.5.0 — FAG and INA catalog expansion
 
 - Added 3,059 FAG and 541 INA designations from Schaeffler HR 1 (2006). The catalog now covers 13,646 designations across eight brands and 21 family labels.
