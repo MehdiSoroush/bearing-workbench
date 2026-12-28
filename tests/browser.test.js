@@ -9,11 +9,29 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'13,646');
+ assert.equal(await page.locator('#recordCount').innerText(),'24,029');
  assert.equal(await page.locator('#brandCount').innerText(),'8');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'21');
+ assert.equal(await page.locator('#familyCount').innerText(),'22');
+ for(const [brand,code,source] of [
+  ['JTEKT / Koyo','6205 2RS','BS004EN'],
+  ['NACHI','7205DB','B2100E-4'],
+  ['Timken','09067/09195','Timken Tapered Roller Bearing Catalog'],
+  ['Timken','NU219EMA','Timken Cylindrical Roller Bearing Catalog']
+ ]){
+  await page.locator('#brandFilter').selectOption(brand);
+  await page.locator('#search').fill(code);
+  await page.locator('#catalogRows').getByRole('button',{name:code,exact:true}).click();
+  assert.ok((await page.locator('#detail').innerText()).includes(source));
+  if(code==='NU219EMA'){
+   await page.locator('#toLife').click();
+   assert.equal(await page.locator('#l_type').inputValue(),'roller');
+   assert.equal(await page.locator('#l_C').inputValue(),'248');
+   assert.equal(await page.locator('#l_C0').inputValue(),'271');
+   await page.locator('[data-view="catalog"]').click();
+  }
+ }
  const mixed='Combined needle roller / angular contact ball';
  assert.ok((await page.locator('#familyFilter option').allTextContents()).includes(mixed));
  assert.ok(!(await page.locator('#s_family option').allTextContents()).includes(mixed));
