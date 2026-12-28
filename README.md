@@ -1,2 +1,97 @@
-# bearing-workbench
-Multi-manufacturer bearing engineering, selection, reliability, and condition monitoring software.
+# Bearing Workbench
+
+**Mehdi Soroush** | Rotating equipment engineering
+
+Bearing Workbench is a portable engineering application for multi-manufacturer rolling-bearing selection, catalog analysis, fatigue-rating calculations and condition-monitoring support. The application runs locally without a server or runtime dependencies beyond a web browser.
+
+![CI](https://github.com/MehdiSoroush/bearing-workbench/actions/workflows/ci.yml/badge.svg)
+
+## Engineering modules
+
+| Module | Capabilities |
+|---|---|
+| Catalog | Search by designation, manufacturer, family and dimensions; inspect ratings, speed limits and source references |
+| Dimensional comparison | Identify bearings with identical boundary dimensions across manufacturers |
+| Rating life | Basic and factor-modified life, equivalent loads, required ratings, static safety and life sensitivity |
+| Variable duty | Revolution-weighted equivalent load, mean speed and peak static load |
+| Selection | Screen by mounting envelope, basic life, static safety and applicable speed limits |
+| Diagnostics | Ideal rolling-element defect frequencies, harmonics and CSV export |
+| Lubrication | Viscosity ratio and side-fed grease replenishment estimate |
+| Data management | Validated local CSV import, deduplication, filtered CSV export and print/PDF |
+
+## Catalog coverage
+
+The initial dataset comprises **3,936 unique bearing designations**, across eight manufacturers and 14 bearing family labels.
+
+| Manufacturer | Records |
+|---|---:|
+| SKF | 3,911 |
+| JTEKT / Koyo | 6 |
+| NTN | 5 |
+| NSK | 4 |
+| Timken | 4 |
+| FAG | 3 |
+| NACHI | 2 |
+| INA | 1 |
+
+The SKF baseline retains the original catalog extraction (2018 edition) in full. Additional manufacturers have limited representative coverage rather than comprehensive catalogs. Four overlapping SKF product-page records are retained as alternate source observations, not duplicate selection candidates.
+
+Each bundled record carries source information. See [catalog provenance](docs/CATALOG_PROVENANCE.md) and [data schema](docs/DATA_SCHEMA.md) for edition control, attribution, units and import requirements.
+
+## Build and run
+
+Requirements: Python 3.10+ for artifact generation; a current Chrome, Edge or Firefox browser for execution. The portable application requires no internet connection, account or installation.
+
+```bash
+git clone https://github.com/MehdiSoroush/bearing-workbench.git
+cd bearing-workbench
+python build.py
+```
+
+Open `dist/BearingWorkbench.html` in a browser. On Windows, `Open Bearing Workbench.cmd` opens the generated application. The normalized catalog is also generated as `dist/catalog.csv`.
+
+An optional Windows executable embeds the application and opens it in the default browser. Build with Go 1.22 or later:
+
+```powershell
+python build.py
+cd launcher
+go build -trimpath -o ../dist/BearingWorkbench.exe .
+```
+
+## Verification
+
+Node.js 22+ is recommended for the automated calculation and catalog tests.
+
+```bash
+node --test tests/engine.test.js
+```
+
+Browser smoke tests require Playwright and Chromium:
+
+```bash
+npm install --no-save playwright@1.62.1
+npx playwright install chromium
+node tests/browser.test.js
+```
+
+The CI workflow runs the automated tests and builds the Windows executable. Generated artifacts are excluded from source control. See [validation](docs/VALIDATION.md) for the verification scope.
+
+## Technical documentation
+
+- [Calculation methods and applicability](docs/METHODS.md)
+- [Catalog provenance](docs/CATALOG_PROVENANCE.md)
+- [Catalog schema and data governance](docs/DATA_SCHEMA.md)
+- [Validation](docs/VALIDATION.md)
+- [Version history](CHANGELOG.md)
+
+## Engineering limitations
+
+Bearing Workbench is a preliminary engineering and comparative analysis tool, not certified selection software. Dimensional equivalence does not establish interchangeability. Selection requires independent verification of manufacturer-specific ratings, equivalent loads, speed limits, fits, clearance, tolerances, arrangement, lubrication, temperature and operating conditions.
+
+Imported datasets are processed locally. Browser storage support varies; export important imported records for backup.
+
+## Attribution and data rights
+
+Bearing Workbench is independently implemented. The SKF catalog extraction originates from *Bearing Engineering Studio v1.0*, credited to Ramin Zarei, and SKF *Rolling bearings*, publication 17000/1 EN (2018). The extraction is reproduced with redistribution permission. The original software implementation is not included.
+
+Manufacturer names and product designations are used for identification. No affiliation or endorsement is claimed. Catalog data remains subject to applicable third-party rights; additional bulk datasets require separate redistribution authorization. No license to third-party OEM catalog material is implied.

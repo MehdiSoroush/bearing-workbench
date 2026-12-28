@@ -1,0 +1,35 @@
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const C=require('../src/catalog');const fs=require('node:fs');
+(async()=>{
+ const b=await chromium.launch({headless:true,args:['--no-sandbox']});
+ try{
+ const page=await b.newPage({viewport:{width:1440,height:1000}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
+ assert.equal(await page.locator('#recordCount').innerText(),'3,936');
+ assert.equal(await page.locator('#brandCount').innerText(),'8');
+ const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
+ const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
+ await page.locator('#brandFilter').selectOption('SKF');
+ await page.locator('#search').fill('6205');
+ await page.locator('#catalogRows').getByRole('button',{name:'6205',exact:true}).click();
+ assert.match(await page.locator('#detail').innerText(),/Alternate manufacturer product record/);
+ await page.locator('#toCompare').click();assert.match(await page.locator('#compareOut').innerText(),new RegExp(matches+' exact boundary matches'));
+ await page.locator('[data-view="catalog"]').click();await page.locator('#toLife').click();await page.locator('#lifeForm button').click();assert.match(await page.locator('#lifeOut').innerText(),/Basic rating life/);
+ await page.locator('[data-view="duty"]').click();await page.locator('#runDuty').click();assert.match(await page.locator('#dutyOut').innerText(),/Equivalent dynamic load/);
+ await page.locator('[data-view="selection"]').click();await page.locator('#screenForm button').click();assert.match(await page.locator('#screenOut').innerText(),/screening matches/);
+ await page.locator('[data-view="diagnostics"]').click();await page.locator('#freqForm button').click();assert.match(await page.locator('#freqOut').innerText(),/BPFO/);
+ assert.equal(await page.locator('#exportFreq').isEnabled(),true);
+ await page.locator('[data-view="lube"]').click();await page.locator('#lubeForm button').click();assert.match(await page.locator('#lubeOut').innerText(),/3.9/);
+ await page.locator('[data-view="data"]').click();
+ await page.locator('#file').setInputFiles({name:'sample.csv',mimeType:'text/csv',buffer:Buffer.from('brand,code,family,d,D,B,C,C0,source\nTest,ABC,Deep groove ball,25,52,15,15,8,Test fixture\n')});
+ await page.locator('#confirmImport').check();await page.locator('#import').click();
+ await page.locator('#importOut').getByText(/1 imported/).waitFor();
+ await page.locator('[data-view="catalog"]').click();await page.locator('#brandFilter').selectOption('');await page.locator('#search').fill('ABC');assert.match(await page.locator('#catalogRows').innerText(),/ABC/);
+ assert.deepEqual(errors,[]);
+ console.log('Browser smoke test passed.');
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exit(1)});

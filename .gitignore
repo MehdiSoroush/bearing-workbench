@@ -1,0 +1,10 @@
+dist/
+launcher/BearingWorkbench.html
+node_modules/
+package-lock.json
+__pycache__/
+*.exe
+*.zip
+*.png
+*.csv.local
+private/
