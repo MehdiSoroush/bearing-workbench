@@ -34,14 +34,21 @@ test('authorized SKF source dataset has exact row count, unique identities and v
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,10046);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,10046);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,13646);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,13646);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,10021);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,13621);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ assert.equal(new Set(rows.map(r=>r.family)).size,21);
+ const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
+ for(const file of ['hr1','ntn','nsk']){
+  const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
+  for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
+ }
+ for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,10046);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,13646);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -116,5 +123,76 @@ test('NSK EM configurations share the tabulated dimensions and ratings',()=>{
    const other=nskByCode.get(prefix+r.code.slice(2));
    for(const k of ['d','D','B','C','C0','grease','oil']) assert.equal(other[k],r[k]);
   }
+ }
+});
+
+const hr1Raw=fs.readFileSync(require('path').join(root,'data/hr1.csv'),'utf8');
+const hr1=C.importCSV(hr1Raw,'');
+const hr1ByCode=new Map(hr1.records.map(r=>[r.code,r]));
+test('Schaeffler HR 1 coverage, edition, printed pages and source volumes',()=>{
+ assert.deepEqual(hr1.errors,[]);
+ const counts={};
+ for(const r of C.parseCSV(hr1Raw)){
+  assert.equal(r.source,'Schaeffler HR 1 (2006)');
+  assert.equal(r.status,'Catalog-derived');
+  assert.match(r.page,/^\d+$/);
+  const page=Number(r.page);
+  if(page>=196&&page<=494)assert.ok(r.url.endsWith('/INA%20Roller%20Bearings.pdf'));
+  else{
+   assert.ok(page>=502&&page<=688);
+   assert.ok(r.url.endsWith('/obsshij-katalog-ina-chast-2.pdf'));
+  }
+  counts[r.brand]=(counts[r.brand]||0)+1;
+ }
+ assert.deepEqual(counts,{FAG:3059,INA:541});
+ assert.equal(new Set(hr1.records.map(r=>r.family)).size,17);
+ assert.equal(C.merge(seed.records,[],hr1.records).skipped,0);
+});
+test('HR 1 ball, roller and needle examples retain mounting widths and load ratings',()=>{
+ for(const [code,d,D,B,C,C0,page] of [
+  ['6205',25,52,15,14,7.8,202],['6205-2RSR',25,52,15,14,7.8,202],
+  ['B71900-C-T-P4S',10,22,6,3,1.53,280],['NU205-E-TVP2',25,52,15,34.5,27.5,366],
+  ['30205-A',25,52,16.25,32,34.5,476],['22205-E1',25,52,18,48,42.5,522],
+  ['NKI5/16-TV',5,15,16,5.8,5.8,642],['NA4905',25,42,17,26.5,31.5,644],
+  ['NA4905-2RSR',25,42,18,21.8,24.2,655],['NKIA5901',12,24,16,10.6,10.9,688]]){
+   const r=hr1ByCode.get(code);
+   assert.deepEqual([r.d,r.D,r.B,r.C,r.C0,Number(r.page)],[d,D,B,C,C0,page],code);
+ }
+});
+test('HR 1 reference speeds, limiting speeds and lubricant-specific speeds remain distinct',()=>{
+ for(const [code,reference,limiting,grease,oil,mass] of [
+  ['6205',14400,17000,null,null,0.129],['6205-2RSR',null,9000,null,null,0.133],
+  ['B71900-C-T-P4S',null,null,70000,110000,0.009],
+  ['NA4905',7900,14600,null,null,0.088],['NA4905-2RSR',null,null,6500,null,0.0895]]){
+   const r=hr1ByCode.get(code);
+   assert.deepEqual([r.reference,r.limiting,r.grease,r.oil,r.mass],[reference,limiting,grease,oil,mass]);
+ }
+ assert.equal(B.speedLimit(hr1ByCode.get('NA4905-2RSR'),'oil'),null);
+});
+test('Combined bearings require separate radial roller and axial ball life calculations',()=>{
+ const combined=hr1.records.filter(r=>/^NKI[AB]/.test(r.code));
+ assert.equal(combined.length,30);
+ for(const r of combined){
+  assert.match(r.note,/Axial C = [\d.]+ kN, axial C0 = [\d.]+ kN/);
+  assert.match(r.note,r.code.startsWith('NKIA')?/^Single direction/:/^Double direction/);
+  assert.match(r.note,/Axial fatigue load limit = [\d.]+ kN/);
+  assert.equal(B.familyType(r.family),null);
+  const v={d:r.d,maxD:r.D,maxB:r.B,P:1,P0:1,rpm:100,target:1,safety:1,mode:'grease',allowUnknown:true};
+  assert.equal(B.screen([r],v).length,0);
+  assert.equal(B.screen([{...r,family:'Needle roller'}],v).length,1);
+ }
+ assert.equal(B.familyType('Unspecified'),null);
+ assert.equal(B.familyType('Angular contact spindle ball'),'ball');
+ assert.equal(B.familyType('Needle roller'),'roller');
+});
+
+test('HR 1 mass exclusions remain explicit and plausible values survive normalization',()=>{
+ const omitted=hr1.records.filter(r=>r.mass===null);
+ assert.equal(omitted.length,18);
+ assert.ok(omitted.every(r=>r.note.includes('Mass omitted pending verification.')));
+ assert.equal(hr1ByCode.get('T7FC085').mass,null);
+ for(const r of hr1.records.filter(r=>r.mass!==null)){
+  const envelopeKg=Math.PI/4*(r.D**2-r.d**2)*r.B*7.85e-6;
+  assert.ok(r.mass<=envelopeKg,r.code);
  }
 });

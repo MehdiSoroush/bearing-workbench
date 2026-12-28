@@ -1,18 +1,18 @@
-# Catalog provenance — v0.4.0
+# Catalog provenance — v0.5.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | SKF | 3,911 | SKF Rolling bearings, PUB BU/P1 17000/1 EN, October 2018; authorized catalog extraction |
-| JTEKT / Koyo | 6 | Individual manufacturer product pages |
 | NTN | 3,627 | NTN 2203E and individual product pages |
+| FAG | 3,062 | Schaeffler HR 1 (2006) and three individual product sheets |
 | NSK | 2,492 | NSK E1103c, E1237d and individual product pages |
+| INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
+| JTEKT / Koyo | 6 | Individual manufacturer product pages |
 | Timken | 4 | Individual manufacturer product pages |
-| FAG | 3 | Schaeffler medias individual product sheets |
 | NACHI | 2 | B2100E-4, individual catalog rows |
-| INA | 1 | Schaeffler medias individual product sheet |
-| Total | 10,046 | 17 distinct bearing family labels |
+| Total | 13,646 | 21 distinct bearing family labels |
 
 ## SKF original source
 The data extraction originates from Bearing Engineering Studio v1.0, credited to Ramin Zarei, and is redistributed with permission. The original extraction is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -58,10 +58,47 @@ Load ratings are converted from N to kN. Designations omit typographic spaces an
 
 Ambiguous or conflicting designations were excluded. Missing speeds remain blank, including deep groove DD and DDU limits where the seal-specific value requires confirmation. The default speed screen excludes records without an applicable limit. Verify the suffix, cage, operating conditions and current manufacturer data before selection.
 
+## Schaeffler HR 1 (2006)
+
+The file `data/hr1.csv` contains 3,059 FAG and 541 INA designations from the 2006 edition of *Rolling Bearings*. The three FAG and one INA product-sheet entries in `data/seed.csv` retain their original values. The links below identify archived copies of the manufacturer publication.
+
+| Source | Printed pages used | Records |
+|---|---:|---:|
+| [HR 1, first volume](https://7000765.fs1.hubspotusercontent-na1.net/hubfs/7000765/Knowledge%20Base/INA/INA%20Roller%20Bearings.pdf) | 196–495 | 2,694 |
+| [HR 1, second volume](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf) | 502–689 | 906 |
+
+The `page` field identifies the printed page containing the designation. For tables that span two facing pages, the load ratings or speeds continue on the next page. PDF page indices are left blank because pagination differs between the archived files.
+
+| Brand | Bearing group | Designations |
+|---|---|---:|
+| FAG | Deep groove ball, single and double row | 528 |
+| FAG | Angular contact ball, single and double row | 319 |
+| FAG | Angular contact spindle ball | 538 |
+| FAG | Four-point contact ball | 57 |
+| FAG | Self-aligning ball | 170 |
+| FAG | Cylindrical roller, single and double row | 495 |
+| FAG | Tapered roller, metric and inch series | 271 |
+| FAG | Barrel roller | 78 |
+| FAG | Spherical roller | 603 |
+| INA | Low friction cylindrical roller | 38 |
+| INA | Full complement cylindrical roller | 278 |
+| INA | Needle roller | 195 |
+| INA | Combined needle roller and angular contact ball | 30 |
+
+### Interpretation and checks
+
+- The extraction joins designation and rating rows in printed order within each table. Ambiguous designations and conflicting dimensions were excluded. The bore refers to the bearing inner ring. Needle roller assemblies with only a raceway diameter were excluded.
+- Dimensions are in mm. Tapered roller entries use the overall mounting width T. Ratings in N were divided by 1,000 to obtain kN. Masses in g were divided by 1,000 to obtain kg.
+- Limiting speed (nG) and reference speed (nB) occupy separate columns. The grease and oil columns retain lubricant-specific speeds where published.
+- The 30 combined NKIA and NKIB records use radial C, C0 and Pu. Notes give the axial ratings, axial fatigue load limit and direction of axial load support. All 30 rows were checked against the paired tables on pages 688–689.
+- A comparison with the mass of a solid steel annulus and related series identified 18 questionable masses. Those fields remain blank and carry a record-level note. No replacement masses were estimated.
+
+The catalog reflects its publication date. Confirm current suffixes, ratings and operating limits against the exact product before selection.
+
 ## Source-link examples
 The separate source-linked dataset is recorded in `data/seed.csv` with row-specific public OEM sources, accessed 28 December 2026. Data status: Source-linked. Unknown values remain blank. Two NACHI entries omit speed limits because the lubricant-specific column interpretation has not been confirmed. All listed Timken C1 ratings are for one million revolutions.
 
 Four SKF overlaps (6205, 6305, 22212 E and W 6305) agree on the primary dimensions and C/C0 ratings. The 2018 catalog baseline takes precedence without modification. The alternative values and manufacturer product-page URLs remain available in the seed dataset and application bearing-details panel; the duplicate source observations do not inflate the searchable designation count or create duplicate screening candidates. Mass and family-label differences are not forcibly reconciled across editions.
 
 ## Expansion and use
-The authorized SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. NTN and NSK coverage is partial. Five additional brands have selected examples. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
+The authorized SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage of NTN, NSK, FAG and INA is partial. JTEKT / Koyo, Timken and NACHI have selected product records. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.

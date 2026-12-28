@@ -9,10 +9,29 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'10,046');
+ assert.equal(await page.locator('#recordCount').innerText(),'13,646');
  assert.equal(await page.locator('#brandCount').innerText(),'8');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
+ assert.equal(await page.locator('#familyCount').innerText(),'21');
+ const mixed='Combined needle roller / angular contact ball';
+ assert.ok((await page.locator('#familyFilter option').allTextContents()).includes(mixed));
+ assert.ok(!(await page.locator('#s_family option').allTextContents()).includes(mixed));
+ for(const [brand,code,combined] of [['FAG','6205-2RSR',false],['INA','NKIA5901',true],['INA','NA4905',false]]){
+  await page.locator('#brandFilter').selectOption(brand);
+  await page.locator('#search').fill(code);
+  await page.locator('#catalogRows').getByRole('button',{name:code,exact:true}).click();
+  const detail=await page.locator('#detail').innerText();
+  assert.match(detail,/HR 1 \(2006\)/);
+  assert.equal(await page.locator('#toLife').isDisabled(),combined);
+  if(combined){
+   assert.match(detail,/Axial C = 2\.7 kN/);
+   assert.match(detail,/separate life calculations/);
+   await page.locator('#toCompare').click();
+   assert.match(await page.locator('#compareOut').innerText(),/NKIA5901/);
+   await page.locator('[data-view="catalog"]').click();
+  }
+ }
  await page.locator('#brandFilter').selectOption('NSK');
  await page.locator('#search').fill('NU205EM');
  await page.locator('#catalogRows').getByRole('button',{name:'NU205EM',exact:true}).click();

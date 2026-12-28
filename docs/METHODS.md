@@ -17,6 +17,8 @@ Kappa = operating viscosity / reference viscosity. Side-fed grease replenishment
 ## Screening
 Searches the local records with matching bore and mounting envelope, basic life, static safety, and applicable catalog limiting speed. Unknown speed limits are excluded by default. Equivalent loads may be different for different candidates; input verification is essential. Results are ordered by basic rating life, not by an engineering preference or guaranteed interchangeability.
 
+A single life exponent applies only to a family identified as either ball or roller. A combined INA NKIA or NKIB assembly has a radial needle roller component (p = 10/3) and an axial ball component (p = 3). The application excludes such assemblies from automatic life transfer and candidate screening. Assess each component with the corresponding rating and equivalent load. The catalog detail and dimensional comparison retain the axial data in the record note.
+
 ## References
 - ISO 281, Rolling bearings — Dynamic load ratings and rating life.
 - ISO 76, Rolling bearings — Static load ratings.

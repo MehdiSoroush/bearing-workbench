@@ -14,7 +14,10 @@ function simpleCSV(rs){const keys=Object.keys(rs[0]||{});return [keys.join(','),
 const options=(a,first='All')=>'<option value="">'+E(first)+'</option>'+a.map(x=>'<option value="'+E(x)+'">'+E(x)+'</option>').join('');
 const distinct=f=>[...new Set(records.map(r=>r[f]))].sort();
 function setOptions(id,arr,label){const el=$(id),v=el.value;el.innerHTML=options(arr,label);if(arr.includes(v))el.value=v;}
-function updateData(){records=[...built,...imports];$('recordCount').textContent=records.length.toLocaleString();$('brandCount').textContent=distinct('brand').length;$('familyCount').textContent=distinct('family').length;for(const id of ['brandFilter','s_brand'])setOptions(id,distinct('brand'),'All manufacturers');for(const id of ['familyFilter','s_family'])setOptions(id,distinct('family'),'All families');$('storageStatus').textContent=built.length.toLocaleString()+' bundled records · '+imports.length+' locally imported records · '+(storageOK?'Local storage available; browser storage settings may still clear data.':'Session only — browser storage failed or was unavailable. Export data before closing.');$('dataOverview').innerHTML='<div class="metric-grid">'+distinct('brand').map(b=>metric(b,records.filter(r=>r.brand===b).length,'records')).join('')+'</div>';page=0;renderCatalog();}
+function updateData(){records=[...built,...imports];$('recordCount').textContent=records.length.toLocaleString();$('brandCount').textContent=distinct('brand').length;$('familyCount').textContent=distinct('family').length;for(const id of ['brandFilter','s_brand'])setOptions(id,distinct('brand'),'All manufacturers');const families=distinct('family');
+ setOptions('familyFilter',families,'All families');
+ setOptions('s_family',families.filter(Bearing.familyType),'All eligible families');
+ $('storageStatus').textContent=built.length.toLocaleString()+' bundled records · '+imports.length+' locally imported records · '+(storageOK?'Local storage available; browser storage settings may still clear data.':'Session only — browser storage failed or was unavailable. Export data before closing.');$('dataOverview').innerHTML='<div class="metric-grid">'+distinct('brand').map(b=>metric(b,records.filter(r=>r.brand===b).length,'records')).join('')+'</div>';page=0;renderCatalog();}
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('selected',x.dataset.view===id));$('crumb').textContent=document.querySelector('[data-view="'+id+'"]').textContent.replace(/^\s*[^\w]+\s*/,'').trim();window.scrollTo(0,0);}
 document.querySelectorAll('[data-view]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.go)));
@@ -32,9 +35,35 @@ function renderCatalog(){
 }
 function dims(r){return [r.d,r.D,r.B].map(fmt).join(' × ')}
 function alternateInfo(r){const a=alternate.get(key(r));if(!a)return '';return '<div class="notice"><b>Alternate manufacturer product record</b><p class="source">Separate source edition: <a target="_blank" rel="noopener" href="'+E(a.url)+'">'+E(a.source)+'</a>. C = '+fmt(a.C)+' kN · C₀ = '+fmt(a.C0)+' kN · mass = '+fmt(a.mass)+' kg. Baseline values above are retained unchanged.</p></div>'}
-function inspect(r){selected=r;if(!r){$('detail').innerHTML='<p class="empty">Select a bearing to inspect its data.</p>';return;}
- $('detail').innerHTML='<div class="detail-brand">'+E(r.brand)+'</div><div class="detail-title">'+E(r.code)+'</div><p class="muted">'+E(r.family)+' · '+E(r.status)+'</p><div class="metric-list">'+[['Bore d',r.d,'mm'],['Outside D',r.D,'mm'],['Width B / T',r.B,'mm'],['Dynamic C',r.C,'kN'],['Static C₀',r.C0,'kN'],['Fatigue limit',r.Pu,'kN'],['Limiting speed',r.limiting,'rpm'],['Reference speed',r.reference,'rpm'],['Grease speed',r.grease,'rpm'],['Oil speed',r.oil,'rpm'],['Mass',r.mass,'kg']].map(x=>detailMetric(...x)).join('')+'</div><p class="source"><b>Source</b> '+(r.url?'<a target="_blank" rel="noopener" href="'+E(r.url)+'">'+E(r.source)+'</a>':E(r.source))+(r.page?' · p. '+E(r.page):'')+(r.pdf_page?' (PDF p. '+E(r.pdf_page)+')':'')+'<br>'+E(r.note)+'</p>'+alternateInfo(r)+'<div class="actions"><button id="toLife" class="primary">Use in life</button><button id="toCompare" class="secondary">Compare dimensions</button><button id="toLube" class="secondary">Use dimensions</button></div>';
- $('toLife').onclick=()=>useLife(r);$('toCompare').onclick=()=>{set('c_d',r.d);set('c_D',r.D);set('c_B',r.B);show('compare');compare();};$('toLube').onclick=()=>{set('g_D',r.D);set('g_B',r.B);$('lubeOut').innerHTML='';show('lube');};}
+function inspect(r){
+ selected=r;
+ if(!r){$('detail').innerHTML='<p class="empty">Select a bearing to inspect its data.</p>';return;}
+ const canRate=Boolean(Bearing.familyType(r.family));
+ const combined=r.family==='Combined needle roller / angular contact ball';
+ const metrics=[
+  ['Bore d',r.d,'mm'],['Outside D',r.D,'mm'],['Width B / T',r.B,'mm'],
+  [combined?'Radial C':'Dynamic C',r.C,'kN'],[combined?'Radial C₀':'Static C₀',r.C0,'kN'],
+  [combined?'Radial fatigue limit':'Fatigue limit',r.Pu,'kN'],['Limiting speed',r.limiting,'rpm'],
+  ['Reference speed',r.reference,'rpm'],['Grease speed',r.grease,'rpm'],
+  ['Oil speed',r.oil,'rpm'],['Mass',r.mass,'kg']
+ ];
+ const source=r.url?'<a target="_blank" rel="noopener" href="'+E(r.url)+'">'+E(r.source)+'</a>':E(r.source);
+ const notice=combined?'The radial roller and axial ball components require separate life calculations.':
+  'Life transfer requires a single bearing type (ball or roller).';
+ $('detail').innerHTML='<div class="detail-brand">'+E(r.brand)+'</div><div class="detail-title">'+E(r.code)+'</div>'+
+  '<p class="muted">'+E(r.family)+' · '+E(r.status)+'</p>'+
+  '<div class="metric-list">'+metrics.map(x=>detailMetric(...x)).join('')+'</div>'+
+  '<p class="source"><b>Source</b> '+source+(r.page?' · p. '+E(r.page):'')+
+  (r.pdf_page?' (PDF p. '+E(r.pdf_page)+')':'')+(r.note?'<br>'+E(r.note):'')+'</p>'+
+  alternateInfo(r)+(canRate?'':'<p class="notice">'+notice+'</p>')+
+  '<div class="actions"><button id="toLife" class="primary">Use in life</button>'+
+  '<button id="toCompare" class="secondary">Compare dimensions</button>'+
+  '<button id="toLube" class="secondary">Use dimensions</button></div>';
+ $('toLife').disabled=!canRate;
+ $('toLife').onclick=()=>useLife(r);
+ $('toCompare').onclick=()=>{set('c_d',r.d);set('c_D',r.D);set('c_B',r.B);show('compare');compare();};
+ $('toLube').onclick=()=>{set('g_D',r.D);set('g_B',r.B);$('lubeOut').innerHTML='';show('lube');};
+}
 ['search','brandFilter','familyFilter','boreFilter'].forEach(id=>$(id).addEventListener('input',()=>{page=0;renderCatalog()}));$('prev').onclick=()=>{page--;renderCatalog()};$('next').onclick=()=>{page++;renderCatalog()};$('exportCatalog').onclick=()=>download('bearing-filtered.csv',Catalog.csv(filtered));$('exportAll').onclick=()=>download('bearing-workspace.csv',Catalog.csv(records));$('template').onclick=()=>download('bearing-import-template.csv',Catalog.fields.join(',')+'\r\n');
 function fields(id,defs){$(id).innerHTML=defs.map(([key,label,val,opts])=>'<label>'+E(label)+(Array.isArray(opts)?'<select id="'+key+'">'+opts.map(([v,t])=>'<option value="'+E(v)+'"'+(v===val?' selected':'')+'>'+E(t)+'</option>').join('')+'</select>':'<input id="'+key+'" type="number" step="any" value="'+E(val)+'" required>')+'</label>').join('')}
 function n(id){const el=$(id);if(!el.value.trim())throw Error('Complete '+el.parentElement.textContent.trim()+'.');const v=Number(el.value);if(!Number.isFinite(v))throw Error('Enter a finite value.');return v}
@@ -43,7 +72,7 @@ function obj(prefix,names){return Object.fromEntries(names.map(k=>[k,n(prefix+k)
 const types=[['ball','Ball bearing (p = 3)'],['roller','Roller bearing (p = 10/3)']];
 const speedModes=[['grease','Grease (or general limit)'],['oil','Oil (or general limit)'],['general','General catalog limit only']];
 fields('compareForm',[['c_d','Bore d (mm)',25],['c_D','Outer diameter D (mm)',52],['c_B','Width B/T (mm)',15]]);
-function compare(){try{const v=obj('c_',['d','D','B']);if(v.d<=0||v.B<=0||v.D<=v.d)throw Error('Enter valid positive dimensions (D > d).');const found=records.filter(r=>r.d===v.d&&r.D===v.D&&r.B===v.B);$('compareOut').innerHTML='<h3>'+found.length+' exact boundary matches</h3>'+resultTable(found,[['Brand',r=>E(r.brand)],['Designation',r=>E(r.code)],['Family',r=>E(r.family)],['C (kN)',r=>fmt(r.C)],['C₀ (kN)',r=>fmt(r.C0)],['Limit (rpm)',r=>fmt(r.limiting)],['Grease (rpm)',r=>fmt(r.grease)],['Oil (rpm)',r=>fmt(r.oil)],['Reference (rpm)',r=>fmt(r.reference)],['Variant / note',r=>E(r.note)],['Source',r=>r.url?'<a href="'+E(r.url)+'" target="_blank" rel="noopener">Product data</a>':E(r.source)]]);}catch(e){fail('compareOut',e)}}
+function compare(){try{const v=obj('c_',['d','D','B']);if(v.d<=0||v.B<=0||v.D<=v.d)throw Error('Enter valid positive dimensions (D > d).');const found=records.filter(r=>r.d===v.d&&r.D===v.D&&r.B===v.B);$('compareOut').innerHTML='<h3>'+found.length+' exact boundary matches</h3>'+resultTable(found,[['Brand',r=>E(r.brand)],['Designation',r=>E(r.code)],['Family',r=>E(r.family)],['C (kN)',r=>fmt(r.C)],['C₀ (kN)',r=>fmt(r.C0)],['Limit (rpm)',r=>fmt(r.limiting)],['Grease (rpm)',r=>fmt(r.grease)],['Oil (rpm)',r=>fmt(r.oil)],['Reference (rpm)',r=>fmt(r.reference)],['Variant / note',r=>E(r.note)],['Source',r=>r.url?'<a href="'+E(r.url)+'" target="_blank" rel="noopener">'+E(r.source)+'</a>':E(r.source)]]);}catch(e){fail('compareOut',e)}}
 function resultTable(rows,cols){return '<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+E(c[0])+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+(!rows.length?'<tr><td colspan="'+cols.length+'" class="empty">No matching records.</td></tr>':'')+'</tbody></table></div>'}
 $('runCompare').onclick=compare;
 fields('lifeFields',[['l_type','Bearing type','ball',types],['l_mode','Lubrication speed basis','grease',speedModes],['l_C','Dynamic rating C (kN)',30],['l_C0','Static rating C₀ (kN)',20],['l_P','Equivalent dynamic P (kN)',5],['l_P0','Equivalent static P₀ (kN)',4],['l_rpm','Speed (rpm)',1500],['l_target','Target basic life (h)',10000],['l_safety','Minimum static safety',1.5],['l_a1','Reliability factor a₁',1],['l_aISO','Life adjustment aISO',1]]);
