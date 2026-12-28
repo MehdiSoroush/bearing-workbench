@@ -1,5 +1,12 @@
 # Version history
 
+## 0.8.0 — ZKL catalog expansion
+
+- Added 3,352 ZKL designations across 13 family labels, totaling 33,044 searchable records across 12 brands.
+- Preserved all 29,692 previous records and four alternate SKF sources.
+- Retained oil thermal reference speeds separately from confirmed limits and withheld ambiguous designation or dimensional readings.
+- Added source-specific regressions for assembly dimensions and ratings.
+
 ## 0.7.0 — RKB, IKO and THK catalogs
 
 - Added 4,829 RKB, 639 IKO and 195 THK records, bringing coverage to 29,692 designations across 11 brands.

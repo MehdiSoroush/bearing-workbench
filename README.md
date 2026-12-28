@@ -21,11 +21,12 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **29,692 unique manufacturer and designation combinations** across 11 brands and 26 bearing family labels.
+The bundled dataset contains **33,044 unique manufacturer and designation combinations** across 12 brands and 29 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | RKB | 4,829 |
+| ZKL | 3,352 |
 | JTEKT / Koyo | 4,135 |
 | NACHI | 4,026 |
 | SKF | 3,911 |
@@ -36,6 +37,8 @@ The bundled dataset contains **29,692 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 542 |
 | THK | 195 |
+
+Version 0.8.0 adds 3,352 ZKL designations, including standard radial bearings, full-complement designs and split bearings. ZKL thermal reference speeds are not treated as verified limiting speeds. Confirm historical product ratings before use.
 
 Version 0.7.0 adds 5,663 records. RKB contributes ball, cylindrical, tapered, spherical and toroidal roller bearings. The IKO data includes 389 needle roller bearings with inner rings. IKO and THK together contribute 445 crossed roller bearings.
 
