@@ -35,6 +35,10 @@ def build_catalog():
             old['note'] += ' Alternate product-page record retained in data/seed.csv; editions may differ.'
         else:
             records[k]=r
+    for row in read_rows(root / 'data/ntn.csv'):
+        if row['brand'] != 'NTN' or key(row) in records:
+            raise ValueError(f"Invalid or duplicate NTN designation: {row['code']}")
+        records[key(row)] = row
     return list(records.values()),alternate
 rows,alternate=build_catalog()
 seed='const SEED = '+json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'

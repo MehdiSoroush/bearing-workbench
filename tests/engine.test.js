@@ -34,14 +34,14 @@ test('authorized SKF source dataset has exact row count, unique identities and v
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,3936);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,3936);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,7558);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,7558);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,3911);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,7533);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,3936);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,7558);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -49,4 +49,32 @@ test('combined catalog CSV round trip and family-safe screening',()=>{
  assert.equal(C.importCSV(C.csv(full),'').errors.length,0);
  const result=B.screen(full,{d:40,maxD:100,maxB:25,P:2,P0:2,rpm:1500,target:5000,safety:1.5,mode:'grease'});
  assert.ok(result.length>20);assert.ok(result.every(x=>x.speedStatus==='Within'&&x.r.d===40&&x.r.D<=100&&x.r.B<=25));
+});
+
+const ntn = C.importCSV(fs.readFileSync(require('path').join(root,'data/ntn.csv'),'utf8'),'');
+test('NTN section counts, provenance and unique designations',()=>{
+ assert.deepEqual(ntn.errors,[]);
+ const counts = {};
+ for(const r of ntn.records){
+  assert.equal(r.brand,'NTN');
+  const section = r.source.slice(-2);
+  assert.equal(r.url,'https://www.ntnglobal.com/en/products/catalog/pdf/2203E_b'+section+'.pdf#page='+r.pdf_page);
+  counts[section]=(counts[section]||0)+1;
+  if(section==='06') assert.deepEqual([r.grease,r.oil],[null,null]);
+  else assert.ok(r.grease>0);
+  if(r.oil) assert.ok(r.oil>=r.grease);
+ }
+ assert.deepEqual(counts,{'02':711,'04':192,'05':157,'06':1146,'07':882,'08':534});
+ assert.equal(C.merge(seed.records,[],ntn.records).skipped,0);
+});
+test('NTN source examples preserve ratings, mounting widths and seal speeds',()=>{
+ const map=new Map(ntn.records.map(r=>[r.code,r]));
+ for(const [code,d,D,B,c,c0,g] of [
+  ['6205LLU',25,52,15,15.5,7.85,8900],['6205ZZ',25,52,15,15.5,7.85,13000],
+  ['7000',10,26,8,5.1,2.07,29000],['1200S',10,30,9,5.55,1.19,22000],
+  ['NJ205EA',25,52,15,34.5,27.7,null],['4T-A4050/A4138',12.7,34.988,10.998,13.7,11.6,12000],
+  ['22205EAKW33',25,52,18,57.3,46.1,10400]]){
+   const r=map.get(code);
+   assert.deepEqual([r.d,r.D,r.B,r.C,r.C0,r.grease],[d,D,B,c,c0,g]);
+ }
 });
