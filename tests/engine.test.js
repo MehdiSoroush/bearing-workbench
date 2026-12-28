@@ -34,14 +34,14 @@ test('authorized SKF source dataset has exact row count, unique identities and v
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,7558);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,7558);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,10046);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,10046);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,7533);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,10021);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,7558);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,10046);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -76,5 +76,45 @@ test('NTN source examples preserve ratings, mounting widths and seal speeds',()=
   ['22205EAKW33',25,52,18,57.3,46.1,10400]]){
    const r=map.get(code);
    assert.deepEqual([r.d,r.D,r.B,r.C,r.C0,r.grease],[d,D,B,c,c0,g]);
+ }
+});
+
+const nsk = C.importCSV(fs.readFileSync(require('path').join(root,'data/nsk.csv'),'utf8'),'');
+const nskByCode = new Map(nsk.records.map(r=>[r.code,r]));
+test('NSK catalog coverage and source integrity',()=>{
+ assert.deepEqual(nsk.errors,[]);
+ assert.equal(nskByCode.size,2488);
+ const counts={};
+ for(const r of nsk.records){
+  assert.equal(r.brand,'NSK');
+  counts[r.family]=(counts[r.family]||0)+1;
+  assert.ok(r.url.endsWith(r.family==='Cylindrical roller'?'e1237d.pdf':'e1103c_partc.pdf'));
+  if(r.oil && r.grease) assert.ok(r.oil>=r.grease);
+ }
+ assert.deepEqual(counts,{'Deep groove ball':820,'Angular contact ball':114,
+  'Double row angular contact ball':62,'Four-point contact ball':51,'Self-aligning ball':156,
+  'Spherical roller':494,'Tapered roller':292,'Tapered roller (metric)':292,'Cylindrical roller':207});
+ assert.equal(C.merge(seed.records,[],nsk.records).skipped,0);
+});
+test('NSK source examples cover load conversion, seal variants and mounting widths',()=>{
+ for(const [code,d,D,B,C,C0,g] of [
+  ['6205ZZ',25,52,15,15.4,7.85,15000],['6205DDU',25,52,15,15.4,7.85,null],
+  ['694ZZ',4,11,4,1.05,0.345,48000],['682ZZ',2,5,2.3,0.186,0.05,85000],
+  ['7000A',10,26,8,5.9,2.6,24000],['5201BZZ',12,32,15.9,9.35,5.3,15000],
+  ['QJ211',55,100,21,78,122,5300],['1200',10,30,9,6.15,1.19,22000],
+  ['HR30205J',25,52,16.25,39.5,35,7100],['A4050/A4138',12.7,34.988,10.998,14.4,10.9,12000],
+  ['22205CKE4',25,52,18,37.5,37,7100],['NU205EM',25,52,15,29.3,27.7,13000]]){
+   const r=nskByCode.get(code);
+   assert.deepEqual([r.d,r.D,r.B,r.C,r.C0,r.grease],[d,D,B,C,C0,g],code);
+ }
+});
+test('NSK EM configurations share the tabulated dimensions and ratings',()=>{
+ const groups=nsk.records.filter(r=>/^NU\d+EM$/.test(r.code));
+ assert.equal(groups.length,69);
+ for(const r of groups){
+  for(const prefix of ['NJ','NUP']){
+   const other=nskByCode.get(prefix+r.code.slice(2));
+   for(const k of ['d','D','B','C','C0','grease','oil']) assert.equal(other[k],r[k]);
+  }
  }
 });

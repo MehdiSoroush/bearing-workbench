@@ -21,20 +21,20 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset comprises **7,558 unique bearing designations**, across eight manufacturers and 16 bearing family labels.
+The bundled dataset comprises **10,046 unique bearing designations**, across eight manufacturers and 17 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | SKF | 3,911 |
 | JTEKT / Koyo | 6 |
 | NTN | 3,627 |
-| NSK | 4 |
+| NSK | 2,492 |
 | Timken | 4 |
 | FAG | 3 |
 | NACHI | 2 |
 | INA | 1 |
 
-The SKF baseline retains the original catalog extraction (2018 edition) in full. NTN contributes 3,622 catalog designations and five product-page records. The remaining six brands have 20 representative records in total. Four overlapping SKF product-page records are retained as alternate source observations, not duplicate selection candidates.
+The SKF baseline retains the original catalog extraction (2018 edition) in full. NTN contributes 3,622 catalog designations and five product-page records. NSK contributes 2,488 catalog designations and four product-page records. The remaining five brands have 16 representative records in total. Four overlapping SKF product-page records are retained as alternate source observations, not duplicate selection candidates.
 
 Each bundled record carries source information. See [catalog provenance](docs/CATALOG_PROVENANCE.md) and [data schema](docs/DATA_SCHEMA.md) for edition control, attribution, units and import requirements.
 
