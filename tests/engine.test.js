@@ -34,24 +34,24 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,33044);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,33044);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,36252);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,36252);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,33019);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
- assert.equal(new Set(rows.map(r=>r.family)).size,29);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,36227);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ assert.equal(new Set(rows.map(r=>r.family)).size,30);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,33044);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,36252);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -438,4 +438,53 @@ test('ZKL representative source dimensions, rating columns and thermal speed bas
  assert.ok(z('30202').note.includes('Overall mounting width T'));
  assert.ok(z('22205EKW33J').note.includes('Tapered bore'));
  assert.equal(B.screen(rows,{d:25,maxD:100,maxB:50,P:1,P0:1,rpm:100,target:1,safety:1,mode:'grease'}).length,0);
+});
+
+test('NKE additions preserve all 33,044 preceding normalized records',()=>{
+ const raw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'));
+ assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0,8666864)).digest('hex'),'34adfa4b9708e971d039fb78c3f06ed68638e67a6fdaccd2b638c87e9c641136');
+ const rows=C.parseCSV(raw.toString('utf8')).filter(r=>r.brand==='NKE');
+ assert.equal(rows.length,3208);
+ assert.equal(new Set(rows.map(r=>C.key(r).replaceAll(' ',''))).size,3208);
+ assert.equal(new Set(rows.map(r=>r.family)).size,11);
+ assert.equal(rows.filter(r=>r.family.includes('ball')).length,1487);
+ assert.equal(rows.filter(r=>r.grease).length,3168);
+ assert.equal(rows.filter(r=>r.limiting).length,2526);
+ assert.equal(rows.filter(r=>r.reference).length,2475);
+ assert.equal(rows.filter(r=>r.mass).length,2856);
+ for(const row of rows){
+  const r=C.validate(row,'',row.status);
+  assert.equal(new URL(r.url).hostname,'www.fersa.com');
+  assert.equal(new URL(r.url).hash,'#page='+r.pdf_page);
+  assert.match(r.page,/^\d+$/);
+  assert.ok(!r.Pu || r.Pu<r.C0,r.code);
+  assert.ok(!r.mass || r.mass<=Math.PI/4*(r.D**2-r.d**2)*r.B*7.85e-6,r.code);
+  if(r.limiting){near(r.grease,.75*r.limiting);assert.equal(B.speedLimit(r,'oil'),r.limiting);}
+  else assert.equal(B.speedLimit(r,'oil'),null);
+ }
+});
+test('NKE source examples, paired mounting width and lubricant-specific screening',()=>{
+ const rows=['nke_ball','nke_roller'].flatMap(file=>C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8')).map(row=>C.validate(row,'',row.status)));
+ const nke=(code)=>rows.find(r=>r.code===code);
+ for(const [code,...expected] of [
+  ['6205',25,52,15,14,7.9,14400,18000,13500,.125],
+  ['6205-2RS2',25,52,15,14,7.9,null,null,9300,.125],
+  ['7205-BECB-TVP',25,52,15,16.2,10.1,14000,17000,12750,.13],
+  ['NU205-E-TVP3',25,52,15,29.5,28,11800,16000,12000,.14],
+  ['NNF5005-2LS-V',25,47,30,43.3,59,null,null,null,.23],
+  ['22205-E-W33',25,52,18,46,46,9500,17000,12750,.16],
+  ['30202',15,35,11.75,15.2,14.6,12700,18000,13500,.06],
+  ['31306-DF',30,72,41.5,79,97,5700,9500,7125,.86],
+  ['K-47896/47820',95.25,146.05,33.338,176.1,292.9,null,4500,3375,1.9]
+ ]){
+  const r=nke(code);assert.ok(r,code);assert.deepEqual([r.d,r.D,r.B,r.C,r.C0,r.reference,r.limiting,r.grease,r.mass],expected,code);
+ }
+ for(const code of ['24184-MB-W33','24184-K30-MB-W33','240/950-MB-W33','K-67391/67322','K-M349549/510','K-M249747/710','K-LL483448/418','K-L183448/410'])assert.equal(nke(code),undefined);
+ assert.ok(nke('31306-DF').note.includes('2T'));
+ assert.equal(nke('NU1005-E-MPA').mass,null);
+ const p={d:25,maxD:52,maxB:15,P:.1,P0:.1,rpm:15000,target:1,safety:1};
+ assert.equal(B.screen([nke('6205')],{...p,mode:'grease'}).length,0);
+ assert.equal(B.screen([nke('6205')],{...p,mode:'oil'}).length,1);
+ assert.equal(B.screen([nke('6205-2RS2')],{...p,rpm:1000,mode:'oil'}).length,0);
+ assert.equal(B.screen([nke('6205-2RS2')],{...p,rpm:1000,mode:'grease'}).length,1);
 });

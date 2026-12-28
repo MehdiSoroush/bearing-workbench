@@ -21,11 +21,12 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **33,044 unique manufacturer and designation combinations** across 12 brands and 29 bearing family labels.
+The bundled dataset contains **36,252 unique manufacturer and designation combinations** across 13 brands and 30 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | RKB | 4,829 |
+| NKE | 3,208 |
 | ZKL | 3,352 |
 | JTEKT / Koyo | 4,135 |
 | NACHI | 4,026 |
@@ -37,6 +38,8 @@ The bundled dataset contains **33,044 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 542 |
 | THK | 195 |
+
+Version 0.9.0 adds 3,208 NKE radial bearing and matched tapered roller pair designations. NKE grease speed limits follow the manufacturer’s documented speed reduction or closure-specific rating; thermal reference speed is not an operating limit. Forty sealed full-complement designs lack a confirmed limit basis.
 
 Version 0.8.0 adds 3,352 ZKL designations, including standard radial bearings, full-complement designs and split bearings. ZKL thermal reference speeds are not treated as verified limiting speeds. Confirm historical product ratings before use.
 
