@@ -26,7 +26,7 @@ test('SKF catalog extraction matches its documented SHA-256',()=>{
  const bytes=fs.readFileSync(require('path').join(root,'data/skf_17000_1.csv'));
  assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),'02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19');
 });
-test('authorized SKF source dataset has exact row count, unique identities and valid values',()=>{
+test('bundled SKF source dataset has exact row count, unique identities and valid values',()=>{
  const parsed=C.importCSV(skfRaw,'SKF');assert.equal(parsed.errors.length,0);assert.equal(parsed.records.length,3911);
  assert.equal(new Set(parsed.records.map(C.key)).size,3911);assert.equal(new Set(parsed.records.map(r=>r.family)).size,13);
  assert.ok(parsed.records.every(r=>r.source==='SKF Rolling bearings 17000/1 EN'&&r.page&&r.pdf_page));
