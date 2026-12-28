@@ -1,0 +1,41 @@
+name: Bearing Workbench CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/engine.test.js
+      - run: python build.py
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.test.js
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache: false
+      - run: python build.py
+      - run: go build -trimpath -o ../dist/BearingWorkbench.exe .
+        working-directory: launcher
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BearingWorkbench-Windows
+          path: |
+            dist/BearingWorkbench.exe
+            dist/BearingWorkbench.html
+            dist/catalog.csv
