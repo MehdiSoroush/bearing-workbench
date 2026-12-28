@@ -1,5 +1,10 @@
 # Version history
 
+## 0.4.0 — NSK catalog expansion
+
+- Added 2,488 NSK designations from E1103c and E1237d, bringing the catalog to 10,046 records.
+- Added checks for dimensional consistency, miniature bearing widths, seal speeds, EM variants and source preservation.
+
 ## 0.3.0 — NTN catalog expansion
 
 - Added 3,622 NTN designations across six families with page-level catalog references.

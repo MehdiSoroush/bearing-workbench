@@ -1,4 +1,4 @@
-# Validation — v0.3.0
+# Validation — v0.4.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 21 automated test groups. The original SKF CSV contains 3,911 unique identities; the normalized catalog contains 7,558 unique records and four additional alternate source observations. The original data fields and catalog page references are preserved.
+The calculation and catalog suite contains 24 automated test groups. The original SKF CSV contains 3,911 unique identities; the normalized catalog contains 10,046 unique records and four additional alternate source observations. The original data fields and catalog page references are preserved.
 
 GitHub Actions records automated browser and Windows build results. Compilation is not equivalent to physical Windows runtime verification. The launcher is unsigned.
 
