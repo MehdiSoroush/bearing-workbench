@@ -34,24 +34,24 @@ test('authorized SKF source dataset has exact row count, unique identities and v
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,24029);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,24029);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,29692);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,29692);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,24004);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
- assert.equal(new Set(rows.map(r=>r.family)).size,22);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,29667);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ assert.equal(new Set(rows.map(r=>r.family)).size,26);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,24029);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,29692);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -307,4 +307,94 @@ test('Catalog expansion respects speed classifications and the solid annulus mas
   if(r.family==='Cylindrical roller')assert.deepEqual([r.limiting,r.grease,r.oil],[null,null,null]);
  }
  assert.equal(expansion.filter(r=>r.limiting || r.grease || r.oil).length,5660);
+});
+
+const radialFiles = [
+ ['rkb_ball','RKB',1054], ['rkb_roller','RKB',2256], ['rkb_heavy','RKB',1519],
+ ['iko','IKO',639], ['thk','THK',195]
+];
+const radial = radialFiles.map(([file,brand,count])=>{
+ const raw = fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8');
+ return {brand,count,records:C.parseCSV(raw).map(row=>C.validate(row,'',row.status))};
+});
+const radialRows = radial.flatMap(batch=>batch.records);
+function radialPart(brand,code){
+ const row=radialRows.find(r=>r.brand===brand && r.code===code);
+ assert.ok(row,brand+' '+code);
+ return row;
+}
+test('RKB, IKO and THK source coverage and physical bounds',()=>{
+ const hosts={RKB:'www.rkbbearings.com',IKO:'ikont.com',THK:'tech.thk.com'};
+ assert.equal(new Set(radialRows.map(r=>C.key(r).replaceAll(' ',''))).size,5663);
+ for(const {brand,count,records} of radial){
+  assert.equal(records.length,count);
+  for(const r of records){
+   assert.equal(r.brand,brand);
+   assert.equal(r.status,'Catalog-derived');
+   assert.equal(new URL(r.url).hostname,hosts[brand]);
+   assert.match(r.page,/^(?:[DJ]?\d+–[DJ]?\d+|A18-\d+)$/);
+   assert.ok(!r.Pu || r.Pu<r.C0,r.code);
+   assert.ok(!r.mass || r.mass<=Math.PI/4*(r.D**2-r.d**2)*r.B*7.85e-6,r.code);
+  }
+ }
+ assert.equal(radialRows.filter(r=>r.limiting || r.grease || r.oil).length,3245);
+});
+test('RKB closure limits and reference speeds remain distinct',()=>{
+ const r=radialPart('RKB','6205');
+ assert.deepEqual([r.C,r.C0,r.reference,r.limiting],[14.8,7.8,28000,18000]);
+ for(const code of ['6205 2RS','6205 ZZ','NNU 4920']){
+  assert.equal(B.speedLimit(radialPart('RKB',code),'oil'),null);
+ }
+ assert.equal(radialPart('RKB','NNU 4920').reference,6700);
+ assert.equal(radialPart('RKB','3200 ZZ').limiting,24000);
+ assert.equal(radialPart('RKB','3200 2RS').limiting,17000);
+});
+test('RKB alternative designs and tapered assembly dimensions',()=>{
+ for(const code of ['N 205','NJ 205','NUP 205']){
+  const r=radialPart('RKB',code);
+  assert.deepEqual([r.d,r.D,r.B,r.C,r.C0,r.limiting,r.mass],[25,52,15,32.6,27.7,null,null]);
+ }
+ assert.equal(radialPart('RKB','NU 205').limiting,16800);
+ const r=radialPart('RKB','TQO 330880');
+ assert.deepEqual([r.d,r.D,r.B,r.C,r.C0],[127,182.562,158.75,779,1743]);
+});
+test('IKO needle bearings use inner ring bore, full width and lubricant-specific speeds',()=>{
+ const needles=radialRows.filter(r=>r.brand==='IKO' && r.family==='Needle roller');
+ assert.equal(needles.length,389);
+ for(const r of needles){
+  assert.match(r.note,/inner ring L/);
+  assert.equal(Boolean(r.grease),r.code.endsWith('U'));
+  assert.equal(Boolean(r.oil),!r.code.endsWith('U'));
+ }
+ for(const [code,...expected] of [
+  ['NA 4905',25,42,17,23.7,30.7,null,13000],
+  ['NA 4905UU',25,42,18,20.3,25.1,6500,null],
+  ['TRI 254425',25,44,25.5,37.9,52.1,null,13000],
+  ['BRI 61812',9.525,28.575,19.3,18.9,19.7,null,25000]
+ ]){
+  const r=radialPart('IKO',code);
+  assert.deepEqual([r.d,r.D,r.B,r.C,r.C0,r.grease,r.oil],expected);
+ }
+});
+test('IKO crossed roller construction determines the rating column',()=>{
+ for(const [code,c,c0] of [
+  ['CRBC 5013',10.7,12.6],['CRB 5013',14.2,18.4],
+  ['CRBS 508',4.9,6.17],['CRBS 508 A UU',4.68,5.81],['CRBS 508 V UU',6.93,9.8]
+ ]){
+  const r=radialPart('IKO',code);
+  assert.deepEqual([r.C,r.C0],[c,c0]);
+ }
+});
+test('THK ring mass units and crossed roller screening with unknown speed',()=>{
+ const thin=radialPart('THK','RAU 1005');
+ assert.deepEqual([thin.d,thin.D,thin.B,thin.C,thin.C0,thin.mass],[10,21,5,1.12,0.809,0.009]);
+ assert.equal(radialPart('THK','RU 42').mass,0.29);
+ const rings=radialRows.filter(r=>r.family==='Crossed roller');
+ assert.equal(rings.length,445);
+ assert.ok(rings.every(r=>!r.limiting && !r.grease && !r.oil));
+ const v={d:25,maxD:41,maxB:8,P:1,P0:1,rpm:100,target:1,safety:1,mode:'grease'};
+ assert.equal(B.screen(rings,v).length,0);
+ const rb=B.screen(rings,{...v,allowUnknown:true}).find(x=>x.r.brand==='THK' && x.r.code==='RB 2508');
+ assert.equal(rb.speedStatus,'Unknown');
+ near(rb.millionRev,3.63**(10/3));
 });

@@ -1,5 +1,12 @@
 # Version history
 
+## 0.7.0 — RKB, IKO and THK catalogs
+
+- Added 4,829 RKB, 639 IKO and 195 THK records, bringing coverage to 29,692 designations across 11 brands.
+- Added crossed roller, toroidal roller and double and four-row tapered roller family labels.
+- Preserved the previous 24,029 records and four alternate SKF sources.
+- Extended regression tests to cover ring widths, construction-specific ratings, speed eligibility and mass conversions.
+
 ## 0.6.0 — JTEKT / Koyo, NACHI and Timken catalogs
 
 - Added 4,129 JTEKT / Koyo, 4,024 NACHI and 2,230 Timken records. The catalog now contains 24,029 unique manufacturer and designation combinations.

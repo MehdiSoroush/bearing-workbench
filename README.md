@@ -21,10 +21,11 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **24,029 unique manufacturer and designation combinations** across eight manufacturers and 22 bearing family labels.
+The bundled dataset contains **29,692 unique manufacturer and designation combinations** across 11 brands and 26 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
+| RKB | 4,829 |
 | JTEKT / Koyo | 4,135 |
 | NACHI | 4,026 |
 | SKF | 3,911 |
@@ -32,11 +33,15 @@ The bundled dataset contains **24,029 unique manufacturer and designation combin
 | FAG | 3,062 |
 | NSK | 2,492 |
 | Timken | 2,234 |
+| IKO | 639 |
 | INA | 542 |
+| THK | 195 |
 
-Version 0.6.0 adds 10,383 records from JTEKT / Koyo, NACHI and Timken. The catalog includes 1,215 matched angular contact pairs. Each pair has its own designation, overall mounting width and load ratings. Tapered roller assemblies retain the individual ring numbers where the manufacturer lists them separately.
+Version 0.7.0 adds 5,663 records. RKB contributes ball, cylindrical, tapered, spherical and toroidal roller bearings. The IKO data includes 389 needle roller bearings with inner rings. IKO and THK together contribute 445 crossed roller bearings.
 
-A missing speed limit excludes a record from default speed screening. Of the 10,383 additions, 5,660 have at least one applicable speed field. The available limits depend on lubrication, sealing and cage configuration.
+Of these additions, 3,245 have a limiting speed or a lubricant-specific speed. Default speed screening excludes the remaining 2,418. For crossed roller bearings, calculate equivalent loads using the manufacturer's method for the applied radial force, axial force and moment before evaluating life or static safety.
+
+The catalog also includes 1,215 matched angular contact pairs. Each pair has its own designation, overall mounting width and load ratings.
 
 The dataset preserves the full SKF extraction from the 2018 catalog. Four overlapping SKF product records appear as alternate observations. NTN contributes 3,622 catalog designations and five product records. NSK contributes 2,488 catalog designations and four product records.
 

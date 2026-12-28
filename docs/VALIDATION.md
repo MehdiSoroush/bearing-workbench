@@ -1,4 +1,4 @@
-# Validation — v0.6.0
+# Validation — v0.7.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,13 +8,17 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 36 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 24,029 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4 and Timken catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 42 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 29,692 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO and THK catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
 The version 0.6.0 tests cover the source and page references in all four new files. They check speed eligibility by seal and lubricant, the ordering of Timken C1 and C0, and the overall width and ratings of each matched pair. Timken [09067/09195](https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-imperi-2/09067-09195) and [09078/09195](https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-imperi-2/09078-09195) share a bore and outside diameter. Their respective assembly widths are 18.034 and 19.845 mm. Both values are checked.
 
-Browser tests search all three expanded brands and transfer the [Timken NU219EMA](https://cad.timken.com/item/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is/nu219ema) dynamic rating of 248 kN and static rating of 271 kN into the roller life calculation.
+Browser tests search JTEKT / Koyo, NACHI and Timken and transfer the [Timken NU219EMA](https://cad.timken.com/item/timken--single-row-cylindrical-roller-bearings/cylindrical-roller-radial-bearings-single-row-is/nu219ema) dynamic rating of 248 kN and static rating of 271 kN into the roller life calculation.
+
+Version 0.7.0 checks the five additional files for unique designations, source hosts, printed pages, mass bounds and available speed limits. Regression cases cover RKB alternative cylindrical designs, tapered assembly width, closure speeds, IKO needle bearing widths and lubricant-specific speeds, crossed roller construction and THK mass units. Browser tests open records from all three new brands and transfer THK RB 2508 ratings to the roller life calculation.
+
+Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 
 GitHub Actions records automated browser and Windows build results. Compilation is not equivalent to physical Windows runtime verification. The launcher is unsigned.
 

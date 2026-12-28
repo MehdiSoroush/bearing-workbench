@@ -9,13 +9,17 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'24,029');
- assert.equal(await page.locator('#brandCount').innerText(),'8');
+ assert.equal(await page.locator('#recordCount').innerText(),'29,692');
+ assert.equal(await page.locator('#brandCount').innerText(),'11');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'22');
+ assert.equal(await page.locator('#familyCount').innerText(),'26');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
+  ['RKB','6205 2RS','RKB Bearing Catalogue'],
+  ['IKO','NA 4905UU','IKO Needle Roller Bearings'],
+  ['IKO','CRBS 508 A UU','IKO Crossed Roller Bearings'],
+  ['THK','RB 2508','THK Cross-Roller Ring'],
   ['NACHI','7205DB','B2100E-4'],
   ['Timken','09067/09195','Timken Tapered Roller Bearing Catalog'],
   ['Timken','NU219EMA','Timken Cylindrical Roller Bearing Catalog']
@@ -24,6 +28,13 @@ const C=require('../src/catalog');const fs=require('node:fs');
   await page.locator('#search').fill(code);
   await page.locator('#catalogRows').getByRole('button',{name:code,exact:true}).click();
   assert.ok((await page.locator('#detail').innerText()).includes(source));
+  if(code==='RB 2508'){
+   await page.locator('#toLife').click();
+   assert.equal(await page.locator('#l_type').inputValue(),'roller');
+   assert.equal(await page.locator('#l_C').inputValue(),'3.63');
+   assert.equal(await page.locator('#l_C0').inputValue(),'3.83');
+   await page.locator('[data-view="catalog"]').click();
+  }
   if(code==='NU219EMA'){
    await page.locator('#toLife').click();
    assert.equal(await page.locator('#l_type').inputValue(),'roller');
