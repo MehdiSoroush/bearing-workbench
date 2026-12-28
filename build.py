@@ -43,6 +43,11 @@ def build_catalog():
         'koyo_roller.csv': {'JTEKT / Koyo'},
         'nachi.csv': {'NACHI'},
         'timken.csv': {'Timken'},
+        'rkb_ball.csv': {'RKB'},
+        'rkb_roller.csv': {'RKB'},
+        'rkb_heavy.csv': {'RKB'},
+        'iko.csv': {'IKO'},
+        'thk.csv': {'THK'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
