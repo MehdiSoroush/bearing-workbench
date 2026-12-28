@@ -1,5 +1,11 @@
 # Version history
 
+## 0.9.0 — NKE catalog expansion
+
+- Added 3,208 NKE radial bearing and matched tapered roller pair designations, totaling 36,252 searchable records across 13 brands.
+- Supported the NKE source-specific grease speed restriction; excluded conflicting dimensions, ambiguous designations and implausible ratings.
+- Preserved every existing normalized record, calculation method and interface layout.
+
 ## 0.8.0 — ZKL catalog expansion
 
 - Added 3,352 ZKL designations across 13 family labels, totaling 33,044 searchable records across 12 brands.

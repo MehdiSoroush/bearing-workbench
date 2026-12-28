@@ -1,4 +1,4 @@
-# Validation — v0.8.0
+# Validation — v0.9.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 44 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 33,044 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK and ZKL catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 46 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 36,252 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL and NKE catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -19,6 +19,8 @@ Browser tests search JTEKT / Koyo, NACHI and Timken and transfer the [Timken NU2
 Version 0.7.0 checks the five additional files for unique designations, source hosts, printed pages, mass bounds and available speed limits. Regression cases cover RKB alternative cylindrical designs, tapered assembly width, closure speeds, IKO needle bearing widths and lubricant-specific speeds, crossed roller construction and THK mass units. Browser tests open records from all three new brands and transfer THK RB 2508 ratings to the roller life calculation.
 
 Version 0.8.0 verifies the exact SHA-256 of the previous normalized CSV prefix, uniqueness, source pages, physical mass bounds, source-specific example dimensions and rating transfer eligibility. All ZKL records have unconfirmed operating speed limits. Browser coverage includes the ZKL catalog.
+
+Version 0.9.0 checks exact prefix preservation of all 33,044 older records, NKE source-page references, manufacturer-specific grease reduction, closure-specific speed eligibility, matched-pair total width, and inch-to-metric dimensions. Browser tests include an NKE catalog record.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 

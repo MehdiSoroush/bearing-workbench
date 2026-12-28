@@ -1,10 +1,11 @@
-# Catalog provenance — v0.8.0
+# Catalog provenance — v0.9.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
+| NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
 | JTEKT / Koyo | 4,135 | BS004EN and six product pages |
 | NACHI | 4,026 | B2100E-4, including two individually sourced records |
@@ -16,7 +17,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 33,044 | 29 distinct bearing family labels |
+| Total | 36,252 | 30 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -199,10 +200,20 @@ Rows were aligned by table spread and group bore; printed decimal-comma notation
 
 Section 6.2.1 describes nominal oil speeds as thermal reference speeds under defined conditions. The 2,761 confirmed oil thermal reference values occupy the reference field; corresponding grease thermal values appear in record notes. All ZKL records lack independently confirmed speed limits and are excluded from default speed screening. Closure-specific speeds are withheld pending interpretation. Split bearings require manufacturer-specific mounting and operating checks. The extracted factual values do not establish current availability or redistribution rights.
 
+## NKE
+
+The [NKE General Catalogue 2018/10](https://www.fersa.com/wp-content/uploads/2025/06/NKE_Hauptkatalog_General_Catalogue_ENDE_compressed.pdf) comprises 1,040 PDF pages; SHA-256 `67ea8174ddd6d3c10e165e1472afaac3a138469e6ae544e6dbf4148ed6ff2d9b`. The two normalized files contain 1,487 ball-bearing and 1,721 roller-bearing or paired-design records from 149 selected primary product-table pages. Each record links to the source PDF page and identifies the printed page. The source publication contains a reproduction notice; see the repository's data-rights statement. No permission to redistribute catalog material is implied.
+
+Rows were parsed from the dimensional, rating and speed columns with explicit bore-group tracking. Paired continuation pages supplied masses only when row counts and bore sequences matched, with designation matching where printed. Metric tapered rollers use overall width T; inch-size records use checked metric equivalents. Face-to-face matched tapered roller pairs use total width 2T and the pair's ratings, not those of one bearing. The ISO alternative designation is recorded in the note when present rather than counted as a second product. Retaining-ring designs require a separate check of the actual mounting envelope.
+
+The NKE technical section (printed page 277, PDF page 282) specifies a 25% reduction of the tabulated kinematic limit for open grease-lubricated bearings. For open bearings, the tabulated limit is retained and its 75% grease value is stored separately. Closure-specific tabulated speeds for 642 sealed or shielded records are stored as grease ratings only; they are not used as oil limits. The 40 sealed double-row full-complement cylindrical designs have a stated speed rating without a confirmed limit basis; that value is retained in the note, not used for automatic screening. A thermal reference speed is not a limiting speed. Shielded bearings with a rotating outer ring require a further application-specific restriction (printed page 374).
+
+Nine source observations were excluded: five inch/metric inconsistencies (including rows with an inherited conflicting bore), one ambiguous designation, two inconsistent standard-series widths and one implausible dynamic/static rating ratio. Fifteen source masses were withheld after an envelope check, and seven continuation-page masses could not be matched reliably. The normalized subset contains 3,168 records with grease speed limits, 2,526 with tabulated kinematic limits, and 2,856 with masses. Product availability, technical suitability and catalog data rights remain subject to independent review. Other catalog sections including thrust bearings, sleeves, housing units and extended-inner-ring designs are not included in this batch.
+
 ## Source-link examples
 The separate source-linked dataset is recorded in `data/seed.csv` with row-specific public OEM sources, accessed 28 December 2026. Data status: Source-linked. Unknown values remain blank. Two NACHI entries omit speed limits because the lubricant-specific column interpretation has not been confirmed. All listed Timken C1 ratings are for one million revolutions.
 
 Four SKF overlaps (6205, 6305, 22212 E and W 6305) agree on the primary dimensions and C/C0 ratings. The 2018 catalog baseline takes precedence without modification. The alternative values and manufacturer product-page URLs remain available in the seed dataset and application bearing-details panel; the duplicate source observations do not inflate the searchable designation count or create duplicate screening candidates. Mass and family-label differences are not forcibly reconciled across editions.
 
 ## Expansion and use
-The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 12 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
+The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 13 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
