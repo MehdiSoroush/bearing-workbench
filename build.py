@@ -40,10 +40,10 @@ rows,alternate=build_catalog()
 seed='const SEED = '+json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 seed+='\nconst ALTERNATE = '+json.dumps(alternate,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 html=(src/'index.html').read_text(encoding='utf-8')
-for tag,content in {'STYLE':(src/'style.css').read_text(), 'ENGINE':(src/'engine.js').read_text(), 'CATALOG':(src/'catalog.js').read_text(), 'SEED':seed, 'APP':(src/'app.js').read_text()}.items():
+for tag,content in {'STYLE':(src/'style.css').read_text(encoding='utf-8'), 'ENGINE':(src/'engine.js').read_text(encoding='utf-8'), 'CATALOG':(src/'catalog.js').read_text(encoding='utf-8'), 'SEED':seed, 'APP':(src/'app.js').read_text(encoding='utf-8')}.items():
     html=html.replace('/*'+tag+'*/',content)
 (root/'dist').mkdir(exist_ok=True)
-(root/'dist/BearingWorkbench.html').write_text(html,encoding='utf-8')
+(root/'dist/BearingWorkbench.html').write_text(html,encoding='utf-8',newline='\n')
 with (root/'dist/catalog.csv').open('w',encoding='utf-8',newline='') as f:
     w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
 shutil.copyfile(root/'dist/BearingWorkbench.html',root/'launcher/BearingWorkbench.html')
