@@ -18,6 +18,6 @@ Required columns:
 
 Optional: Pu (fatigue load limit, kN), reference, limiting, grease, oil (rpm), mass (kg), url (HTTP(S)), page, pdf_page, note, status. Do not treat blank as zero. Reference speed is not a limit. Grease and oil speed limits are kept separate; generic catalog limiting speed is used when the chosen lubricant-specific field is absent. A generic limit does not certify performance in that lubrication condition.
 
-For CSV without brand, select the manufacturer in the application. The legacy input is compatible with the legacy SKF catalog.csv (fields code,family,d,D,B,C,C0,Pu,reference,limiting,mass,page,source,pdf_page). The full authorized SKF CSV is bundled unchanged; the builder maps it into the multi-brand schema and adds manufacturer source URLs using the retained PDF page indices.
+For CSV without brand, select the manufacturer in the application. The legacy input is compatible with the legacy SKF catalog.csv (fields code,family,d,D,B,C,C0,Pu,reference,limiting,mass,page,source,pdf_page). The original SKF CSV is bundled unchanged; the builder maps it into the multi-brand schema and adds manufacturer source URLs using the retained PDF page indices.
 
 Each new source batch should be reviewed for units, bearing variants, rating basis, speed basis, extraction accuracy, catalog edition and redistribution rights. Source-linked seed rows were individually checked against the public product pages listed in the CSV on 28 December 2026. Blank fields were left blank instead of inferred.
