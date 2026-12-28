@@ -6,7 +6,12 @@ const pos=(x,n)=>finite(x,n), nonneg=(x,n)=>finite(x,n,0,false);
 const numeric=(obj,fields)=>fields.forEach(k=>pos(obj[k],k));
 const checked=x=>{if(!Number.isFinite(x)||x<=0)throw new Error('Result outside supported numerical range.');return x};
 function exponent(type){if(type==='ball')return 3;if(type==='roller')return 10/3;throw new Error('Choose ball or roller bearing.')}
-function familyType(f){return /ball/i.test(f)?'ball':/roller/i.test(f)?'roller':null}
+function familyType(f){
+ const ball=/ball/i.test(f), roller=/roller/i.test(f);
+ // A combined assembly needs separate life calculations for its two components.
+ if(ball===roller)return null;
+ return ball?'ball':'roller';
+}
 function equivalent({Fr,Fa,X,Y,X0,Y0,radialFloor=false}){const v={Fr,Fa,X,Y,X0,Y0};Object.entries(v).forEach(([k,x])=>nonneg(x,k));const P=X*Fr+Y*Fa,P0=X0*Fr+Y0*Fa;return {P:checked(P),P0:checked(radialFloor?Math.max(Fr,P0):P0)}}
 function life(v){numeric(v,['C','C0','P','P0','rpm','target','safety','a1','aISO']);if(v.a1>1)throw Error('a₁ must not exceed 1 for reliability ≥90%.');const p=exponent(v.type);const millionRev=checked((v.C/v.P)**p),hours=checked(1e6*millionRev/(60*v.rpm)),modified=checked(hours*v.a1*v.aISO),staticSafety=checked(v.C0/v.P0),requiredC=checked(v.P*(v.target*60*v.rpm/1e6)**(1/p)),requiredC0=checked(v.P0*v.safety);return {p,millionRev,hours,modified,staticSafety,requiredC,requiredC0,basicPass:hours>=v.target,staticPass:staticSafety>=v.safety};}
 function duty(rows,type){

@@ -1,5 +1,11 @@
 # Version history
 
+## 0.5.0 — FAG and INA catalog expansion
+
+- Added 3,059 FAG and 541 INA designations from Schaeffler HR 1 (2006). The catalog now covers 13,646 designations across eight brands and 21 family labels.
+- Separated radial and axial rating information for 30 combined INA bearings and excluded them from single-exponent life calculations.
+- Added source preservation, speed classification, mass plausibility and browser checks.
+
 ## 0.4.0 — NSK catalog expansion
 
 - Added 2,488 NSK designations from E1103c and E1237d, bringing the catalog to 10,046 records.

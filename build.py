@@ -35,10 +35,13 @@ def build_catalog():
             old['note'] += ' Alternate product-page record retained in data/seed.csv; editions may differ.'
         else:
             records[k]=r
-    for brand in ('NTN', 'NSK'):
-        for row in read_rows(root / 'data' / f'{brand.lower()}.csv'):
-            if row['brand'] != brand or key(row) in records:
-                raise ValueError(f"Invalid or duplicate {brand} designation: {row['code']}")
+    catalogs = {'ntn.csv': {'NTN'}, 'nsk.csv': {'NSK'}, 'hr1.csv': {'FAG', 'INA'}}
+    for filename, brands in catalogs.items():
+        for row in read_rows(root / 'data' / filename):
+            if row.keys() != set(fields):
+                raise ValueError(f'Unexpected catalog columns in {filename}')
+            if row['brand'] not in brands or not row['code'].strip() or key(row) in records:
+                raise ValueError(f"Invalid or duplicate designation in {filename}: {key(row)}")
             records[key(row)] = row
     return list(records.values()),alternate
 rows,alternate=build_catalog()
