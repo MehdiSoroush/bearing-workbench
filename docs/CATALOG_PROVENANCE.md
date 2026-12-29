@@ -1,11 +1,11 @@
-# Catalog provenance — v0.14.0
+# Catalog provenance — v0.15.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 1,791 | Bearings General Catalogue, 2016 |
+| LYC | 2,133 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 39,923 | 31 distinct bearing family labels |
+| Total | 40,265 | 31 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -263,6 +263,12 @@ Printed pages 145–146 were excluded because the dynamic load rating column rep
 The file `data/lyc_angular.csv` contains 191 single-bearing designations from printed pages 263–278 and 450 matched pairs from printed pages 279–292 of the 2016 LYC catalogue. Each pair designation appears in the present-designation column for its arrangement. DT denotes tandem, DB back-to-back and DF face-to-face. Each arrangement contributes 150 records.
 
 Pair ratings and mass come directly from the assembly table. The published overall width 2B was checked against the single bearing of the same designation stem and boundary diameters. The manufacturer's angular contact guidance on printed pages 261–262 gives 80% of the single-bearing limit for a pair. Each lubricant-specific pair speed was retained only when the assembly table value met that limit. This check left nine grease limits and three oil limits empty. No replacement speeds were estimated.
+
+### Single-row tapered roller bearings
+
+The file `data/lyc_tapered.csv` contains 267 metric designations from printed pages 303–320 and 75 inch-series assemblies from pages 321–328 of the 2016 LYC catalogue. Assembly width T in mm supplies the normalized width field. The metric equivalents in the inch-series tables are recorded to the precision printed. Each inch-series identity retains the combined cone and cup designation. C and C0 come from the basic load rating columns in kN. The product table also uses the symbol C for outer-ring width in the dimensions section.
+
+The source provides both grease and oil limits for 327 assemblies. Both fields are empty for the remaining 15. Rows with incomplete assembly dimensions or repeated designations were excluded. Designation 30328 was omitted because its printed bore of 150 mm disagrees with bore code 28.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
