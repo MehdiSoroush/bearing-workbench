@@ -58,6 +58,7 @@ def build_catalog():
         'lyc_self_aligning.csv': {'LYC'},
         'lyc_angular.csv': {'LYC'},
         'lyc_tapered.csv': {'LYC'},
+        'lyc_multirow_tapered.csv': {'LYC'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
