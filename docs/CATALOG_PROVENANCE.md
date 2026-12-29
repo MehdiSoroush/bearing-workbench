@@ -1,10 +1,11 @@
-# Catalog provenance — v0.9.0
+# Catalog provenance — v0.10.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
+| KRW | 1,437 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
 | JTEKT / Koyo | 4,135 | BS004EN and six product pages |
@@ -17,7 +18,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 36,252 | 30 distinct bearing family labels |
+| Total | 37,689 | 30 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -215,5 +216,21 @@ The separate source-linked dataset is recorded in `data/seed.csv` with row-speci
 
 Four SKF overlaps (6205, 6305, 22212 E and W 6305) agree on the primary dimensions and C/C0 ratings. The 2018 catalog baseline takes precedence without modification. The alternative values and manufacturer product-page URLs remain available in the seed dataset and application bearing-details panel; the duplicate source observations do not inflate the searchable designation count or create duplicate screening candidates. Mass and family-label differences are not forcibly reconciled across editions.
 
+## KRW
+
+The historical source is *KRW Bearings Delivery Programme*, edition 2006. Each row in `data/krw.csv` includes the printed page and the corresponding PDF page. The source PDF has SHA-256 `19e9c412e14b8a31b23cbdce4d18ee3844c0433ae4e3625210dacabce7a7f185`. [Source PDF](https://bearingnet.eu/catalogs/catalog-krw.pdf)
+
+| Family | Printed pages | Records |
+|---|---:|---:|
+| Deep groove ball | 148–153 | 185 |
+| Angular contact ball | 158–162 | 165 |
+| Four-point contact ball | 166–168 | 104 |
+| Cylindrical roller | 180–194 | 550 |
+| Full complement cylindrical roller | 202–206 | 147 |
+| Barrel roller | 241–242 | 60 |
+| Spherical roller | 247–253 | 226 |
+
+The product tables present static rating C0 first and dynamic rating C second. Both ratings and the fatigue load limit Cu are in kN. Design limiting speed ng is available for all 1,437 designations. Thermal reference speed is available for 868. The tables give no lubricant-specific limit for these entries. Check the lubricant and permissible operating temperature separately. Two designations, 71836MP and NU2048E.M2A, were excluded pending confirmation of the published mass against their boundary dimensions.
+
 ## Expansion and use
-The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 13 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
+The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 14 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.

@@ -9,8 +9,8 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'36,252');
- assert.equal(await page.locator('#brandCount').innerText(),'13');
+ assert.equal(await page.locator('#recordCount').innerText(),'37,689');
+ assert.equal(await page.locator('#brandCount').innerText(),'14');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
  assert.equal(await page.locator('#familyCount').innerText(),'30');
@@ -18,6 +18,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['KRW','NU1808M2','KRW Bearings Delivery Programme 2006'],
   ['NKE','6205-2RS2','NKE General Catalogue 2018/10'],
   ['IKO','NA 4905UU','IKO Needle Roller Bearings'],
   ['IKO','CRBS 508 A UU','IKO Crossed Roller Bearings'],

@@ -34,24 +34,24 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,36252);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,36252);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,37689);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,37689);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,36227);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,37664);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  assert.equal(new Set(rows.map(r=>r.family)).size,30);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1437});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,36252);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,37689);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -487,4 +487,34 @@ test('NKE source examples, paired mounting width and lubricant-specific screenin
  assert.equal(B.screen([nke('6205')],{...p,mode:'oil'}).length,1);
  assert.equal(B.screen([nke('6205-2RS2')],{...p,rpm:1000,mode:'oil'}).length,0);
  assert.equal(B.screen([nke('6205-2RS2')],{...p,rpm:1000,mode:'grease'}).length,1);
+});
+
+test('KRW preserves the preceding catalog and maps seven product tables to the correct rating and speed fields', () => {
+ const path = require('node:path');
+ const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
+ const previous = raw.subarray(0, 10087895);
+ assert.equal(require('node:crypto').createHash('sha256').update(previous).digest('hex'),
+  'f1d81323645aa3053a9abdcb129af7bcf27411d648745a2c66918e63cffffa6e');
+ const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/krw.csv'), 'utf8'));
+ assert.equal(rows.filter(row => row.reference).length, 868);
+ for (const row of rows) {
+  assert.equal(Number(row.page) + 2, Number(row.pdf_page));
+  assert.equal(row.url, 'https://bearingnet.eu/catalogs/catalog-krw.pdf#page=' + row.pdf_page);
+  assert.ok(Number(row.limiting) > 0);
+  assert.equal(row.grease, '');
+  assert.equal(row.oil, '');
+ }
+ for (const [code, ...expected] of [
+  ['61916MA', 25, 24, 0.9, 6300, 5500],
+  ['71816MP', 14, 19, 0.3, 5600, null],
+  ['QJ1016MPA', 56, 83, 4, 8800, 5400],
+  ['NU1808M2', 7, 9, 1.2, 14880, null],
+  ['NCF3008V', 56, 68, 10, 6000, 4300],
+  ['20216MB', 139, 158, 22, 2120, null],
+  ['22216EA.S.M', 208, 260, 37, 2900, 3500]
+ ]) {
+  const row = rows.find(record => record.code === code);
+  const bearing = C.validate(row, '', row.status);
+  assert.deepEqual([bearing.C, bearing.C0, bearing.Pu, bearing.limiting, bearing.reference], expected, code);
+ }
 });
