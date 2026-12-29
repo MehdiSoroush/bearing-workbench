@@ -1,5 +1,10 @@
 # Version history
 
+## 0.17.0 — LYC single-row cylindrical roller bearings
+
+- Added 432 designations, bringing the catalog to 40,884 records, including 2,752 from LYC.
+- Recorded bore, outside diameter, width, basic ratings, grease and oil limits, mass and source pages.
+
 ## 0.16.0 — LYC multi-row tapered roller bearings
 
 - Added 45 double-row and 142 four-row assemblies. The catalog contains 40,452 records, including 2,320 from LYC.

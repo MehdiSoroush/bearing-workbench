@@ -1,11 +1,11 @@
-# Catalog provenance — v0.16.0
+# Catalog provenance — v0.17.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 2,320 | Bearings General Catalogue, 2016 |
+| LYC | 2,752 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 40,452 | 31 distinct bearing family labels |
+| Total | 40,884 | 31 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -275,6 +275,12 @@ The source provides both grease and oil limits for 327 assemblies. Both fields a
 The file `data/lyc_multirow_tapered.csv` contains 45 double-row assemblies from printed pages 343–352 and 142 four-row assemblies from pages 353–366 of the 2016 LYC catalogue. Only tables that explicitly identify overall width T were used. The preceding double-row tables on pages 329–342 use different width notation and were deferred. Each retained identity comes from the present-designation column. Compound cone and cup designations identify a single assembly.
 
 The width field contains T in mm. For example, 31326/DF has overall width T = 144 mm and ring width B = 132 mm. Both basic ratings apply to the assembly. None of these tables report speed limits, so the 187 records have empty speed fields.
+
+### Single-row cylindrical roller bearings
+
+The file `data/lyc_cylindrical.csv` contains 432 designations from printed pages 155–182 of the 2016 LYC catalogue. The selected tables contributed 82 N, 17 NF, 130 NJ and 203 NU designs. Their bores range from 17 to 1,600 mm. Spaces within designations were removed. The bore was checked against both its printed group and the bore encoded in the designation. Repeated designations and rows that could not be reconciled were excluded.
+
+Each record gives width B in mm, basic dynamic and static ratings in kN, grease and oil limiting speeds in rpm and mass in kg. Each URL identifies the PDF spread for the product row.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
