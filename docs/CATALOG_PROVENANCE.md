@@ -1,11 +1,11 @@
-# Catalog provenance — v0.15.0
+# Catalog provenance — v0.16.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 2,133 | Bearings General Catalogue, 2016 |
+| LYC | 2,320 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 40,265 | 31 distinct bearing family labels |
+| Total | 40,452 | 31 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -269,6 +269,12 @@ Pair ratings and mass come directly from the assembly table. The published overa
 The file `data/lyc_tapered.csv` contains 267 metric designations from printed pages 303–320 and 75 inch-series assemblies from pages 321–328 of the 2016 LYC catalogue. Assembly width T in mm supplies the normalized width field. The metric equivalents in the inch-series tables are recorded to the precision printed. Each inch-series identity retains the combined cone and cup designation. C and C0 come from the basic load rating columns in kN. The product table also uses the symbol C for outer-ring width in the dimensions section.
 
 The source provides both grease and oil limits for 327 assemblies. Both fields are empty for the remaining 15. Rows with incomplete assembly dimensions or repeated designations were excluded. Designation 30328 was omitted because its printed bore of 150 mm disagrees with bore code 28.
+
+### Multi-row tapered roller assemblies
+
+The file `data/lyc_multirow_tapered.csv` contains 45 double-row assemblies from printed pages 343–352 and 142 four-row assemblies from pages 353–366 of the 2016 LYC catalogue. Only tables that explicitly identify overall width T were used. The preceding double-row tables on pages 329–342 use different width notation and were deferred. Each retained identity comes from the present-designation column. Compound cone and cup designations identify a single assembly.
+
+The width field contains T in mm. For example, 31326/DF has overall width T = 144 mm and ring width B = 132 mm. Both basic ratings apply to the assembly. None of these tables report speed limits, so the 187 records have empty speed fields.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.

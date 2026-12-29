@@ -1,5 +1,10 @@
 # Version history
 
+## 0.16.0 — LYC multi-row tapered roller bearings
+
+- Added 45 double-row and 142 four-row assemblies. The catalog contains 40,452 records, including 2,320 from LYC.
+- Recorded assembly width T, basic dynamic and static load ratings and mass. Speed limits are unreported for this batch.
+
 ## 0.15.0 — LYC single-row tapered roller bearings
 
 - Added 267 metric and 75 inch-series designations. The catalog contains 40,265 records, including 2,133 from LYC.
