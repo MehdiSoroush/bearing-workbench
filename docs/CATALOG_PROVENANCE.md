@@ -1,10 +1,11 @@
-# Catalog provenance — v0.11.0
+# Catalog provenance — v0.12.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
+| LYC | 596 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -18,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 38,132 | 31 distinct bearing family labels |
+| Total | 38,728 | 31 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -245,5 +246,11 @@ The file `data/krw_cylindrical.csv` contains 443 additional designations from th
 
 Dimensions are the metric values printed in the tables. Each inch-series bore was also compared with its inch value. XLRJ4¼.MPB was excluded because 4¼ inches equals 107.95 mm and the same row gives 114.300 mm. The two entries for MRJA51/2E.M2 on printed page 195 have identical values and differ only in designation spacing. They count once. Unreported speeds and fatigue load limits remain empty.
 
+## LYC
+
+The file `data/lyc_ball.csv` contains 596 deep groove ball bearing designations from the 2016 *LYC Bearings General Catalogue*. Printed pages 101–120 contributed 287 records, the snap-ring-groove tables on pages 121–126 contributed 74, the shielded tables on pages 127–132 contributed 103 and the sealed tables on pages 133–140 contributed 132. A PDF page contains two printed pages. The CSV page field gives the left page and the record note gives the full spread. [Manufacturer catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf)
+
+Identities use the present designation column. Spaces within designations were removed. Metric dimensions, basic dynamic and static ratings in kN, lubricant-specific speeds in rpm and available mass in kg were matched to the same table row. Bore values were carried within the printed group and checked using two text layouts. Oil speed is omitted for double-closure designations. No generic limiting speed was inferred. Conflicting designations and ambiguous rows were excluded. The source PDF has SHA-256 `df075ae54b83dff5236dad1f9703052381c9b23b6f410f801a6232eb4e665b99`. The 2016 catalogue identifies LYC as its copyright holder and requires permission for reproduction of the catalogue.
+
 ## Expansion and use
-The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 14 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
+The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
