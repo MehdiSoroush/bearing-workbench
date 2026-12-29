@@ -9,7 +9,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'38,728');
+ assert.equal(await page.locator('#recordCount').innerText(),'39,282');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
@@ -18,6 +18,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['LYC','22205CAK/W33','LYC Bearings General Catalogue 2016'],
   ['LYC','6200-RS','LYC Bearings General Catalogue 2016'],
   ['KRW','NNU6908V','KRW Bearings Delivery Programme 2006'],
   ['KRW','NU1808M2','KRW Bearings Delivery Programme 2006'],
