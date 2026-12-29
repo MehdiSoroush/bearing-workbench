@@ -52,6 +52,7 @@ def build_catalog():
         'zkl_roller.csv': {'ZKL'},
         'nke_ball.csv': {'NKE'},
         'nke_roller.csv': {'NKE'},
+        'krw.csv': {'KRW'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):

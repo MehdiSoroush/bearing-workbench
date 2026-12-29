@@ -1,5 +1,10 @@
 # Version history
 
+## 0.10.0 — KRW catalog expansion
+
+- Added 1,437 KRW designations across seven radial bearing families, bringing the catalog to 37,689 records across 14 manufacturers.
+- Preserved the catalog’s separate design-limit and thermal reference speed fields, including unreported thermal reference speeds.
+
 ## 0.9.0 — NKE catalog expansion
 
 - Added 3,208 NKE radial bearing and matched tapered roller pair designations, totaling 36,252 searchable records across 13 brands.
