@@ -1,4 +1,4 @@
-# Validation — v0.14.0
+# Validation — v0.15.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 51 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 39,923 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 52 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 40,265 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -31,6 +31,8 @@ Version 0.12.0 verifies preservation of all 38,132 preceding records and tests L
 Version 0.13.0 verifies preservation of all 38,728 preceding records, cylindrical and tapered bore examples, and the exclusion of the suspect self-aligning ball rating table. The import cross-check reconciled ordered numerical columns between PDF coordinates and a separate layout extraction.
 
 Version 0.14.0 checks exact preservation of the 39,282 preceding records, single and paired rating examples, all pair widths and applicable speed limits. The browser test opens an LYC matched pair.
+
+Version 0.15.0 verifies preservation of all 39,923 preceding records, metric and inch-series mounting widths, load rating order and missing lubricant-specific limits. The browser test opens an inch-series cone and cup assembly.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 

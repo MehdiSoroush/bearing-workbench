@@ -1,5 +1,10 @@
 # Version history
 
+## 0.15.0 — LYC single-row tapered roller bearings
+
+- Added 267 metric and 75 inch-series designations. The catalog contains 40,265 records, including 2,133 from LYC.
+- Preserved overall mounting width and separate grease and oil limits where published.
+
 ## 0.14.0 — LYC angular contact bearings
 
 - Added 641 designations, bringing coverage to 39,923 records and LYC coverage to 1,791.
