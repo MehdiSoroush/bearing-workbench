@@ -1,11 +1,11 @@
-# Catalog provenance — v0.13.0
+# Catalog provenance — v0.14.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 1,150 | Bearings General Catalogue, 2016 |
+| LYC | 1,791 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 39,282 | 31 distinct bearing family labels |
+| Total | 39,923 | 31 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -257,6 +257,12 @@ Identities use the present designation column. Spaces within designations were r
 The file `data/lyc_self_aligning.csv` contains 16 self-aligning ball bearing designations from printed pages 147–148 and 538 spherical roller bearing designations from printed pages 215–234. Of the 554 entries, 291 have cylindrical bores and 263 have tapered bores. Only designations explicitly identified in the corresponding present-designation column are included. Where both bore designs share a row, their ratings, dimensions, lubricant-specific speeds and mass are the values published for that row.
 
 Printed pages 145–146 were excluded because the dynamic load rating column repeats the minimum corner-radius values. Entries with ambiguous or repeated designations were also excluded. The bore encoded by each retained designation agrees with its dimensional group in the table.
+
+### Angular contact ball bearings
+
+The file `data/lyc_angular.csv` contains 191 single-bearing designations from printed pages 263–278 and 450 matched pairs from printed pages 279–292 of the 2016 LYC catalogue. Each pair designation appears in the present-designation column for its arrangement. DT denotes tandem, DB back-to-back and DF face-to-face. Each arrangement contributes 150 records.
+
+Pair ratings and mass come directly from the assembly table. The published overall width 2B was checked against the single bearing of the same designation stem and boundary diameters. The manufacturer's angular contact guidance on printed pages 261–262 gives 80% of the single-bearing limit for a pair. Each lubricant-specific pair speed was retained only when the assembly table value met that limit. This check left nine grease limits and three oil limits empty. No replacement speeds were estimated.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.

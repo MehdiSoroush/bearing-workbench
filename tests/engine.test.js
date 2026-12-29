@@ -34,24 +34,24 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,39282);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,39282);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,39923);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,39923);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,39257);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,39898);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  assert.equal(new Set(rows.map(r=>r.family)).size,31);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:1150});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:1791});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,39282);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,39923);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -601,4 +601,29 @@ test('LYC self-aligning bearings preserve the existing catalog and distinguish b
    assert.deepEqual([b.d, b.D, b.B, b.C, b.C0, B.speedLimit(b, 'grease'), B.speedLimit(b, 'oil')], expected, code);
   }
  }
+});
+
+test('LYC angular contact pair widths, assembly ratings and speed eligibility', () => {
+ const path = require('node:path');
+ const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
+ assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 10864424)).digest('hex'),
+  '38d7dd08d11b084284eab67eb7b49a272450281f4bfe3616d3695d54b4e61aac');
+ const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_angular.csv'), 'utf8'));
+ const byCode = new Map(rows.map(row => [row.code, C.validate(row, '', row.status)]));
+ const pairs = [...byCode.values()].filter(b => b.family === 'Matched angular contact ball pair');
+ assert.equal(byCode.size, 641);
+ assert.equal(pairs.length, 450);
+ for (const suffix of ['/DT', '/DB', '/DF']) assert.equal(pairs.filter(b => b.code.endsWith(suffix)).length, 150);
+ for (const pair of pairs) {
+  const single = byCode.get(pair.code.slice(0, -3));
+  assert.deepEqual([pair.d, pair.D, pair.B], [single.d, single.D, 2 * single.B]);
+  for (const mode of ['grease', 'oil']) {
+   const limit = B.speedLimit(pair, mode);
+   if (limit !== null) assert.ok(5 * limit <= 4 * single[mode], pair.code);
+  }
+ }
+ assert.equal(pairs.filter(b => B.speedLimit(b, 'grease') === null).length, 9);
+ assert.equal(pairs.filter(b => B.speedLimit(b, 'oil') === null).length, 3);
+ const pair = byCode.get('7000C/DB');
+ assert.deepEqual([pair.B, pair.C, pair.C0, pair.mass, pair.grease, pair.oil], [16, 7.99, 4.42, 0.036, 14000, 20000]);
 });

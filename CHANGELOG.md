@@ -1,5 +1,10 @@
 # Version history
 
+## 0.14.0 — LYC angular contact bearings
+
+- Added 641 designations, bringing coverage to 39,923 records and LYC coverage to 1,791.
+- Added tandem, back-to-back and face-to-face pair records with assembly dimensions, ratings and lubricant-specific speed checks.
+
 ## 0.13.0 — LYC self-aligning bearings
 
 - Added 554 designations, bringing the catalog to 39,282 unique bearings and LYC coverage to 1,150.
