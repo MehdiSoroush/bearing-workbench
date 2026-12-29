@@ -1,5 +1,10 @@
 # Version history
 
+## 0.11.0 — KRW cylindrical roller bearings
+
+- Added 443 cylindrical roller bearings covering inch-series, double-row and multiple-row designs. The catalog now contains 38,132 designations across 14 manufacturers and 31 families.
+- Recorded separate grease and oil limits for the inch-series entries and preserved the published metric dimensions.
+
 ## 0.10.0 — KRW catalog expansion
 
 - Added 1,437 KRW designations across seven radial bearing families, bringing the catalog to 37,689 records across 14 manufacturers.
