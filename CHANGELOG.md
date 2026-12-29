@@ -1,5 +1,10 @@
 # Version history
 
+## 0.13.0 — LYC self-aligning bearings
+
+- Added 554 designations, bringing the catalog to 39,282 unique bearings and LYC coverage to 1,150.
+- Distinguished cylindrical and tapered bore designations and retained separate grease and oil speed limits.
+
 ## 0.12.0 — LYC deep groove ball bearings
 
 - Added 596 LYC designations, bringing the catalog to 38,728 records across 15 manufacturers and 31 families.
