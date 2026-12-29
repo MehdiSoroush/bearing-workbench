@@ -1,5 +1,10 @@
 # Version history
 
+## 0.12.0 — LYC deep groove ball bearings
+
+- Added 596 LYC designations, bringing the catalog to 38,728 records across 15 manufacturers and 31 families.
+- Retained separate grease and oil speed fields and checked grouped bore dimensions across the product tables.
+
 ## 0.11.0 — KRW cylindrical roller bearings
 
 - Added 443 cylindrical roller bearings covering inch-series, double-row and multiple-row designs. The catalog now contains 38,132 designations across 14 manufacturers and 31 families.
