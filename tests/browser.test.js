@@ -9,7 +9,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'40,884');
+ assert.equal(await page.locator('#recordCount').innerText(),'41,031');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
@@ -18,6 +18,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['LYC','NN3010K','LYC Bearings General Catalogue 2016'],
   ['LYC','NJ204M','LYC Bearings General Catalogue 2016'],
   ['LYC','382028','LYC Bearings General Catalogue 2016'],
   ['LYC','LM11749/LM11710','LYC Bearings General Catalogue 2016'],

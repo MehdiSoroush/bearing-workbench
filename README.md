@@ -21,12 +21,12 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **40,884 unique manufacturer and designation combinations** across 15 brands and 31 bearing family labels.
+The bundled dataset contains **41,031 unique manufacturer and designation combinations** across 15 brands and 31 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | RKB | 4,829 |
-| LYC | 2,752 |
+| LYC | 2,899 |
 | KRW | 1,880 |
 | NKE | 3,208 |
 | ZKL | 3,352 |
@@ -40,6 +40,8 @@ The bundled dataset contains **40,884 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 542 |
 | THK | 195 |
+
+Version 0.18.0 adds 45 LYC single-row NUP and 102 double-row NN and NNU cylindrical roller bearings. Each record links to its product table and includes separate grease and oil speed limits.
 
 Version 0.17.0 adds 432 LYC single-row cylindrical roller bearings from the N, NF, NJ and NU series. Each entry includes separate grease and oil limiting speeds.
 

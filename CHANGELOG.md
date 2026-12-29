@@ -1,5 +1,9 @@
 # Version history
 
+## 0.18.0 — LYC flanged and double-row cylindrical roller bearings
+
+- Added 45 NUP, 72 NN and 30 NNU designations. Catalog coverage totals 41,031 records, including 2,899 from LYC.
+
 ## 0.17.0 — LYC single-row cylindrical roller bearings
 
 - Added 432 designations, bringing the catalog to 40,884 records, including 2,752 from LYC.
