@@ -21,12 +21,12 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **37,689 unique manufacturer and designation combinations** across 14 brands and 30 bearing family labels.
+The bundled dataset contains **38,132 unique manufacturer and designation combinations** across 14 brands and 31 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | RKB | 4,829 |
-| KRW | 1,437 |
+| KRW | 1,880 |
 | NKE | 3,208 |
 | ZKL | 3,352 |
 | JTEKT / Koyo | 4,135 |
@@ -39,6 +39,8 @@ The bundled dataset contains **37,689 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 542 |
 | THK | 195 |
+
+Version 0.11.0 adds 443 KRW cylindrical roller bearings, including 65 inch-series designations with separate grease and oil speed limits. The multiple-row full complement designs are searchable as a separate family.
 
 Version 0.10.0 adds 1,437 KRW designations from seven radial bearing families in the 2006 delivery programme. Each record links to its product table. Check the current specification when using these historical ratings.
 
