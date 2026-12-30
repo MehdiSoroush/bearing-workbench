@@ -1,5 +1,10 @@
 # Version history
 
+## 0.31.0 — LYC thin-section ball bearings
+
+- Added 48 thin-section ball and 10 thin-section four-point contact ball designations. Catalog coverage totals 41,762 records, including 3,630 from LYC.
+- Documented the unresolved thin-section dimensions and specialty designs with incomplete load ratings.
+
 ## 0.30.0 — LYC spherical plain bearings
 
 - Added 79 radial, 17 angular contact and eight thrust designations. Catalog coverage totals 41,704 records, including 3,572 from LYC.

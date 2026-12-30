@@ -1,4 +1,4 @@
-# Validation — v0.30.0
+# Validation — v0.31.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 67 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,704 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 68 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,762 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -63,6 +63,8 @@ Version 0.28.0 verifies preservation of all 41,576 preceding records, confirms N
 Version 0.29.0 verifies preservation of all 41,590 preceding records, checks stud roller dimensions and verifies exclusion from bore-based screening. The browser test checks the stud labels and disabled calculation shortcuts.
 
 Version 0.30.0 verifies preservation of all 41,600 preceding records, checks overall dimensions and variant-specific sliding-contact ratings, and verifies that the new records are excluded from rolling-bearing screening. The browser test checks lookup, comparison access and the applicability message.
+
+Version 0.31.0 verifies preservation of all 41,704 preceding records and checks thin-section geometry, the four-point contact classification and separate lubricant speed limits. The browser test opens a sealed LYC thin-section four-point contact bearing.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 

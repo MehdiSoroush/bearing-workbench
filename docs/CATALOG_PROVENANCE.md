@@ -1,4 +1,4 @@
-# Catalog provenance — v0.30.0
+# Catalog provenance — v0.31.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,572 | Bearings General Catalogue, 2016 |
+| LYC | 3,630 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,704 | 43 distinct bearing family labels |
+| Total | 41,762 | 45 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -363,6 +363,14 @@ The file `data/lyc_spherical_plain.csv` contains 79 radial designations from [pr
 Designations listed on the same row use the corresponding published values. The parenthetical ratings for GEFZ19C and GEFZ25C are stored separately. GEFZ19S was already present on page 434. The unqualified GEFZ25 listing repeats the GEFZ25S dimensions and ratings, so it was treated as a repeat rather than a separate designation. The mass of GACZ152S is blank pending confirmation of the published 17.37 kg.
 
 The [rod-end tables on pages 443–446](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=225) use thread and housing dimensions specific to the assembly. Their cataloguing needs a separate representation of the mounting geometry.
+
+### Thin-section bearings
+
+The file `data/lyc_thin_section.csv` contains 48 TD and TF ball-bearing designations from [printed pages 447–450](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=227) and 10 TDQJ and TFQJ four-point contact designations from [pages 451–452](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=229). Metric bore values were checked against the printed inch values and the size pattern of the designations. Both basic ratings are in kN. The source gives grease limits for all retained designations and leaves oil limits blank for the five sealed designations.
+
+TD61100A has conflicting metric and inch bores. TD68508A and TD68608A conflict with the bore-size pattern. The printed width of TDQJ1108A needs confirmation against the rest of the TDQJ1 series. These four entries were held. The TD74400M record retains its published mounting dimensions and ratings. Its printed corner radius is flagged for confirmation before checking shoulder clearance.
+
+The FPXU and CRB entries and the other specialty listings on [pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) lack the pair of basic dynamic and static load ratings required by the current schema.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
