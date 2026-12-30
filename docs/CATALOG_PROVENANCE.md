@@ -1,11 +1,11 @@
-# Catalog provenance — v0.20.0
+# Catalog provenance — v0.21.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 2,998 | Bearings General Catalogue, 2016 |
+| LYC | 3,024 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,130 | 32 distinct bearing family labels |
+| Total | 41,156 | 32 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -295,6 +295,10 @@ Only rows whose full present designation and numeric dimension code agreed with 
 ### Needle roller bearings with inner rings
 
 The file `data/lyc_needle.csv` contains 27 single-row NA bearings from printed pages 241–244 and six double-row NA bearings from printed pages 247–248 of the 2016 LYC catalogue. Only assemblies with a published inner-ring bore d were included. The separate raceway diameters F and Fw were excluded from the bore field. Each row gives the outside diameter D, boundary width B, dynamic and static load ratings, grease and oil limiting speeds and mass. The note identifies single-row or double-row construction.
+
+### Four-point contact ball bearings
+
+The file `data/lyc_four_point.csv` contains 26 QJ, QJF and QJS designations from printed pages 293–296 of the 2016 LYC catalogue. Only rows with equal published B and T widths, a bore matching the designation, both basic ratings, both speed limits and mass were included. The speed fields follow the original column labels. QJ234N2 has a grease limit of 2,000 rpm and an oil limit of 1,500 rpm in this edition.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
