@@ -1,4 +1,4 @@
-# Catalog provenance — v0.34.0
+# Catalog provenance — v0.35.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,787 | Bearings General Catalogue, 2016 |
+| LYC | 3,791 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,919 | 45 distinct bearing family labels |
+| Total | 41,923 | 46 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -317,6 +317,12 @@ Only rows whose full present designation and numeric dimension code agreed with 
 ### Needle roller bearings with inner rings
 
 The file `data/lyc_needle.csv` contains 27 single-row NA bearings from printed pages 241–244 and six double-row NA bearings from printed pages 247–248 of the 2016 LYC catalogue. Only assemblies with a published inner-ring bore d were included. The separate raceway diameters F and Fw were excluded from the bore field. Each row gives the outside diameter D, boundary width B, dynamic and static load ratings, grease and oil limiting speeds and mass. The note identifies single-row or double-row construction.
+
+### Long cylindrical roller bearings
+
+The file `data/lyc_long_cylindrical.csv` contains four assemblies from [printed pages 253–254](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=130). The drawing identifies B as the outer ring width and b as the inner ring width. The normalized B field stores the larger width for mounting-envelope screening. For NAOL6/282WBJR, the published outer ring width is 87 mm and the inner ring width is 118 mm. Its normalized width is 118 mm. The note preserves both dimensions for checking ring-specific mounting clearances.
+
+Ten rows with present designations lack the inner ring width. A further row lists only the original designation 254941HKU. These eleven rows remain pending. The [archived LYC General Catalogue, p. G-9](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=194) was checked for the corresponding drawings and shared designations. Its shared rows also leave the inner ring width blank where the 2016 table does. The retained values come from the 2016 LYC table.
 
 ### Four-point contact ball bearings
 

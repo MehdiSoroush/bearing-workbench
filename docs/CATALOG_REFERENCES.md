@@ -31,6 +31,7 @@
 ## Additional reading and transcription checks
 
 - [JTEKT / Koyo · Ball & Roller Bearings, BS004JA, section B](https://koyo.jtekt.co.jp/support/catalog-download/uploads/catbs004ja_b.pdf)
+- [LYC · General Catalogue, archived long cylindrical roller table, p. G-9](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=194)
 - [NACHI · B2100E-4, Tri-State Bearing archive](https://www.tristate-bearing.com/ASSETS/DOCUMENTS/CMS/EN/BrandsCatalogPdf/Ball%26Roller-Bearings.pdf)
 - [NACHI · B2100E-4, Ložiska Chomutov archive](https://loziska-chomutov.cz/wp-content/uploads/2019/10/nachi_ball_roller_bearings_catalogue_b2100e-4_.pdf)
 - [Schaeffler FAG / INA · Rolling Bearings, HR 1, 2006, alternate PDF archive](https://www.hambini.com/download/schafflerhr1.pdf#page=99)

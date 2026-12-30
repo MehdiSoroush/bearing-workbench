@@ -1,19 +1,19 @@
 # LYC catalogue coverage audit
 
-This checkpoint compares the v0.34.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
+This checkpoint compares the v0.35.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
 
 | Result | Count |
 |---|---:|
-| LYC designations linked to source spreads | 3,787 |
-| Spreads with one or more linked records | 135 |
-| Product or component-table spreads with zero linked records | 20 |
+| LYC designations linked to source spreads | 3,791 |
+| Spreads with one or more linked records | 136 |
+| Product or component-table spreads with zero linked records | 19 |
 | Section contents, introductions and methods spreads | 24 |
 
 A spread can contain linked records and unresolved rows. The ledger counts designations admitted to the app. It does not estimate the number of unverified variants or use the spread count as a measure of designation completeness. Detailed exclusions are in [catalog provenance](CATALOG_PROVENANCE.md#lyc). The shared [catalogue references](CATALOG_REFERENCES.md) supply the links used by the app.
 
 ## Remaining recovery work
 
-1. Review the [long cylindrical roller table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=130), [large-bore angular contact singles](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=142) and [large-bore matched pairs](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=149). These spreads have ratings and require geometry or designation checks.
+1. Review the [large-bore angular contact singles](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=142) and [large-bore matched pairs](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=149). These spreads have ratings and require geometry or designation checks.
 2. Keep the [self-aligning ball table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=76) and [DX62/DXN62 table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) pending confirmation of the published ratings or units. The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
 
 ## Metric double-row recovery
@@ -27,6 +27,10 @@ The two spreads on printed pages 339–342 now contribute 26 assemblies. One add
 ## NNF double-row recovery
 
 The [NNF table on pages 199–200](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=103) contributes eight assemblies with both ring widths. Six rows lack one ring width. Resolve the overall envelope from an exact product drawing before importing those rows.
+
+## Long cylindrical roller recovery
+
+The [long cylindrical roller table on pages 253–254](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=130) contributes four assemblies with an explicit present designation and both ring widths. Ten rows lack inner ring width b. Another row lists only a legacy designation. Their mounting or identity evidence remains incomplete.
 
 ## Spread ledger
 
@@ -110,7 +114,7 @@ The [NNF table on pages 199–200](https://bearingfactory.es/products/LYC-Catalo
 | [247–248](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=127) | 127 | Needle roller, double-row inner-ring designs | 6 | Linked records |
 | [249–250](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) | 128 | Universal joint bearings | 0 | Basic ratings absent |
 | [251–252](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=129) | 129 | Universal joint bearings | 0 | Basic ratings absent |
-| [253–254](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=130) | 130 | Long cylindrical roller | 0 | Rated table. Verify envelope and designation basis |
+| [253–254](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=130) | 130 | Long cylindrical roller | 4 | Linked records |
 | [255–256](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=131) | 131 | Long cylindrical roller and cage assemblies | 0 | Component table. Basic ratings absent |
 | [257–258](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=132) | 132 | Angular contact ball introduction and methods | 0 | Reference |
 | [259–260](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=133) | 133 | Angular contact ball introduction and methods | 0 | Reference |
