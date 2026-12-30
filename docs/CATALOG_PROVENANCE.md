@@ -1,4 +1,4 @@
-# Catalog provenance — v0.35.0
+# Catalog provenance — v0.36.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,791 | Bearings General Catalogue, 2016 |
+| LYC | 3,797 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,923 | 46 distinct bearing family labels |
+| Total | 41,929 | 46 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -273,6 +273,12 @@ Printed pages 235–236 supply 17 split assemblies. B is the total mounting widt
 The file `data/lyc_angular.csv` contains 191 single-bearing designations from printed pages 263–278 and 450 matched pairs from printed pages 279–292 of the 2016 LYC catalogue. Each pair designation appears in the present-designation column for its arrangement. DT denotes tandem, DB back-to-back and DF face-to-face. Each arrangement contributes 150 records.
 
 Pair ratings and mass come directly from the assembly table. The published overall width 2B was checked against the single bearing of the same designation stem and boundary diameters. The manufacturer's angular contact guidance on printed pages 261–262 gives 80% of the single-bearing limit for a pair. Each lubricant-specific pair speed was retained only when the assembly table value met that limit. This check left nine grease limits and three oil limits empty. No replacement speeds were estimated.
+
+### Large-bore angular contact ball bearings
+
+The file `data/lyc_large_bore_angular.csv` adds three single bearings from [printed pages 277–278](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=142) where the published ring width B equals the maximum overall width T. The two other single-bearing rows, SN 70/1060MA YA and 70/1250 BMB, lack a published maximum T and remain pending confirmation of the mounting envelope.
+
+The [matched-pair table on pages 291–292](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=149) supplies two tandem pairs and one face-to-face pair. Each row uses the complete width 2B and the ratings of the assembly. LY-7027 is listed in the tandem column with no suffix. Its printed designation is retained. The published pair speeds are recorded in the notes. Their normalized grease and oil fields remain blank until the exact single-bearing variants can be checked against the catalogue's paired speed guidance.
 
 ### Single-row tapered roller bearings
 
