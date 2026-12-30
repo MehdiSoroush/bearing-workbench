@@ -31,7 +31,12 @@ Use the Tapered roller thrust family filter for the corresponding LYC bearings. 
 
 Use the Spherical roller thrust family filter for the corresponding LYC bearings. Verify the manufacturer load factors, permitted radial-to-axial load ratio, and minimum axial load for the specific bearing.
 
+For yoke-type track rollers, use the published bearing load ratings with the applicable equivalent load. Verify permissible track load, track material and contact geometry separately.
+
 ## References
+
+See [Catalogue references](CATALOG_REFERENCES.md) for all catalogue documents and supplemental publications.
+
 - ISO 281, Rolling bearings — Dynamic load ratings and rating life.
 - ISO 76, Rolling bearings — Static load ratings.
 - SKF Rolling bearings, publication 17000/1 EN: https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build a self-contained offline HTML artifact with no external dependencies."""
+from html import escape
 from pathlib import Path
-import csv, json, shutil
+from urllib.parse import urldefrag
+import csv, json, re, shutil
 root = Path(__file__).resolve().parent
 src = root / 'src'
 fields = 'brand code family d D B C C0 Pu reference limiting grease oil mass source url page pdf_page note status'.split()
@@ -70,6 +72,7 @@ def build_catalog():
         'lyc_thrust_cylindrical.csv': {'LYC'},
         'lyc_thrust_tapered.csv': {'LYC'},
         'lyc_thrust_spherical.csv': {'LYC'},
+        'lyc_track_roller.csv': {'LYC'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
@@ -81,11 +84,41 @@ def build_catalog():
                 raise ValueError(f"Invalid or duplicate designation in {filename}: {key(row)}")
             records[key(row)] = row
     return list(records.values()),alternate
+def render_catalog_references(rows):
+    path = root / 'docs/CATALOG_REFERENCES.md'
+    sections = []
+    cited = set()
+    for line in path.read_text(encoding='utf-8').splitlines()[1:]:
+        if not line:
+            continue
+        if line.startswith('## '):
+            sections.append((line[3:], []))
+            continue
+        match = re.fullmatch(r'- \[([^\]]+)\]\((https://[^\s)]+)\)', line)
+        if not match or not sections:
+            raise ValueError(f'Invalid reference in {path.name}: {line}')
+        title, url = match.groups()
+        if url in cited:
+            raise ValueError(f'Duplicate reference in {path.name}: {url}')
+        cited.add(url)
+        sections[-1][1].append(
+            f'<li><a href="{escape(url)}" target="_blank" rel="noopener">{escape(title)}</a></li>'
+        )
+
+    source_urls = {urldefrag(row['url']).url for row in rows if row['status'] == 'Catalog-derived'}
+    sources_with_citations = {urldefrag(url).url for url in cited}
+    missing = source_urls - sources_with_citations
+    if missing:
+        raise ValueError(f'Unlisted catalogue sources in {path.name}: ' + ', '.join(sorted(missing)))
+    return '\n'.join(f'<h2>{escape(title)}</h2>\n<ul>' + '\n'.join(links) + '</ul>'
+                     for title, links in sections)
+
+
 rows,alternate=build_catalog()
 seed='const SEED = '+json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 seed+='\nconst ALTERNATE = '+json.dumps(alternate,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 html=(src/'index.html').read_text(encoding='utf-8')
-for tag,content in {'STYLE':(src/'style.css').read_text(encoding='utf-8'), 'ENGINE':(src/'engine.js').read_text(encoding='utf-8'), 'CATALOG':(src/'catalog.js').read_text(encoding='utf-8'), 'SEED':seed, 'APP':(src/'app.js').read_text(encoding='utf-8')}.items():
+for tag,content in {'STYLE':(src/'style.css').read_text(encoding='utf-8'), 'ENGINE':(src/'engine.js').read_text(encoding='utf-8'), 'CATALOG':(src/'catalog.js').read_text(encoding='utf-8'), 'REFERENCES':render_catalog_references(rows), 'SEED':seed, 'APP':(src/'app.js').read_text(encoding='utf-8')}.items():
     html=html.replace('/*'+tag+'*/',content)
 (root/'dist').mkdir(exist_ok=True)
 (root/'dist/BearingWorkbench.html').write_text(html,encoding='utf-8',newline='\n')
