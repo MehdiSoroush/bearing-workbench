@@ -21,12 +21,12 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **41,762 unique manufacturer and designation combinations** across 15 brands and 45 bearing family labels.
+The bundled dataset contains **41,885 unique manufacturer and designation combinations** across 15 brands and 45 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | RKB | 4,829 |
-| LYC | 3,630 |
+| LYC | 3,753 |
 | KRW | 1,880 |
 | NKE | 3,208 |
 | ZKL | 3,352 |
@@ -40,6 +40,8 @@ The bundled dataset contains **41,762 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 542 |
 | THK | 195 |
+
+Version 0.32.0 adds 123 LYC metric double-row tapered roller assemblies and an audit of the LYC 2016 catalogue by printed spread.
 
 Version 0.31.0 adds 58 LYC thin-section ball bearings, including 10 four-point contact designations. Each record links to the product table and keeps lubricant-specific speed limits.
 
@@ -144,6 +146,7 @@ The CI workflow runs the automated tests and builds the Windows executable. Gene
 - [Calculation methods and applicability](docs/METHODS.md)
 - [Catalogue references and source links](docs/CATALOG_REFERENCES.md)
 - [Catalog provenance](docs/CATALOG_PROVENANCE.md)
+- [LYC catalogue coverage audit](docs/LYC_COVERAGE.md)
 - [Catalog schema and data governance](docs/DATA_SCHEMA.md)
 - [Validation](docs/VALIDATION.md)
 - [Version history](CHANGELOG.md)
