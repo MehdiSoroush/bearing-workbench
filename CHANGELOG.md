@@ -1,5 +1,9 @@
 # Version history
 
+## 0.24.0 — LYC double-direction and angular contact thrust ball bearings
+
+- Added six double-direction and 32 angular contact thrust ball designations. Catalog coverage totals 41,409 records across 35 bearing family labels, including 3,277 from LYC.
+
 ## 0.23.0 — LYC single-direction thrust ball bearings
 
 - Added 158 flat-back designations. Catalog coverage totals 41,371 records across 33 bearing family labels, including 3,239 from LYC.

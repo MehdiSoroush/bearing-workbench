@@ -23,6 +23,8 @@ For a matched angular contact pair, calculate equivalent loads for the complete 
 
 For the LYC flat-back single-direction thrust ball bearings, select the Thrust ball family when screening and enter verified equivalent axial loads for P and P0. The ratings apply to axial loading in the supported direction. Check minimum axial load and load direction against the manufacturer data.
 
+Use the Double-direction thrust ball or Angular contact thrust ball family filter for the corresponding LYC bearings. Verify the supported load directions and equivalent-load factors for the specific arrangement. The published contact angle is recorded in the catalog details.
+
 ## References
 - ISO 281, Rolling bearings — Dynamic load ratings and rating life.
 - ISO 76, Rolling bearings — Static load ratings.
