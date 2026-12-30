@@ -1,4 +1,4 @@
-# Validation — v0.37.0
+# Validation — v0.38.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 74 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,991 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 75 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,015 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -83,3 +83,5 @@ GitHub Actions records automated browser and Windows build results. Compilation 
 Catalog integrity tests do not independently establish the correctness or currency of every published manufacturer value. Coverage varies by manufacturer and family. Engineering applicability remains subject to manufacturer-specific checks and independent review.
 
 Version 0.37.0 verifies byte-for-byte preservation of all 41,929 preceding records. Regression checks cover the 62 archived LYC designations, their printed pages and bore variants, the archived load ratings and both lubricant speed limits. The browser test checks the stored catalogue link and transfers the 1203K ratings to the life form.
+
+Version 0.38.0 verifies byte-for-byte preservation of all 41,991 preceding records. The suite checks the converted ratings, shared fields and specific seal suffixes of all 24 LYC DX62/DXN62 designations. The browser test verifies record lookup, the source link, dimensional comparison and exclusion from automated life and lubrication transfer.

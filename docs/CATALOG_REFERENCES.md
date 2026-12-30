@@ -31,8 +31,10 @@
 
 ## Additional reading and transcription checks
 
+- [GMN · Ball Bearing Clutches, archived FK/FKN load-capacity tables](https://www.precise-rotation.ru/_ld/0/30_GMN_____GMN.pdf#page=2)
 - [JTEKT / Koyo · Ball & Roller Bearings, BS004JA, section B](https://koyo.jtekt.co.jp/support/catalog-download/uploads/catbs004ja_b.pdf)
 - [LYC · 2016 General Catalogue mirror, large-bore matched-pair table](https://melucci.it/wp-content/uploads/documents/melucci-lyc-catalog-2016.pdf#page=149)
+- [LYC · Other Special Bearings, catalogue excerpt, one-way bearings, pp. 427–428](https://res.lycbearing.com/upload/lyc-products-catalogue/20160913/2016IMQAjz7wsX.pdf#page=3)
 - [LYC · General Catalogue, archived long cylindrical roller table, p. G-9](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=194)
 - [NACHI · B2100E-4, Tri-State Bearing archive](https://www.tristate-bearing.com/ASSETS/DOCUMENTS/CMS/EN/BrandsCatalogPdf/Ball%26Roller-Bearings.pdf)
 - [NACHI · B2100E-4, Ložiska Chomutov archive](https://loziska-chomutov.cz/wp-content/uploads/2019/10/nachi_ball_roller_bearings_catalogue_b2100e-4_.pdf)

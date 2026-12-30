@@ -1,4 +1,4 @@
-# Catalog provenance — v0.37.0
+# Catalog provenance — v0.38.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,859 | Bearings General Catalogue, 2016 and archived D-series edition |
+| LYC | 3,883 | Bearings General Catalogue, 2016 and archived D-series edition |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,991 | 46 distinct bearing family labels |
+| Total | 42,015 | 47 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -382,7 +382,11 @@ The file `data/lyc_stud_track_roller.csv` contains 10 NUKR and NUKR X designatio
 
 ### One-way bearings
 
-The DX62 and DXN62 series on [printed pages 427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) publish torque and speed. Their load columns are labelled kN, with printed values such as 6555 and 3175 for DX6203. The load-unit basis requires confirmation before importing those values. The one-way tables on printed pages 429–432 publish torque and omit the basic load ratings required by the current schema. These designations remain pending.
+The file `data/lyc_one_way.csv` contains 24 open and sealed DX62/DXN62 designations from [printed pages 427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217). The [manufacturer-hosted excerpt](https://res.lycbearing.com/upload/lyc-products-catalogue/20160913/2016IMQAjz7wsX.pdf#page=3) confirms the printed designations, dimensions and horizontal alignment of the four variants in each bore group.
+
+The 2016 table labels its load columns kN. The [archived GMN Ball Bearing Clutches tables](https://www.precise-rotation.ru/_ld/0/30_GMN_____GMN.pdf#page=2) give the same dynamic and static figures explicitly in newtons for the FK and FKN sizes that LYC lists under corresponding designations. For sizes 6203–6208, the boundary dimensions, corner radius, speed and both loads match each size and seal variant. The DXN keyway dimensions also match. For DX6203, the printed 6555 and 3175 therefore become 6.555 and 3.175 kN. The GMN comparison establishes the unit interpretation. LYC supplies the designation, dimensions, load figures, torque and speed for each record. The torque in the note is the LYC value.
+
+The generic limiting-speed field stores the published rpm. LYC gives no lubricant-specific limit or mass. The records support lookup, dimensional comparison and export. Clutch selection and lubrication require the manufacturer's method, so these records are excluded from the built-in engineering calculations. DXN6304 and DXN6304-2RS remain pending because their printed corresponding designation points to size 6204, which has different boundary dimensions. The insert tables on printed pages 429–432 give torque and omit the ratings required by the current schema.
 
 ### Spherical plain bearings
 

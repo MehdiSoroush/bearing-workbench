@@ -34,24 +34,24 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,41991);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,41991);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42015);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42015);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,41966);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
- assert.equal(new Set(rows.map(r=>r.family)).size,46);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,41990);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ assert.equal(new Set(rows.map(r=>r.family)).size,47);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3859});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3883});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular','lyc_self_aligning_archived','lyc_one_way']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,41991);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42015);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -1223,4 +1223,37 @@ test('LYC archived self-aligning ball bearings retain edition-specific ratings a
   const b = C.validate(byCode.get(code), '', 'Catalog-derived');
   assert.deepEqual([b.d, b.D, b.B, b.C, b.C0, B.speedLimit(b, 'grease'), B.speedLimit(b, 'oil'), b.mass], expected, code);
  }
+});
+
+test('LYC DX62 and DXN62 clutches preserve N-to-kN ratings and exact variants', () => {
+ const path = require('node:path');
+ const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
+ assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11632258)).digest('hex'),
+  '4affee27f8154ee60f58f5c1963c9cb50adaec4ed1a9772a0d1b9716c32b189a');
+ const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_one_way.csv'), 'utf8'));
+ const byCode = new Map(rows.map(row => [row.code, row]));
+ assert.equal(rows.length, 24);
+ assert.equal(byCode.size, 24);
+ for (const [size, dxSeal, dxnSeal, d, D, width, Cn, C0n, torque, rpm] of [
+  ['6203', 'RS', 'RS', 17, 40, 12, 6555, 3175, 40, 3700],
+  ['6204', '2RS', '2RS', 20, 47, 14, 7325, 3870, 55, 3200],
+  ['6205', 'RS', '2RS', 25, 52, 15, 7980, 4570, 93, 2800],
+  ['6206', '2RS', 'RS', 30, 62, 16, 8450, 5290, 130, 2400],
+  ['6207', 'RS', '2RS', 35, 72, 17, 9295, 6700, 202, 1900],
+  ['6208', '2RS', '2RS', 40, 80, 18, 9295, 6700, 200, 1900]
+ ]) {
+  for (const code of ['DX'+size, 'DX'+size+'-'+dxSeal, 'DXN'+size, 'DXN'+size+'-'+dxnSeal]) {
+   const row = byCode.get(code);
+   assert.ok(row, code);
+   const b = C.validate(row, '', 'Catalog-derived');
+   assert.deepEqual([b.d, b.D, b.B, b.C, b.C0, b.limiting], [d, D, width, Cn/1000, C0n/1000, rpm], code);
+   assert.deepEqual([row.grease, row.oil, row.mass, row.pdf_page], ['', '', '', '217'], code);
+   assert.strictEqual(row.note.includes('Published torque '+torque+' N·m.'), true);
+   assert.equal(b.family, 'One-way clutch');
+   assert.equal(B.familyType(b.family), null);
+  }
+ }
+ const clutch = C.validate(byCode.get('DXN6203-RS'), '', 'Catalog-derived');
+ const dims = {d:17,maxD:40,maxB:12,P:1,P0:1,rpm:1000,target:1,safety:1,mode:'general'};
+ assert.equal(B.screen([clutch], dims).length, 0);
 });

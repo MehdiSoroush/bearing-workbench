@@ -1,22 +1,26 @@
 # LYC catalogue coverage audit
 
-This checkpoint compares the v0.37.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
+This checkpoint compares the v0.38.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
 
 | Result | Count |
 |---|---:|
-| LYC designations linked to 2016 source spreads | 3,797 |
+| LYC designations linked to 2016 source spreads | 3,821 |
 | LYC designations sourced from the archived edition | 62 |
-| Total LYC designations | 3,859 |
-| Spreads with one or more linked records | 138 |
-| Product or component-table spreads with zero linked records | 17 |
+| Total LYC designations | 3,883 |
+| Spreads with one or more linked records | 139 |
+| Product or component-table spreads with zero linked records | 16 |
 | Section contents, introductions and methods spreads | 24 |
 
 A spread can contain linked records and unresolved rows. The spread ledger counts designations sourced from the 2016 edition. It does not estimate the number of unverified variants or use the spread count as a measure of designation completeness. Detailed exclusions are in [catalog provenance](CATALOG_PROVENANCE.md#lyc). The shared [catalogue references](CATALOG_REFERENCES.md) supply the links used by the app.
 
 ## Remaining recovery work
 
-1. Verify the load ratings and units for the [DX62/DXN62 table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) against a separate LYC edition or exact product sheets.
+1. Seek an exact LYC product reference for DXN6304 and DXN6304-2RS. The printed corresponding designation points to a different size.
 2. Seek exact LYC rating evidence for the 1206TN1 variant. The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
+
+## One-way clutch recovery
+
+The [DX62/DXN62 table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) contributes 24 designations on printed pages 427–428. The matching [archived GMN FK/FKN tables](https://www.precise-rotation.ru/_ld/0/30_GMN_____GMN.pdf#page=2) give the same load figures in newtons. The import converts those LYC figures to kN and preserves the LYC torque and published limiting speed. Two DXN6304 variants remain pending.
 
 ## Self-aligning ball recovery
 
@@ -211,7 +215,7 @@ The [single-bearing](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=1
 | [421–422](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=214) | 214 | Clutch bearings | 0 | Basic ratings absent |
 | [423–424](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=215) | 215 | Other special bearings contents | 0 | Reference |
 | [425–426](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=216) | 216 | Yoke and stud track rollers | 24 | Linked records |
-| [427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) | 217 | One-way bearings, DX62 and DXN62 | 0 | Load-rating units need confirmation |
+| [427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) | 217 | One-way bearings, DX62 and DXN62 | 24 | Linked records. DXN6304 variants pending |
 | [429–430](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=218) | 218 | One-way bearings, DX400 and DX8000 | 0 | Torque tables. Basic ratings absent |
 | [431–432](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=219) | 219 | One-way bearings, DX400 and DX8000 | 0 | Torque tables. Basic ratings absent |
 | [433–434](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=220) | 220 | Radial spherical plain bearings | 43 | Linked records |

@@ -1,5 +1,10 @@
 # Version history
 
+## 0.38.0 — LYC DX62 and DXN62 one-way clutches
+
+- Added 24 open and sealed variants from [printed pages 427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217). Catalog coverage totals 42,015 records, including 3,883 from LYC.
+- Normalized load ratings from N to kN after checking corresponding archived GMN tables. Preserved LYC torque, dimensions and published limiting speed. The new family supports lookup, boundary comparison and export.
+
 ## 0.37.0 — LYC self-aligning ball bearings
 
 - Added 62 cylindrical- and tapered-bore designations from printed pages D-3–D-5 of the [archived LYC General Catalogue](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=106). Catalog coverage totals 41,991 records, including 3,859 from LYC.
