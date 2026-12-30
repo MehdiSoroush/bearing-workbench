@@ -21,6 +21,8 @@ A single life exponent applies only to a family identified as either ball or rol
 
 For a matched angular contact pair, calculate equivalent loads for the complete arrangement using manufacturer data for DB (back-to-back), DF (face-to-face) or DT (tandem). The catalog already provides the pair ratings and overall mounting width. Applying a second multiplier to the dynamic rating or width would double-count the pair.
 
+For the LYC flat-back single-direction thrust ball bearings, select the Thrust ball family when screening and enter verified equivalent axial loads for P and P0. The ratings apply to axial loading in the supported direction. Check minimum axial load and load direction against the manufacturer data.
+
 ## References
 - ISO 281, Rolling bearings — Dynamic load ratings and rating life.
 - ISO 76, Rolling bearings — Static load ratings.

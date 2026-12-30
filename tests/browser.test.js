@@ -9,15 +9,16 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'41,213');
+ assert.equal(await page.locator('#recordCount').innerText(),'41,371');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'32');
+ assert.equal(await page.locator('#familyCount').innerText(),'33');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['LYC','51100','LYC Bearings General Catalogue 2016'],
   ['LYC','240/850D-1/W33','LYC Bearings General Catalogue 2016'],
   ['LYC','QJ234N2','LYC Bearings General Catalogue 2016'],
   ['LYC','NA6905A','LYC Bearings General Catalogue 2016'],
@@ -43,6 +44,14 @@ const C=require('../src/catalog');const fs=require('node:fs');
   await page.locator('#search').fill(code);
   await page.locator('#catalogRows').getByRole('button',{name:code,exact:true}).click();
   assert.ok((await page.locator('#detail').innerText()).includes(source));
+  if(code==='51100'){
+   assert.match(await page.locator('#detail').innerText(),/Single-direction axial loads/);
+   await page.locator('#toLife').click();
+   assert.equal(await page.locator('#l_type').inputValue(),'ball');
+   assert.equal(await page.locator('#l_C').inputValue(),'10');
+   assert.equal(await page.locator('#l_C0').inputValue(),'13.3');
+   await page.locator('[data-view="catalog"]').click();
+  }
   if(code==='RB 2508'){
    await page.locator('#toLife').click();
    assert.equal(await page.locator('#l_type').inputValue(),'roller');
