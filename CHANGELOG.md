@@ -1,5 +1,10 @@
 # Version history
 
+## 0.40.0 — INA yoke-type track rollers
+
+- Added 45 INA NATR and NATV designations from [TPI 108, printed page 9](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=11), including 26 contact-sealed PP variants. The catalogue contains 42,061 records.
+- Recorded the remaining LYC source gaps in the coverage audit and moved active catalogue expansion to Schaeffler.
+
 ## 0.39.0 — LYC 1206TN1
 
 - Added 1206TN1 from the [LYC online self-aligning ball bearing catalogue](https://www.lycbearing.com/products/self-aligning-ball-bearings/). The exact variant has dynamic and static ratings of 15.6 and 5.85 kN. Catalogue coverage totals 42,016 records, including 3,884 from LYC.
