@@ -33,6 +33,8 @@ Use the Spherical roller thrust family filter for the corresponding LYC bearings
 
 For yoke-type track rollers, use the published bearing load ratings with the applicable equivalent load. Verify permissible track load, track material and contact geometry separately.
 
+Stud-type track rollers require verification of the stud fit, permissible stud load, track contact and lubrication. The application provides catalogue lookup and data export for these designations.
+
 ## References
 
 See [Catalogue references](CATALOG_REFERENCES.md) for all catalogue documents and supplemental publications.

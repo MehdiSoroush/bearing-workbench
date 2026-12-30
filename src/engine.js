@@ -6,7 +6,9 @@ const pos=(x,n)=>finite(x,n), nonneg=(x,n)=>finite(x,n,0,false);
 const numeric=(obj,fields)=>fields.forEach(k=>pos(obj[k],k));
 const checked=x=>{if(!Number.isFinite(x)||x<=0)throw new Error('Result outside supported numerical range.');return x};
 function exponent(type){if(type==='ball')return 3;if(type==='roller')return 10/3;throw new Error('Choose ball or roller bearing.')}
+function isStudTrackRoller(family){return /^\s*stud-type track roller\s*$/i.test(family);}
 function familyType(f){
+ if(isStudTrackRoller(f))return null;
  const ball=/ball/i.test(f), roller=/roller/i.test(f);
  // A combined assembly needs separate life calculations for its two components.
  if(ball===roller)return null;
@@ -30,5 +32,5 @@ function screen(records,v){
   let type=familyType(r.family);if(!type)return null;
   let calc=life({...v,C:r.C,C0:r.C0,type,a1:1,aISO:1});const limit=speedLimit(r,v.mode);return {r,...calc,limit,speedStatus:limit==null?'Unknown':v.rpm>limit?'Exceeds':'Within'};}).filter(Boolean).filter(a=>a.basicPass&&a.staticPass&&a.speedStatus!=='Exceeds'&&(v.allowUnknown||a.speedStatus!=='Unknown')).sort((a,b)=>b.hours-a.hours);
 }
-return {exponent,familyType,equivalent,life,duty,frequency,lubrication,screen,speedLimit};
+return {exponent,familyType,isStudTrackRoller,equivalent,life,duty,frequency,lubrication,screen,speedLimit};
 });

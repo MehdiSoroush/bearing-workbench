@@ -1,5 +1,10 @@
 # Version history
 
+## 0.29.0 — LYC stud-type track rollers
+
+- Added 10 LYC NUKR and NUKR X designations. Catalog coverage totals 41,600 records, including 3,468 from LYC.
+- Kept the stud geometry separate from bore-based comparison and screening. Documented missing or unconfirmed one-way bearing ratings.
+
 ## 0.28.0 — Catalogue references and LYC yoke-type track rollers
 
 - Added linked catalogue references to the repository and the offline app. The build checks that every catalogue-derived row points to a listed source.

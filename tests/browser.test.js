@@ -9,15 +9,16 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'41,590');
+ assert.equal(await page.locator('#recordCount').innerText(),'41,600');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'39');
+ assert.equal(await page.locator('#familyCount').innerText(),'40');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['LYC','NUKR35X','LYC Bearings General Catalogue 2016'],
   ['LYC','NUTR50X','LYC Bearings General Catalogue 2016'],
   ['LYC','29464/P6','LYC Bearings General Catalogue 2016'],
   ['LYC','91742 DS','LYC Bearings General Catalogue 2016'],
@@ -59,6 +60,14 @@ const C=require('../src/catalog');const fs=require('node:fs');
    assert.equal(await page.locator('#l_C').inputValue(),'76.8');
    assert.equal(await page.locator('#l_C0').inputValue(),'316.8');
    await page.locator('[data-view="catalog"]').click();
+  }
+  if(code==='NUKR35X'){
+   assert.match(await page.locator('#detail').innerText(),/Stud diameter d/);
+   assert.match(await page.locator('#detail').innerText(),/Overall length B/);
+   for(const id of ['toLife','toCompare','toLube']) assert.ok(await page.locator('#'+id).isDisabled());
+   await page.locator('#boreFilter').fill('16');
+   assert.equal(await page.locator('#catalogRows').getByRole('button',{name:code,exact:true}).count(),0);
+   await page.locator('#boreFilter').fill('');
   }
   if(code==='51100'){
    assert.match(await page.locator('#detail').innerText(),/Single-direction axial loads/);
