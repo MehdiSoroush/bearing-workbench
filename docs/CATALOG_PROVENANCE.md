@@ -1,4 +1,4 @@
-# Catalog provenance — v0.31.0
+# Catalog provenance — v0.32.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,630 | Bearings General Catalogue, 2016 |
+| LYC | 3,753 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,762 | 45 distinct bearing family labels |
+| Total | 41,885 | 45 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -250,6 +250,8 @@ Dimensions are the metric values printed in the tables. Each inch-series bore wa
 
 ## LYC
 
+See the [LYC coverage audit](LYC_COVERAGE.md) for counts and remaining gaps by printed spread.
+
 The file `data/lyc_ball.csv` contains 596 deep groove ball bearing designations from the 2016 *LYC Bearings General Catalogue*. Printed pages 101–120 contributed 287 records, the snap-ring-groove tables on pages 121–126 contributed 74, the shielded tables on pages 127–132 contributed 103 and the sealed tables on pages 133–140 contributed 132. A PDF page contains two printed pages. The CSV page field gives the left page and the record note gives the full spread. [Manufacturer catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf)
 
 Identities use the present designation column. Spaces within designations were removed. Metric dimensions, basic dynamic and static ratings in kN, lubricant-specific speeds in rpm and available mass in kg were matched to the same table row. Bore values were carried within the printed group and checked using two text layouts. Oil speed is omitted for double-closure designations. No generic limiting speed was inferred. Conflicting designations and ambiguous rows were excluded. The source PDF has SHA-256 `df075ae54b83dff5236dad1f9703052381c9b23b6f410f801a6232eb4e665b99`. The 2016 catalogue identifies LYC as its copyright holder and requires permission for reproduction of the catalogue.
@@ -280,9 +282,11 @@ The source provides both grease and oil limits for 327 assemblies. Both fields a
 
 ### Multi-row tapered roller assemblies
 
-The file `data/lyc_multirow_tapered.csv` contains 45 double-row assemblies from printed pages 343–352 and 142 four-row assemblies from pages 353–366 of the 2016 LYC catalogue. Only tables that explicitly identify overall width T were used. The preceding double-row tables on pages 329–342 use different width notation and were deferred. Each retained identity comes from the present-designation column. Compound cone and cup designations identify a single assembly.
+The file `data/lyc_multirow_tapered.csv` contains 45 double-row assemblies from printed pages 343–352 and 142 four-row assemblies from pages 353–366 of the 2016 LYC catalogue. These tables identify overall width T. Each retained identity comes from the present-designation column. Compound cone and cup designations identify a single assembly.
 
 The width field contains T in mm. For example, 31326/DF has overall width T = 144 mm and ring width B = 132 mm. Both basic ratings apply to the assembly. None of these tables report speed limits, so the 187 records have empty speed fields.
+
+The file `data/lyc_metric_double_row_tapered.csv` adds 123 metric assemblies from [printed pages 329–338](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=168). The drawings identify B as the overall width and C as the outer ring width. The normalized B field uses the former. Separate rating columns supply the dynamic and static values. The notes retain the outer ring width and the speed fields remain empty. The inch-series tables on pages 339–342 remain pending verification.
 
 ### Single-row cylindrical roller bearings
 

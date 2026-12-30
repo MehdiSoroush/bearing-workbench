@@ -1,5 +1,10 @@
 # Version history
 
+## 0.32.0 — LYC coverage audit and metric double-row tapered rollers
+
+- Added 123 metric double-row tapered roller assemblies from printed pages 329–338. Catalog coverage totals 41,885 records, including 3,753 from LYC.
+- Added a linked audit of the LYC catalogue by printed spread, including zero-record tables and their outstanding checks.
+
 ## 0.31.0 — LYC thin-section ball bearings
 
 - Added 48 thin-section ball and 10 thin-section four-point contact ball designations. Catalog coverage totals 41,762 records, including 3,630 from LYC.
