@@ -1,4 +1,4 @@
-# Catalog provenance — v0.29.0
+# Catalog provenance — v0.30.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,468 | Bearings General Catalogue, 2016 |
+| LYC | 3,572 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,600 | 40 distinct bearing family labels |
+| Total | 41,704 | 43 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -355,6 +355,14 @@ The file `data/lyc_stud_track_roller.csv` contains 10 NUKR and NUKR X designatio
 ### One-way bearings
 
 The DX62 and DXN62 series on [printed pages 427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) publish torque and speed. Their load columns are labelled kN, with printed values such as 6555 and 3175 for DX6203. The load-unit basis requires confirmation before importing those values. The one-way tables on printed pages 429–432 publish torque and omit the basic load ratings required by the current schema. These designations remain pending.
+
+### Spherical plain bearings
+
+The file `data/lyc_spherical_plain.csv` contains 79 radial designations from [printed pages 433–438](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=220), 17 angular contact designations from [pages 439–440](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=223) and eight thrust designations from [pages 441–442](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=224). Overall mounting dimensions B, T and H from the respective drawings populate the normalized B field. The approximate tilt angle is in each record note. The tables give sliding-contact ratings directly in kN and omit limiting speeds.
+
+Designations listed on the same row use the corresponding published values. The parenthetical ratings for GEFZ19C and GEFZ25C are stored separately. GEFZ19S was already present on page 434. The unqualified GEFZ25 listing repeats the GEFZ25S dimensions and ratings, so it was treated as a repeat rather than a separate designation. The mass of GACZ152S is blank pending confirmation of the published 17.37 kg.
+
+The [rod-end tables on pages 443–446](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=225) use thread and housing dimensions specific to the assembly. Their cataloguing needs a separate representation of the mounting geometry.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.

@@ -35,6 +35,8 @@ For yoke-type track rollers, use the published bearing load ratings with the app
 
 Stud-type track rollers require verification of the stud fit, permissible stud load, track contact and lubrication. The application provides catalogue lookup and data export for these designations.
 
+Spherical plain bearings use sliding contact. The app provides lookup, dimensional comparison and export for these designations. Use the manufacturer’s spherical plain bearing method to evaluate life, sliding velocity, permissible load, tilt and lubrication.
+
 ## References
 
 See [Catalogue references](CATALOG_REFERENCES.md) for all catalogue documents and supplemental publications.
