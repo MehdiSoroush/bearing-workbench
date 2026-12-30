@@ -1,5 +1,9 @@
 # Version history
 
+## 0.23.0 — LYC single-direction thrust ball bearings
+
+- Added 158 flat-back designations. Catalog coverage totals 41,371 records across 33 bearing family labels, including 3,239 from LYC.
+
 ## 0.22.0 — LYC spherical roller bearing variants and split assemblies
 
 - Added 37 cylindrical-bore variants, three tapered-bore variants and 17 split assemblies. Catalog coverage totals 41,213 records, including 3,081 from LYC.

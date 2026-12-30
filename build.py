@@ -65,6 +65,7 @@ def build_catalog():
         'lyc_needle.csv': {'LYC'},
         'lyc_four_point.csv': {'LYC'},
         'lyc_spherical.csv': {'LYC'},
+        'lyc_thrust_ball.csv': {'LYC'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
