@@ -1,5 +1,10 @@
 # Version history
 
+## 0.30.0 — LYC spherical plain bearings
+
+- Added 79 radial, 17 angular contact and eight thrust designations. Catalog coverage totals 41,704 records, including 3,572 from LYC.
+- Documented sliding-contact rating applicability and the separate geometry of rod ends.
+
 ## 0.29.0 — LYC stud-type track rollers
 
 - Added 10 LYC NUKR and NUKR X designations. Catalog coverage totals 41,600 records, including 3,468 from LYC.

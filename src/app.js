@@ -40,6 +40,7 @@ function inspect(r){
  if(!r){$('detail').innerHTML='<p class="empty">Select a bearing to inspect its data.</p>';return;}
  const canRate=Boolean(Bearing.familyType(r.family));
  const stud=Bearing.isStudTrackRoller(r.family);
+ const plain=/spherical plain$/i.test(r.family);
  const combined=r.family==='Combined needle roller / angular contact ball';
  const metrics=[
   [stud?'Stud diameter d':'Bore d',r.d,'mm'],['Outside D',r.D,'mm'],[stud?'Overall length B':'Width B / T',r.B,'mm'],
@@ -49,7 +50,8 @@ function inspect(r){
   ['Oil speed',r.oil,'rpm'],['Mass',r.mass,'kg']
  ];
  const source=r.url?'<a target="_blank" rel="noopener" href="'+E(r.url)+'">'+E(r.source)+'</a>':E(r.source);
- const notice=stud?'Stud mounting requires its own fit and track-load checks.':combined?'The radial roller and axial ball components require separate life calculations.':
+ const notice=plain?'Sliding-contact ratings require the manufacturer’s spherical plain bearing method.':
+  stud?'Stud mounting requires its own fit and track-load checks.':combined?'The radial roller and axial ball components require separate life calculations.':
   'Life transfer requires a single bearing type (ball or roller).';
  $('detail').innerHTML='<div class="detail-brand">'+E(r.brand)+'</div><div class="detail-title">'+E(r.code)+'</div>'+
   '<p class="muted">'+E(r.family)+' · '+E(r.status)+'</p>'+
@@ -62,7 +64,7 @@ function inspect(r){
   '<button id="toLube" class="secondary">Use dimensions</button></div>';
  $('toLife').disabled=!canRate;
  $('toCompare').disabled=stud;
- $('toLube').disabled=stud;
+ $('toLube').disabled=stud||plain;
  $('toLife').onclick=()=>useLife(r);
  $('toCompare').onclick=()=>{set('c_d',r.d);set('c_D',r.D);set('c_B',r.B);show('compare');compare();};
  $('toLube').onclick=()=>{set('g_D',r.D);set('g_B',r.B);$('lubeOut').innerHTML='';show('lube');};
