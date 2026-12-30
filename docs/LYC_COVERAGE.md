@@ -1,20 +1,26 @@
 # LYC catalogue coverage audit
 
-This checkpoint compares the v0.36.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
+This checkpoint compares the v0.37.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
 
 | Result | Count |
 |---|---:|
-| LYC designations linked to source spreads | 3,797 |
+| LYC designations linked to 2016 source spreads | 3,797 |
+| LYC designations sourced from the archived edition | 62 |
+| Total LYC designations | 3,859 |
 | Spreads with one or more linked records | 138 |
 | Product or component-table spreads with zero linked records | 17 |
 | Section contents, introductions and methods spreads | 24 |
 
-A spread can contain linked records and unresolved rows. The ledger counts designations admitted to the app. It does not estimate the number of unverified variants or use the spread count as a measure of designation completeness. Detailed exclusions are in [catalog provenance](CATALOG_PROVENANCE.md#lyc). The shared [catalogue references](CATALOG_REFERENCES.md) supply the links used by the app.
+A spread can contain linked records and unresolved rows. The spread ledger counts designations sourced from the 2016 edition. It does not estimate the number of unverified variants or use the spread count as a measure of designation completeness. Detailed exclusions are in [catalog provenance](CATALOG_PROVENANCE.md#lyc). The shared [catalogue references](CATALOG_REFERENCES.md) supply the links used by the app.
 
 ## Remaining recovery work
 
-1. Compare the [self-aligning ball table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=76) with a separate LYC edition or equivalent manufacturer evidence. The printed dynamic ratings repeat the corner-radius values.
-2. Keep the [DX62/DXN62 table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) pending confirmation of the published ratings or units. The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
+1. Verify the load ratings and units for the [DX62/DXN62 table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) against a separate LYC edition or exact product sheets.
+2. Seek exact LYC rating evidence for the 1206TN1 variant. The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
+
+## Self-aligning ball recovery
+
+The [archived LYC General Catalogue](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=106) supplies 62 designations corresponding to the 2016 table on printed pages 145–146. Every imported value comes from printed pages D-3–D-5 of the archive. The 2016 table was used to match present designations and boundary dimensions. It contributes zero direct records in the spread ledger below.
 
 ## Metric double-row recovery
 
@@ -64,7 +70,7 @@ The [single-bearing](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=1
 | [139–140](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=73) | 73 | Deep groove ball, sealed | 19 | Linked records |
 | [141–142](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=74) | 74 | Self-aligning ball introduction | 0 | Reference |
 | [143–144](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=75) | 75 | Self-aligning ball introduction | 0 | Reference |
-| [145–146](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=76) | 76 | Self-aligning ball | 0 | Dynamic rating needs confirmation |
+| [145–146](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=76) | 76 | Self-aligning ball | 0 | 62 designations sourced from the archived edition. 1206TN1 pending |
 | [147–148](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=77) | 77 | Self-aligning ball | 16 | Linked records |
 | [149–150](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=78) | 78 | Cylindrical roller introduction and methods | 0 | Reference |
 | [151–152](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=79) | 79 | Cylindrical roller introduction and methods | 0 | Reference |

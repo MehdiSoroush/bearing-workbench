@@ -34,15 +34,15 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,41929);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,41929);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,41991);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,41991);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,41904);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,41966);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  assert.equal(new Set(rows.map(r=>r.family)).size,46);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3797});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3859});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
  for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
@@ -51,7 +51,7 @@ test('catalog build preserves all source numerical fields and alternate editions
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,41929);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,41991);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -1189,4 +1189,38 @@ test('LYC large-bore angular contact assemblies retain matched geometry and rati
  const input = {d:1180,maxD:1420,maxB:212,P:2,P0:2,rpm:50,target:1,safety:1,mode:'grease'};
  assert.equal(B.screen([pair], input).length, 0);
  assert.equal(B.screen([pair], {...input, allowUnknown:true})[0].speedStatus, 'Unknown');
+});
+
+test('LYC archived self-aligning ball bearings retain edition-specific ratings and variants', () => {
+ const path = require('node:path');
+ const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
+ assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11615451)).digest('hex'),
+  'd97339f0e6a5b9de2b1117fa102422e3f3f2ebd7365baaba9a1f676b98618ab4');
+ const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_self_aligning_archived.csv'), 'utf8'));
+ const byCode = new Map(rows.map(row => [row.code, row]));
+ assert.equal(rows.length, 62);
+ assert.equal(byCode.size, 62);
+ assert.ok(!C.parseCSV(raw.toString('utf8')).some(row => row.brand === 'LYC' && row.code === '1206TN1'));
+ assert.deepEqual(['D-3', 'D-4', 'D-5'].map(page => rows.filter(row => row.page === page).length), [28, 30, 4]);
+ for (const row of rows) {
+  const bearing = C.validate(row, '', 'Catalog-derived');
+  assert.equal(bearing.family, 'Self-aligning ball');
+  assert.equal(row.source, 'LYC Bearings General Catalogue, archived D-series edition');
+  assert.match(row.url, /pioneerbearings\.com\/LYC%20General%20Catalog\.pdf#page=106$/);
+  const tapered = row.code.endsWith('K');
+  const counterpart = byCode.get(tapered ? row.code.slice(0, -1) : row.code + 'K');
+  assert.ok(counterpart, row.code);
+  const fields = ['page', 'd', 'D', 'B', 'C', 'C0', 'grease', 'oil', 'mass'];
+  assert.deepEqual(fields.map(key => row[key]), fields.map(key => counterpart[key]), row.code);
+  assert.match(row.note, tapered ? /^Tapered bore/ : /^Cylindrical bore/);
+ }
+ for (const [code, ...expected] of [
+  ['1203K', 17, 40, 12, 7.93, 2.45, 12000, 16000, 0.076],
+  ['2208', 40, 80, 23, 17.2, 9.45, 6300, 8000, 0.53],
+  ['1309K', 45, 100, 25, 37.7, 16, 5000, 6300, 0.96],
+  ['2212K', 60, 110, 28, 26.2, 16.8, 4500, 5600, 1.15]
+ ]) {
+  const b = C.validate(byCode.get(code), '', 'Catalog-derived');
+  assert.deepEqual([b.d, b.D, b.B, b.C, b.C0, B.speedLimit(b, 'grease'), B.speedLimit(b, 'oil'), b.mass], expected, code);
+ }
 });
