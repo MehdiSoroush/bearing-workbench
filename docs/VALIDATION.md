@@ -1,4 +1,4 @@
-# Validation — v0.32.0
+# Validation — v0.33.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 69 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,885 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 70 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,911 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -67,6 +67,8 @@ Version 0.30.0 verifies preservation of all 41,600 preceding records, checks ove
 Version 0.31.0 verifies preservation of all 41,704 preceding records and checks thin-section geometry, the four-point contact classification and separate lubricant speed limits. The browser test opens a sealed LYC thin-section four-point contact bearing.
 
 Version 0.32.0 verifies preservation of all 41,762 preceding records and checks how the recovered metric double-row taper tables map width, ratings and unknown speed limits. The browser test opens a matched LYC double-row arrangement.
+
+Version 0.33.0 verifies preservation of all 41,885 preceding records and checks inch-series bore precision, overall widths, distinct cone and cup assembly identities, and blank speed limits. The browser test opens an LYC inch-series assembly.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 

@@ -1,25 +1,28 @@
 # LYC catalogue coverage audit
 
-This checkpoint compares the v0.32.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
+This checkpoint compares the v0.33.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
 
 | Result | Count |
 |---|---:|
-| LYC designations linked to source spreads | 3,753 |
-| Spreads with one or more linked records | 132 |
-| Product or component-table spreads with zero linked records | 23 |
+| LYC designations linked to source spreads | 3,779 |
+| Spreads with one or more linked records | 134 |
+| Product or component-table spreads with zero linked records | 21 |
 | Section contents, introductions and methods spreads | 24 |
 
 A spread can contain linked records and unresolved rows. The ledger counts designations admitted to the app. It does not estimate the number of unverified variants or use the spread count as a measure of designation completeness. Detailed exclusions are in [catalog provenance](CATALOG_PROVENANCE.md#lyc). The shared [catalogue references](CATALOG_REFERENCES.md) supply the links used by the app.
 
 ## Remaining recovery work
 
-1. Verify the inch-series double-row tapered assemblies on [pages 339–342](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=173). Both basic ratings are present. Check cone and cup pairings, overall width B and repeat identities before import.
-2. Review the [NNF double-row table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=103), [long cylindrical roller table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=130), [large-bore angular contact singles](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=142) and [large-bore matched pairs](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=149). These spreads have ratings and require geometry or designation checks.
-3. Keep the [self-aligning ball table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=76) and [DX62/DXN62 table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) pending confirmation of the published ratings or units. The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
+1. Review the [NNF double-row table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=103), [long cylindrical roller table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=130), [large-bore angular contact singles](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=142) and [large-bore matched pairs](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=149). These spreads have ratings and require geometry or designation checks.
+2. Keep the [self-aligning ball table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=76) and [DX62/DXN62 table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) pending confirmation of the published ratings or units. The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
 
 ## Metric double-row recovery
 
 The five metric B/C spreads on printed pages 329–338 now contribute 123 rated assemblies. The drawings show B across the whole assembly and C across the outer ring. Both readings were checked against the PDF table. The other 22 observed rows were held. Twelve lack a verified present designation or fall outside the checked designation patterns. Seven lack a required mounting dimension or rating. Three flag a bore or width conflict. These are row-level counts for this recovery batch.
+
+## Inch-series double-row recovery
+
+The two spreads on printed pages 339–342 now contribute 26 assemblies. One additional row repeats the existing rated designation EE420800D/421450. Eleven rows remain pending. Six lack a verified present designation, two lack overall width B, and three require assembly or component designation confirmation.
 
 ## Spread ledger
 
@@ -146,8 +149,8 @@ The five metric B/C spreads on printed pages 329–338 now contribute 123 rated 
 | [333–334](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=170) | 170 | Double-row tapered roller, metric, B/C tables | 28 | Linked records |
 | [335–336](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=171) | 171 | Double-row tapered roller, metric, B/C tables | 27 | Linked records |
 | [337–338](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=172) | 172 | Double-row tapered roller, metric, B/C tables | 23 | Linked records |
-| [339–340](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=173) | 173 | Double-row tapered roller, inch, B/C tables | 0 | Rated tables. Verify cone and cup pairings and repeated identities |
-| [341–342](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=174) | 174 | Double-row tapered roller, inch, B/C tables | 0 | Rated tables. Verify cone and cup pairings and repeated identities |
+| [339–340](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=173) | 173 | Double-row tapered roller, inch, B/C tables | 17 | Linked records |
+| [341–342](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=174) | 174 | Double-row tapered roller, inch, B/C tables | 9 | Linked records |
 | [343–344](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=175) | 175 | Double-row tapered roller, T/B tables | 17 | Linked records |
 | [345–346](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=176) | 176 | Double-row tapered roller, T/B tables | 12 | Linked records |
 | [347–348](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=177) | 177 | Double-row tapered roller, T/B tables | 12 | Linked records |
