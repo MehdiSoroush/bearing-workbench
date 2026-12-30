@@ -1,5 +1,9 @@
 # Version history
 
+## 0.25.0 — LYC cylindrical roller thrust bearings
+
+- Added 65 designations from printed pages 393–398. Catalog coverage totals 41,474 records across 36 bearing family labels, including 3,342 from LYC.
+
 ## 0.24.0 — LYC double-direction and angular contact thrust ball bearings
 
 - Added six double-direction and 32 angular contact thrust ball designations. Catalog coverage totals 41,409 records across 35 bearing family labels, including 3,277 from LYC.
