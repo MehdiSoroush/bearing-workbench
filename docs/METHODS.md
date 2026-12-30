@@ -27,6 +27,8 @@ Use the Double-direction thrust ball or Angular contact thrust ball family filte
 
 Use the Cylindrical roller thrust family filter when screening the corresponding LYC bearings. Verify the supported load direction, equivalent axial loads and minimum axial load for the specific arrangement.
 
+Use the Tapered roller thrust family filter for the corresponding LYC bearings. Verify the supported load directions and equivalent axial loads for the specific bearing arrangement.
+
 ## References
 - ISO 281, Rolling bearings — Dynamic load ratings and rating life.
 - ISO 76, Rolling bearings — Static load ratings.
