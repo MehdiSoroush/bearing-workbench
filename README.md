@@ -21,12 +21,12 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **42,015 unique manufacturer and designation combinations** across 15 brands and 47 bearing family labels.
+The bundled dataset contains **42,016 unique manufacturer and designation combinations** across 15 brands and 47 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | RKB | 4,829 |
-| LYC | 3,883 |
+| LYC | 3,884 |
 | KRW | 1,880 |
 | NKE | 3,208 |
 | ZKL | 3,352 |
@@ -40,6 +40,8 @@ The bundled dataset contains **42,015 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 542 |
 | THK | 195 |
+
+Version 0.39.0 adds the LYC 1206TN1 self-aligning ball bearing using the exact variant in the [manufacturer’s online catalogue](https://www.lycbearing.com/products/self-aligning-ball-bearings/).
 
 Version 0.38.0 adds 24 LYC DX62 and DXN62 one-way clutch designations from [printed pages 427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217). The catalogue lists the load ratings in kN after checking the original figures against the [archived GMN FK/FKN tables](https://www.precise-rotation.ru/_ld/0/30_GMN_____GMN.pdf#page=2).
 

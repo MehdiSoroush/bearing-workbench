@@ -9,7 +9,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'42,015');
+ assert.equal(await page.locator('#recordCount').innerText(),'42,016');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
@@ -19,6 +19,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
   ['LYC','DXN6206-RS','LYC Bearings General Catalogue 2016'],
+  ['LYC','1206TN1','LYC online self-aligning ball bearing catalogue'],
   ['LYC','1203K','LYC Bearings General Catalogue, archived D-series edition'],
   ['LYC','SN 718/1180 AC/DF','LYC Bearings General Catalogue 2016'],
   ['LYC','NAOL6/282WBJR','LYC Bearings General Catalogue 2016'],
@@ -83,6 +84,14 @@ const C=require('../src/catalog');const fs=require('node:fs');
    assert.ok(!(await page.locator('#s_family option').allTextContents()).includes('One-way clutch'));
    await page.locator('#toCompare').click();
    assert.match(await page.locator('#compareOut').innerText(),/DXN6206-RS/);
+   await page.locator('[data-view="catalog"]').click();
+  }
+  if(code==='1206TN1'){
+   assert.equal(await page.locator('#detail a[href*="lycbearing.com"]').getAttribute('href'),'https://www.lycbearing.com/products/self-aligning-ball-bearings/');
+   await page.locator('#toLife').click();
+   assert.equal(await page.locator('#l_type').inputValue(),'ball');
+   assert.equal(await page.locator('#l_C').inputValue(),'15.6');
+   assert.equal(await page.locator('#l_C0').inputValue(),'5.85');
    await page.locator('[data-view="catalog"]').click();
   }
   if(code==='1203K'){
