@@ -1,11 +1,11 @@
-# Catalog provenance — v0.26.0
+# Catalog provenance — v0.27.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,354 | Bearings General Catalogue, 2016 |
+| LYC | 3,444 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,486 | 37 distinct bearing family labels |
+| Total | 41,576 | 38 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -331,6 +331,12 @@ Both grease and oil limits are blank for 89324 and 817/610M/P4YB5 because the so
 The file `data/lyc_thrust_tapered.csv` contains 12 designations from printed pages 399–400. The normalized B field uses the overall assembly height H. Both grease and oil speed limits are available for every included designation. The 91742 and 91742 DS variants retain their respective heights of 122 mm and 150 mm.
 
 T135 was excluded because its printed bore of 84.925 mm exceeds its 76.2 mm outside diameter. The table gives a mass of 798 kg for 99464M, which exceeds the mass of a solid steel ring of the stated dimensions. The mass field is blank pending confirmation.
+
+### Spherical roller thrust bearings
+
+The file `data/lyc_thrust_spherical.csv` contains 90 present designations from printed pages 401–408. Bore d and outside diameter D follow the assembly drawing. The normalized B field uses the overall height H. The table also uses the symbols B and C for individual washer thicknesses. The normalized C field uses the dynamic load rating in kN. All retained rows supply separate grease and oil limits.
+
+The supplementary designations LY-Z089, LY-Z092 and LY-Z088 were deferred because their bores could not be verified against a designation reference. The 29428 row has a bore-code discrepancy and 29292 gives D1 greater than D. The dynamic ratings printed for 29238, 294/750 and 294/800 need confirmation against comparable series entries. Those rows were omitted. The printed mass of 3.88 kg for 9069480 needs confirmation, so its mass field is blank.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
