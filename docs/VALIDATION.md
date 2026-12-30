@@ -1,4 +1,4 @@
-# Validation — v0.26.0
+# Validation — v0.27.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 63 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,486 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 64 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,576 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -55,6 +55,8 @@ Version 0.24.0 verifies preservation of all 41,371 preceding records and checks 
 Version 0.25.0 verifies preservation of all 41,409 preceding records and checks cylindrical roller thrust bearing dimensions, fractional bores, basic ratings and blank optional data. The browser test opens an LYC cylindrical roller thrust bearing and transfers its ratings to the life form.
 
 Version 0.26.0 verifies preservation of all 41,474 preceding records and checks tapered roller thrust assembly heights, ratings, speed limits and unknown mass. The browser test opens an LYC tapered roller thrust variant.
+
+Version 0.27.0 verifies preservation of all 41,486 preceding records and checks spherical roller thrust assembly heights, the distinction between washer thickness and dynamic load rating, and lubricant-specific speeds. The browser test opens an LYC spherical roller thrust bearing.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 

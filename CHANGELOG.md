@@ -1,5 +1,9 @@
 # Version history
 
+## 0.27.0 — LYC spherical roller thrust bearings
+
+- Added 90 designations from printed pages 401–408. Catalog coverage totals 41,576 records across 38 bearing family labels, including 3,444 from LYC.
+
 ## 0.26.0 — LYC tapered roller thrust bearings
 
 - Added 12 designations from printed pages 399–400. Catalog coverage totals 41,486 records across 37 bearing family labels, including 3,354 from LYC.
