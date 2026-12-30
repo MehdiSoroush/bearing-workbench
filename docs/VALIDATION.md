@@ -1,4 +1,4 @@
-# Validation — v0.24.0
+# Validation — v0.25.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 61 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,409 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 62 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,474 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -51,6 +51,8 @@ Version 0.22.0 verifies preservation of all 41,156 preceding records, checks sph
 Version 0.23.0 verifies preservation of all 41,213 preceding records, checks shaft-washer bore and assembly height for single-direction thrust ball bearings, and tests lubricant-specific screening. The browser test opens an LYC thrust ball bearing and transfers its axial ratings to the life form.
 
 Version 0.24.0 verifies preservation of all 41,371 preceding records and checks shaft-washer bore, overall height, contact angle and speed fields in the new thrust ball records. The browser test opens records from both new bearing families.
+
+Version 0.25.0 verifies preservation of all 41,409 preceding records and checks cylindrical roller thrust bearing dimensions, fractional bores, basic ratings and blank optional data. The browser test opens an LYC cylindrical roller thrust bearing and transfers its ratings to the life form.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 

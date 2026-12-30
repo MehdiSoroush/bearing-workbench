@@ -9,15 +9,16 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'41,409');
+ assert.equal(await page.locator('#recordCount').innerText(),'41,474');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'35');
+ assert.equal(await page.locator('#familyCount').innerText(),'36');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['LYC','817/34.925','LYC Bearings General Catalogue 2016'],
   ['LYC','527/950.8YB2','LYC Bearings General Catalogue 2016'],
   ['LYC','567284','LYC Bearings General Catalogue 2016'],
   ['LYC','51100','LYC Bearings General Catalogue 2016'],
@@ -48,6 +49,14 @@ const C=require('../src/catalog');const fs=require('node:fs');
   assert.ok((await page.locator('#detail').innerText()).includes(source));
   if(code==='527/950.8YB2') assert.match(await page.locator('#detail').innerText(),/Housing washer bore d2 = 950\.8 mm/);
   if(code==='567284') assert.match(await page.locator('#detail').innerText(),/Contact angle 45°/);
+  if(code==='817/34.925'){
+   assert.match(await page.locator('#detail').innerText(),/Overall height H/);
+   await page.locator('#toLife').click();
+   assert.equal(await page.locator('#l_type').inputValue(),'roller');
+   assert.equal(await page.locator('#l_C').inputValue(),'76.8');
+   assert.equal(await page.locator('#l_C0').inputValue(),'316.8');
+   await page.locator('[data-view="catalog"]').click();
+  }
   if(code==='51100'){
    assert.match(await page.locator('#detail').innerText(),/Single-direction axial loads/);
    await page.locator('#toLife').click();
