@@ -9,15 +9,16 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'41,576');
+ assert.equal(await page.locator('#recordCount').innerText(),'41,590');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'38');
+ assert.equal(await page.locator('#familyCount').innerText(),'39');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['LYC','NUTR50X','LYC Bearings General Catalogue 2016'],
   ['LYC','29464/P6','LYC Bearings General Catalogue 2016'],
   ['LYC','91742 DS','LYC Bearings General Catalogue 2016'],
   ['LYC','817/34.925','LYC Bearings General Catalogue 2016'],
@@ -124,6 +125,15 @@ const C=require('../src/catalog');const fs=require('node:fs');
  await page.locator('#confirmImport').check();await page.locator('#import').click();
  await page.locator('#importOut').getByText(/1 imported/).waitFor();
  await page.locator('[data-view="catalog"]').click();await page.locator('#brandFilter').selectOption('');await page.locator('#search').fill('ABC');assert.match(await page.locator('#catalogRows').innerText(),/ABC/);
+ await page.locator('[data-view="about"]').click();
+ const references = fs.readFileSync('docs/CATALOG_REFERENCES.md','utf8');
+ const expectedUrls = [...references.matchAll(/^- \[[^\]]+\]\((https:\/\/[^\s)]+)\)$/gm)].map(match=>match[1]);
+ const displayedUrls = await page.locator('#catalogReferences a').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+ assert.ok(expectedUrls.length>=25);
+ assert.deepEqual(displayedUrls,expectedUrls);
+ const version = fs.readFileSync('CITATION.cff','utf8').match(/^version: (\S+)$/m)[1];
+ assert.ok((await page.locator('#about h1 + p').innerText()).includes('Version '+version));
+ assert.ok((await page.locator('.sidebar-foot small').innerText()).includes('v'+version));
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed.');
  }finally{await b.close()}

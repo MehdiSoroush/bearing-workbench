@@ -1,5 +1,10 @@
 # Version history
 
+## 0.28.0 — Catalogue references and LYC yoke-type track rollers
+
+- Added linked catalogue references to the repository and the offline app. The build checks that every catalogue-derived row points to a listed source.
+- Added 14 LYC NUTR and NUTR X designations. Catalog coverage totals 41,590 records across 39 bearing family labels, including 3,458 from LYC.
+
 ## 0.27.0 — LYC spherical roller thrust bearings
 
 - Added 90 designations from printed pages 401–408. Catalog coverage totals 41,576 records across 38 bearing family labels, including 3,444 from LYC.

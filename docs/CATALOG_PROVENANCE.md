@@ -1,11 +1,13 @@
-# Catalog provenance — v0.27.0
+# Catalog provenance — v0.28.0
+
+The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,444 | Bearings General Catalogue, 2016 |
+| LYC | 3,458 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +21,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,576 | 38 distinct bearing family labels |
+| Total | 41,590 | 39 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -337,6 +339,16 @@ T135 was excluded because its printed bore of 84.925 mm exceeds its 76.2 mm outs
 The file `data/lyc_thrust_spherical.csv` contains 90 present designations from printed pages 401–408. Bore d and outside diameter D follow the assembly drawing. The normalized B field uses the overall height H. The table also uses the symbols B and C for individual washer thicknesses. The normalized C field uses the dynamic load rating in kN. All retained rows supply separate grease and oil limits.
 
 The supplementary designations LY-Z089, LY-Z092 and LY-Z088 were deferred because their bores could not be verified against a designation reference. The 29428 row has a bore-code discrepancy and 29292 gives D1 greater than D. The dynamic ratings printed for 29238, 294/750 and 294/800 need confirmation against comparable series entries. Those rows were omitted. The printed mass of 3.88 kg for 9069480 needs confirmation, so its mass field is blank.
+
+### Hub, redirection, pump and clutch bearings
+
+The tables on printed pages 411–422 list designations and boundary dimensions. They omit the basic dynamic and static load ratings required by the current catalogue schema. These product groups remain pending matching manufacturer rating data.
+
+### Yoke-type track rollers
+
+The file `data/lyc_track_roller.csv` contains 14 NUTR and NUTR X designations from the yoke-type table on printed pages 425–426. Both variants in each row use the shared dimensions, load ratings, grease limit and mass that LYC publishes for that row. The normalized B field uses the overall bearing width. The outer ring width is recorded in the note. Oil limits are blank. Verify track contact and permissible track load separately.
+
+The stud-type NUKR table requires a separate review of stud diameter, mounting length and the reported dynamic rating for NUKR40 and NUKR40X.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
