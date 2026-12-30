@@ -1,5 +1,9 @@
 # Version history
 
+## 0.19.0 — LYC four-row cylindrical roller bearings
+
+- Added 66 assemblies and a four-row cylindrical roller family. The catalog contains 41,097 designations across 15 brands and 32 families.
+
 ## 0.18.0 — LYC flanged and double-row cylindrical roller bearings
 
 - Added 45 NUP, 72 NN and 30 NNU designations. Catalog coverage totals 41,031 records, including 2,899 from LYC.
