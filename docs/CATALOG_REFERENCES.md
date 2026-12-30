@@ -37,3 +37,6 @@
 - [SKF · Rolling bearings 17000/1 EN, basic rating life and lubrication](https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf#page=91)
 - [SKF · Spectrum Analysis, rolling-element defect frequencies](https://cdn.skfmediahub.skf.com/api/public/0901d1968024acef/pdf_preview_medium/0901d1968024acef_pdf_preview_medium.pdf#page=18)
 - [THK · Cross-Roller Ring, nominal life and equivalent load](https://tech.thk.com/en/products/pdf/en_a18_010.pdf)
+- [Timken · EE722115 cone and related 722186CD cup](https://cad.timken.com/item/tapered-roller-bearings---single-cones/tapered-roller-bearings-single-cones-imperial/ee722115)
+- [Timken · HM259049 / HM259010D double-row assembly](https://cad.timken.com/item/timken--double-row-tapered-roller-bearing/tapered-roller-bearings---tdo--tapered-double-oute/hm259049-hm259010d)
+- [Timken · HM926749 cone bore and HM926710 cup dimensions](https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-imperi-2/hm926749-hm926710)

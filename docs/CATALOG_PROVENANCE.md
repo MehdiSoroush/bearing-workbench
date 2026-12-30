@@ -1,4 +1,4 @@
-# Catalog provenance — v0.32.0
+# Catalog provenance — v0.33.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,753 | Bearings General Catalogue, 2016 |
+| LYC | 3,779 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,885 | 45 distinct bearing family labels |
+| Total | 41,911 | 45 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -286,7 +286,11 @@ The file `data/lyc_multirow_tapered.csv` contains 45 double-row assemblies from 
 
 The width field contains T in mm. For example, 31326/DF has overall width T = 144 mm and ring width B = 132 mm. Both basic ratings apply to the assembly. None of these tables report speed limits, so the 187 records have empty speed fields.
 
-The file `data/lyc_metric_double_row_tapered.csv` adds 123 metric assemblies from [printed pages 329–338](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=168). The drawings identify B as the overall width and C as the outer ring width. The normalized B field uses the former. Separate rating columns supply the dynamic and static values. The notes retain the outer ring width and the speed fields remain empty. The inch-series tables on pages 339–342 remain pending verification.
+The file `data/lyc_metric_double_row_tapered.csv` adds 123 metric assemblies from [printed pages 329–338](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=168). The drawings identify B as the overall width and C as the outer ring width. The normalized B field uses the former. Separate rating columns supply the dynamic and static values. The notes retain the outer ring width and the speed fields remain empty. 
+
+The file `data/lyc_inch_double_row_tapered.csv` adds 26 assemblies from the [inch-series tables on pages 339–342](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=173). Bore, outside diameter and overall width B retain the published millimetre precision. The note records the outer ring width C where the table supplies it. The basic rating columns give C and C0 in kN. Speed limits remain blank.
+
+The assembly EE420800D/421450 already has a rated entry on page 343. Its repeat on page 339 omits both ratings and was consolidated with that existing record. Two rows lack overall width B. Six rows give only a legacy designation and one further assembly code needs confirmation. The printed component strings EE72215/722186CD and HM259049/HM25910CD also remain pending. The [supplemental product-sheet links](CATALOG_REFERENCES.md#additional-reading-and-transcription-checks) document comparable Timken component references used to check the designation and bore conventions. All imported data come from the LYC tables.
 
 ### Single-row cylindrical roller bearings
 

@@ -1,5 +1,10 @@
 # Version history
 
+## 0.33.0 — LYC inch-series double-row tapered rollers
+
+- Added 26 inch-series assemblies from printed pages 339–342. Catalog coverage totals 41,911 records, including 3,779 from LYC.
+- Updated the LYC spread ledger and added component cross-checks to the shared catalogue references.
+
 ## 0.32.0 — LYC coverage audit and metric double-row tapered rollers
 
 - Added 123 metric double-row tapered roller assemblies from printed pages 329–338. Catalog coverage totals 41,885 records, including 3,753 from LYC.
