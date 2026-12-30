@@ -21,12 +21,12 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **41,156 unique manufacturer and designation combinations** across 15 brands and 32 bearing family labels.
+The bundled dataset contains **41,213 unique manufacturer and designation combinations** across 15 brands and 32 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | RKB | 4,829 |
-| LYC | 3,024 |
+| LYC | 3,081 |
 | KRW | 1,880 |
 | NKE | 3,208 |
 | ZKL | 3,352 |
@@ -40,6 +40,8 @@ The bundled dataset contains **41,156 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 542 |
 | THK | 195 |
+
+Version 0.22.0 adds 40 LYC spherical roller bearing variants and 17 split assemblies. Split assembly records include the overall mounting width and basic load ratings. Their speed limits are unknown.
 
 Version 0.21.0 adds 26 LYC four-point contact ball bearings from the QJ, QJF and QJS series. Each entry includes its published grease and oil limiting speeds.
 

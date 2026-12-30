@@ -1,5 +1,9 @@
 # Version history
 
+## 0.22.0 — LYC spherical roller bearing variants and split assemblies
+
+- Added 37 cylindrical-bore variants, three tapered-bore variants and 17 split assemblies. Catalog coverage totals 41,213 records, including 3,081 from LYC.
+
 ## 0.21.0 — LYC four-point contact ball bearings
 
 - Added 13 QJ, 11 QJF and two QJS designations. Catalog coverage totals 41,156 records, including 3,024 from LYC.
