@@ -1,5 +1,10 @@
 # Version history
 
+## 0.35.0 — LYC long cylindrical roller bearings
+
+- Added four assemblies from printed pages 253–254. Catalog coverage totals 41,923 records, including 3,791 from LYC.
+- Recorded both ring widths and used the larger width for the mounting envelope. Updated the coverage ledger and the shared references.
+
 ## 0.34.0 — LYC NNF double-row cylindrical roller bearings
 
 - Added eight NNF designations from printed pages 199–200. Catalog coverage totals 41,919 records, including 3,787 from LYC.
