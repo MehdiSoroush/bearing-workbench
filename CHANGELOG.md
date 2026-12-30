@@ -1,5 +1,9 @@
 # Version history
 
+## 0.20.0 — LYC needle roller bearings
+
+- Added 27 single-row and six double-row NA bearings with inner rings. The catalog contains 41,130 records, including 2,998 from LYC.
+
 ## 0.19.0 — LYC four-row cylindrical roller bearings
 
 - Added 66 assemblies and a four-row cylindrical roller family. The catalog contains 41,097 designations across 15 brands and 32 families.
