@@ -1,4 +1,4 @@
-# Validation — v0.19.0
+# Validation — v0.20.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 56 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,097 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 57 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,130 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -41,6 +41,8 @@ Version 0.17.0 verifies preservation of all 40,452 preceding records and tests L
 Version 0.18.0 verifies preservation of all 40,884 preceding records, family classification and examples from the NUP, NN and NNU tables. The browser test opens an LYC double-row bearing.
 
 Version 0.19.0 checks preservation of the 41,031 preceding records, classification of four-row cylindrical roller bearings, source dimensions, rating order and the handling of unknown speeds. Browser coverage includes a four-row LYC cylindrical roller bearing.
+
+Version 0.20.0 verifies preservation of all 41,097 preceding records and checks LYC needle roller bore selection, load ratings and lubricant-specific speeds. The browser test opens an LYC double-row needle roller bearing.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 
