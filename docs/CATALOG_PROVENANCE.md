@@ -1,11 +1,11 @@
-# Catalog provenance — v0.21.0
+# Catalog provenance — v0.22.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,024 | Bearings General Catalogue, 2016 |
+| LYC | 3,081 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,156 | 32 distinct bearing family labels |
+| Total | 41,213 | 32 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -257,6 +257,12 @@ Identities use the present designation column. Spaces within designations were r
 The file `data/lyc_self_aligning.csv` contains 16 self-aligning ball bearing designations from printed pages 147–148 and 538 spherical roller bearing designations from printed pages 215–234. Of the 554 entries, 291 have cylindrical bores and 263 have tapered bores. Only designations explicitly identified in the corresponding present-designation column are included. Where both bore designs share a row, their ratings, dimensions, lubricant-specific speeds and mass are the values published for that row.
 
 Printed pages 145–146 were excluded because the dynamic load rating column repeats the minimum corner-radius values. Entries with ambiguous or repeated designations were also excluded. The bore encoded by each retained designation agrees with its dimensional group in the table.
+
+### Additional spherical roller bearing variants and split assemblies
+
+The file `data/lyc_spherical.csv` adds 40 present designations from printed pages 215–234, including 37 cylindrical-bore variants and three tapered-bore variants. Bore type follows the designation column. The dimensions, ratings, grease and oil limits and mass come from the same table row.
+
+Printed pages 235–236 supply 17 split assemblies. B is the total mounting width in mm. The dimension marked C is the outer-ring width in the drawing. The catalog field C stores the dynamic load rating in kN. The split table gives no limiting speeds, so the grease and oil fields are empty.
 
 ### Angular contact ball bearings
 

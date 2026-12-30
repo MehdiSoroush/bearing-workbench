@@ -1,4 +1,4 @@
-# Validation — v0.21.0
+# Validation — v0.22.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 58 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,156 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 59 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,213 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -45,6 +45,8 @@ Version 0.19.0 checks preservation of the 41,031 preceding records, classificati
 Version 0.20.0 verifies preservation of all 41,097 preceding records and checks LYC needle roller bore selection, load ratings and lubricant-specific speeds. The browser test opens an LYC double-row needle roller bearing.
 
 Version 0.21.0 verifies preservation of all 41,130 preceding records and tests four-point contact bearing dimensions, ratings and lubricant-specific speeds. The browser test opens an LYC four-point contact bearing.
+
+Version 0.22.0 verifies preservation of all 41,156 preceding records, checks spherical roller bore variants and tests split assembly widths and unknown speed limits. The browser test opens a split assembly by its exact designation.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 
