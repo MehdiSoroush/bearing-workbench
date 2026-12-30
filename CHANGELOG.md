@@ -1,5 +1,10 @@
 # Version history
 
+## 0.34.0 — LYC NNF double-row cylindrical roller bearings
+
+- Added eight NNF designations from printed pages 199–200. Catalog coverage totals 41,919 records, including 3,787 from LYC.
+- Recorded both printed ring widths and used the larger width for mounting-envelope screening. Updated the LYC spread ledger and shared references.
+
 ## 0.33.0 — LYC inch-series double-row tapered rollers
 
 - Added 26 inch-series assemblies from printed pages 339–342. Catalog coverage totals 41,911 records, including 3,779 from LYC.

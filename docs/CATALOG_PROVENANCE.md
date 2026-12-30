@@ -1,4 +1,4 @@
-# Catalog provenance — v0.33.0
+# Catalog provenance — v0.34.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,779 | Bearings General Catalogue, 2016 |
+| LYC | 3,787 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,911 | 45 distinct bearing family labels |
+| Total | 41,919 | 45 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -301,6 +301,12 @@ Each record gives width B in mm, basic dynamic and static ratings in kN, grease 
 ### Flanged and double-row cylindrical roller bearings
 
 The file `data/lyc_flanged_double_row.csv` contains 45 NUP designations from printed pages 183–188 and 102 double-row designations from printed pages 189–198 of the 2016 LYC catalogue. The double-row tables contributed 72 NN and 30 NNU designations. Selection was limited to these three series with a verified bore, outside diameter, width, basic dynamic and static ratings, both lubricant-specific limiting speeds and mass. Each bore was checked against its printed dimension group and the bore encoded in the designation. Spaces within designations were removed.
+
+### NNF double-row cylindrical roller bearings
+
+The file `data/lyc_nnf.csv` adds eight NNF assemblies from [printed pages 199–200](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=103). The drawing distinguishes the two ring widths B and C. Several rows give C as 1 mm larger than B. The normalized B field uses the larger of the two published widths as the axial envelope of the illustrated centered assembly. The record note preserves the original column labels and values. Confirm the individual ring and shoulder clearances against the exact product drawing.
+
+The NKE catalogue and the SKF NNF 5011 product drawing provide a check on the width convention for analogous products. The inserted dimensions and ratings come from the LYC table. The retained rows have an explicit grease limit and leave the oil limit blank. Six rows omit one ring width and remain pending confirmation of the assembly envelope.
 
 ### Four-row cylindrical roller bearings
 

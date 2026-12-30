@@ -34,6 +34,7 @@
 - [NACHI · B2100E-4, Tri-State Bearing archive](https://www.tristate-bearing.com/ASSETS/DOCUMENTS/CMS/EN/BrandsCatalogPdf/Ball%26Roller-Bearings.pdf)
 - [NACHI · B2100E-4, Ložiska Chomutov archive](https://loziska-chomutov.cz/wp-content/uploads/2019/10/nachi_ball_roller_bearings_catalogue_b2100e-4_.pdf)
 - [Schaeffler FAG / INA · Rolling Bearings, HR 1, 2006, alternate PDF archive](https://www.hambini.com/download/schafflerhr1.pdf#page=99)
+- [SKF · NNF 5011 ADB-2LSV, ring-width conventions](https://www.skf.com/uk/products/rolling-bearings/roller-bearings/cylindrical-roller-bearings/double-row-full-complement-cylindrical-roller-bearings/productid-NNF%205011%20ADB-2LSV)
 - [SKF · Rolling bearings 17000/1 EN, basic rating life and lubrication](https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf#page=91)
 - [SKF · Spectrum Analysis, rolling-element defect frequencies](https://cdn.skfmediahub.skf.com/api/public/0901d1968024acef/pdf_preview_medium/0901d1968024acef_pdf_preview_medium.pdf#page=18)
 - [THK · Cross-Roller Ring, nominal life and equivalent load](https://tech.thk.com/en/products/pdf/en_a18_010.pdf)
