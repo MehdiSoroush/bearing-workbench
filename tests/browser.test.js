@@ -9,15 +9,17 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'41,371');
+ assert.equal(await page.locator('#recordCount').innerText(),'41,409');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'33');
+ assert.equal(await page.locator('#familyCount').innerText(),'35');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['LYC','527/950.8YB2','LYC Bearings General Catalogue 2016'],
+  ['LYC','567284','LYC Bearings General Catalogue 2016'],
   ['LYC','51100','LYC Bearings General Catalogue 2016'],
   ['LYC','240/850D-1/W33','LYC Bearings General Catalogue 2016'],
   ['LYC','QJ234N2','LYC Bearings General Catalogue 2016'],
@@ -44,6 +46,8 @@ const C=require('../src/catalog');const fs=require('node:fs');
   await page.locator('#search').fill(code);
   await page.locator('#catalogRows').getByRole('button',{name:code,exact:true}).click();
   assert.ok((await page.locator('#detail').innerText()).includes(source));
+  if(code==='527/950.8YB2') assert.match(await page.locator('#detail').innerText(),/Housing washer bore d2 = 950\.8 mm/);
+  if(code==='567284') assert.match(await page.locator('#detail').innerText(),/Contact angle 45°/);
   if(code==='51100'){
    assert.match(await page.locator('#detail').innerText(),/Single-direction axial loads/);
    await page.locator('#toLife').click();

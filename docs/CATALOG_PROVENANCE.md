@@ -1,11 +1,11 @@
-# Catalog provenance — v0.23.0
+# Catalog provenance — v0.24.0
 
 ## Data sources and row counts
 
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,239 | Bearings General Catalogue, 2016 |
+| LYC | 3,277 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -19,7 +19,7 @@
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,371 | 33 distinct bearing family labels |
+| Total | 41,409 | 35 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -311,6 +311,14 @@ The file `data/lyc_four_point.csv` contains 26 QJ, QJF and QJS designations from
 The file `data/lyc_thrust_ball.csv` contains 158 flat-back single-direction thrust ball bearing designations from printed pages 371–382. The bore is the shaft washer diameter d. The outside diameter is the housing washer diameter D. The normalized B field stores the overall height H. The source lists dynamic and static axial ratings in kN, grease and oil limits in rpm and mass in kg. Asterisks preceding designations are recorded in the note.
 
 Three identical repeat entries for bore 170 mm were consolidated using their first appearance on printed pages 375–376. Rows with legacy-only or nonstandard designations were excluded where the bore could not be independently checked. The catalogue prints an overall height of 5 mm for 51230, which is inconsistent with its 5.8 kg mass and boundary diameters. It prints a 1,180 mm bore for 510/1080. Both rows were omitted pending clarification.
+
+### Double-direction and angular contact thrust ball bearings
+
+The file `data/lyc_thrust_ball_variants.csv` contains six flat-back double-direction bearings from printed pages 383–384 and 32 angular contact thrust ball bearings from printed pages 385–388.
+
+The double-direction assembly drawing identifies the center shaft washer bore as d1 and the housing washer bore as d2. The normalized d field uses d1, even when the designation includes the d2 value. The normalized B field uses the overall height H. The source dimension B is the shaft washer thickness and appears in the record note with the housing washer bore. The listing for 9038980 lacks the basic load ratings required for inclusion.
+
+The angular contact drawings identify the shaft washer bore as d, the housing washer outside diameter as D and the overall height as H. Contact angles, housing washer bores and shaft washer outside diameters appear in the notes. All 38 retained records have both ratings, both speed limits and mass. Current designations come from the present-designation column, including the 1688/620 entry.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
