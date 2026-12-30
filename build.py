@@ -78,6 +78,7 @@ def build_catalog():
         'lyc_thin_section.csv': {'LYC'},
         'lyc_metric_double_row_tapered.csv': {'LYC'},
         'lyc_inch_double_row_tapered.csv': {'LYC'},
+        'lyc_nnf.csv': {'LYC'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
