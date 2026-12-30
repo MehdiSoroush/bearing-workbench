@@ -37,6 +37,8 @@ Stud-type track rollers require verification of the stud fit, permissible stud l
 
 Spherical plain bearings use sliding contact. The app provides lookup, dimensional comparison and export for these designations. Use the manufacturer’s spherical plain bearing method to evaluate life, sliding velocity, permissible load, tilt and lubrication.
 
+Use the exact LYC thin-section bearing designation when selecting ratings and speed limits. For four-point contact designs, verify the applicable equivalent-load factors and permissible loading arrangement with the manufacturer.
+
 ## References
 
 See [Catalogue references](CATALOG_REFERENCES.md) for all catalogue documents and supplemental publications.
