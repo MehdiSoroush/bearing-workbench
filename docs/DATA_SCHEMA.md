@@ -20,6 +20,8 @@ For the Stud-type track roller family, d is the mounting stud diameter and B is 
 
 For spherical plain bearings, B stores the applicable overall width or height from the drawing and C and C0 retain the published sliding-contact ratings. Those ratings use the manufacturer’s spherical plain bearing method. Approximate tilt is recorded in the note.
 
+For the One-way clutch family, C and C0 store the catalogue load ratings in kN and the note gives published torque. The generic limiting field stores the catalogue speed. Records are available for lookup, dimensional comparison and export. Clutch records are excluded from automated screening and transfer to the life and lubrication forms.
+
 Optional: Pu (fatigue load limit, kN), reference, limiting, grease, oil (rpm), mass (kg), url (HTTP(S)), page, pdf_page, note, status. Do not treat blank as zero. Reference speed is not a limit. Grease and oil speed limits are kept separate; generic catalog limiting speed is used when the chosen lubricant-specific field is absent. A generic limit does not certify performance in that lubrication condition.
 
 A matched angular contact ball pair is a single catalog entry. Its code retains the DB, DF or DT arrangement, B is the total mounting width and C and C0 apply to the pair. For separately numbered tapered roller components, the designation joins the inner and outer ring numbers with a slash. Preserve leading zeros when importing codes into spreadsheets.

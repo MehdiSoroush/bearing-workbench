@@ -9,15 +9,16 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'41,991');
+ assert.equal(await page.locator('#recordCount').innerText(),'42,015');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'46');
+ assert.equal(await page.locator('#familyCount').innerText(),'47');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
+  ['LYC','DXN6206-RS','LYC Bearings General Catalogue 2016'],
   ['LYC','1203K','LYC Bearings General Catalogue, archived D-series edition'],
   ['LYC','SN 718/1180 AC/DF','LYC Bearings General Catalogue 2016'],
   ['LYC','NAOL6/282WBJR','LYC Bearings General Catalogue 2016'],
@@ -67,6 +68,21 @@ const C=require('../src/catalog');const fs=require('node:fs');
    assert.equal(await page.locator('#l_type').inputValue(),'roller');
    assert.equal(await page.locator('#l_C').inputValue(),'76.8');
    assert.equal(await page.locator('#l_C0').inputValue(),'316.8');
+   await page.locator('[data-view="catalog"]').click();
+  }
+  if(code==='DXN6206-RS'){
+   const detail=await page.locator('#detail').innerText();
+   assert.match(detail,/One-way clutch/);
+   assert.match(detail,/8\.45/);
+   assert.match(detail,/5\.29/);
+   assert.match(detail,/Published torque 130 N·m/);
+   assert.match(detail,/manufacturer’s clutch selection method/);
+   assert.equal(await page.locator('#detail a[href*="bearingfactory.es"]').getAttribute('href'),'https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217');
+   assert.equal(await page.locator('#toLife').isDisabled(),true);
+   assert.equal(await page.locator('#toLube').isDisabled(),true);
+   assert.ok(!(await page.locator('#s_family option').allTextContents()).includes('One-way clutch'));
+   await page.locator('#toCompare').click();
+   assert.match(await page.locator('#compareOut').innerText(),/DXN6206-RS/);
    await page.locator('[data-view="catalog"]').click();
   }
   if(code==='1203K'){
