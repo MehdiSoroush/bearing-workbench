@@ -21,7 +21,7 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **42,016 unique manufacturer and designation combinations** across 15 brands and 47 bearing family labels.
+The bundled dataset contains **42,061 unique manufacturer and designation combinations** across 15 brands and 47 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
@@ -38,8 +38,10 @@ The bundled dataset contains **42,016 unique manufacturer and designation combin
 | NSK | 2,492 |
 | Timken | 2,234 |
 | IKO | 639 |
-| INA | 542 |
+| INA | 587 |
 | THK | 195 |
+
+Version 0.40.0 adds 45 INA yoke-type track rollers from [TPI 108](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=11). The [LYC coverage audit](docs/LYC_COVERAGE.md) records the remaining manufacturer source gaps.
 
 Version 0.39.0 adds the LYC 1206TN1 self-aligning ball bearing using the exact variant in the [manufacturer’s online catalogue](https://www.lycbearing.com/products/self-aligning-ball-bearings/).
 

@@ -1,6 +1,6 @@
 # LYC catalogue coverage audit
 
-This checkpoint compares the v0.39.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
+This checkpoint compares the v0.40.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
 
 | Result | Count |
 |---|---:|
@@ -14,10 +14,13 @@ This checkpoint compares the v0.39.0 bundled catalog with the [2016 LYC Bearings
 
 A spread can contain linked records and unresolved rows. The spread ledger counts designations sourced from the 2016 edition. It does not estimate the number of unverified variants or use the spread count as a measure of designation completeness. Detailed exclusions are in [catalog provenance](CATALOG_PROVENANCE.md#lyc). The shared [catalogue references](CATALOG_REFERENCES.md) supply the links used by the app.
 
-## Remaining recovery work
+## Deferred catalogue gaps
 
-1. Seek an exact LYC product reference for DXN6304 and DXN6304-2RS. The printed corresponding designation points to a different size.
-2. Recover missing dimensions or ratings from exact product data, starting with the 51230 thrust ball bearing on [printed pages 375–376](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=191). The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
+The LYC catalogue pass is closed at 3,884 verified designations. Revisit these gaps when exact manufacturer data or the required mounting dimensions are available.
+
+- DXN6304 and DXN6304-2RS require an exact LYC product reference. The printed corresponding designation points to a different size.
+- The [51230 online product row](https://www.lycbearing.com/products/thrust-ball-bearings/single-direction-thrust-ball-bearingswith-flat-back-face/) confirms the bore, outside diameter, ratings and speeds. Its assembly height field is blank. The [2016 catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=191) prints 5 mm, so the mounting height remains pending an exact LYC drawing or specification.
+- The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends require mounting dimensions specific to their construction.
 
 ## One-way clutch recovery
 

@@ -1,4 +1,4 @@
-# Validation — v0.39.0
+# Validation — v0.40.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 76 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,016 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 77 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,061 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -87,3 +87,5 @@ Version 0.37.0 verifies byte-for-byte preservation of all 41,929 preceding recor
 Version 0.38.0 verifies byte-for-byte preservation of all 41,991 preceding records. The suite checks the converted ratings, shared fields and specific seal suffixes of all 24 LYC DX62/DXN62 designations. The browser test verifies record lookup, the source link, dimensional comparison and exclusion from automated life and lubrication transfer.
 
 Version 0.39.0 checks the exact 1206TN1 designation, including its dynamic and static ratings, lubricant speed limits and source link. All 42,015 earlier records were preserved byte for byte. The browser test transfers the two confirmed ratings to the life form.
+
+Version 0.40.0 preserves all 42,016 preceding records byte for byte. Tests cover the INA yoke-roller widths, distinct sealed designations, mass conversion, ratings and grease-only speeds. The browser checks source lookup and transfer of track-roller ratings to the life form.

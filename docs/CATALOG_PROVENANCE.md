@@ -1,4 +1,4 @@
-# Catalog provenance — v0.39.0
+# Catalog provenance — v0.40.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -19,9 +19,9 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | NSK | 2,492 | NSK E1103c, E1237d and individual product pages |
 | Timken | 2,234 | Four product catalogs and four product pages |
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
-| INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
+| INA | 587 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 42,016 | 47 distinct bearing family labels |
+| Total | 42,061 | 47 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -103,6 +103,12 @@ The `page` field identifies the printed page containing the designation. For tab
 - A comparison with the mass of a solid steel annulus and related series identified 18 questionable masses. Those fields remain blank and carry a record-level note. No replacement masses were estimated.
 
 The catalog reflects its publication date. Confirm current suffixes, ratings and operating limits against the exact product before selection.
+
+### INA yoke-type track rollers
+
+`data/ina_yoke_track_rollers.csv` adds 23 caged NATR and 22 full-complement NATV designations from [INA TPI 108, September 2000, printed page 9](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=11). The 26 PP designations use the contact-seal column. The other 19 designations use the gap-seal column. The document supplies separate approximate masses for the two seal types in grams. The build stores those masses in kilograms.
+
+The drawings identify d as the shaft bore and B as overall mounting width. The narrower outer ring width C appears in the note. The normalized C, C0 and Pu fields store the table’s radial track-roller ratings and fatigue limit in kN. The grease field stores the footnoted speed for continuous operation with grease. Verify permissible track load separately. The gap-sealed column prints NATR 12 twice with different data. The row paired with NATR 12 PP supplies NATR 12. The duplicate cell paired with NATV 12 PP remains excluded while the expressly identified NATV 12 PP is retained.
 
 ## JTEKT / Koyo, NACHI and Timken
 
