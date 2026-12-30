@@ -1,12 +1,13 @@
 # LYC catalogue coverage audit
 
-This checkpoint compares the v0.38.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
+This checkpoint compares the v0.39.0 bundled catalog with the [2016 LYC Bearings General Catalogue](https://bearingfactory.es/products/LYC-Catalogue.pdf). The audit covers all 179 facing spreads from printed pages 97–454. It counts LYC designations by source PDF page and checks the corresponding printed left-page number. The bearing-data chapter on printed pages 1–96 and the rolling-element component tables from page 455 onward sit outside this assembled-bearing audit.
 
 | Result | Count |
 |---|---:|
 | LYC designations linked to 2016 source spreads | 3,821 |
 | LYC designations sourced from the archived edition | 62 |
-| Total LYC designations | 3,883 |
+| LYC designations sourced from the online catalogue | 1 |
+| Total LYC designations | 3,884 |
 | Spreads with one or more linked records | 139 |
 | Product or component-table spreads with zero linked records | 16 |
 | Section contents, introductions and methods spreads | 24 |
@@ -16,7 +17,7 @@ A spread can contain linked records and unresolved rows. The spread ledger count
 ## Remaining recovery work
 
 1. Seek an exact LYC product reference for DXN6304 and DXN6304-2RS. The printed corresponding designation points to a different size.
-2. Seek exact LYC rating evidence for the 1206TN1 variant. The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
+2. Recover missing dimensions or ratings from exact product data, starting with the 51230 thrust ball bearing on [printed pages 375–376](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=191). The [hub, pump and clutch tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=209), [universal joint tables](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=128) and [specialty table on pages 453–454](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=230) require matching rated manufacturer data. Raceway-only needle assemblies and rod ends need the mounting dimensions specific to their construction.
 
 ## One-way clutch recovery
 
@@ -24,7 +25,7 @@ The [DX62/DXN62 table](https://bearingfactory.es/products/LYC-Catalogue.pdf#page
 
 ## Self-aligning ball recovery
 
-The [archived LYC General Catalogue](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=106) supplies 62 designations corresponding to the 2016 table on printed pages 145–146. Every imported value comes from printed pages D-3–D-5 of the archive. The 2016 table was used to match present designations and boundary dimensions. It contributes zero direct records in the spread ledger below.
+The [archived LYC General Catalogue](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=106) supplies 62 designations corresponding to the 2016 table on printed pages 145–146. Every imported value comes from printed pages D-3–D-5 of the archive. The 2016 table was used to match present designations and boundary dimensions. It contributes zero direct records in the spread ledger below. The [LYC online self-aligning catalogue](https://www.lycbearing.com/products/self-aligning-ball-bearings/) contributes the exact 1206TN1 designation, bringing the recovery from other LYC sources to 63 designations.
 
 ## Metric double-row recovery
 
@@ -74,7 +75,7 @@ The [single-bearing](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=1
 | [139–140](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=73) | 73 | Deep groove ball, sealed | 19 | Linked records |
 | [141–142](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=74) | 74 | Self-aligning ball introduction | 0 | Reference |
 | [143–144](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=75) | 75 | Self-aligning ball introduction | 0 | Reference |
-| [145–146](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=76) | 76 | Self-aligning ball | 0 | 62 designations sourced from the archived edition. 1206TN1 pending |
+| [145–146](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=76) | 76 | Self-aligning ball | 0 | 62 designations sourced from the archived edition. 1206TN1 sourced from the online catalogue |
 | [147–148](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=77) | 77 | Self-aligning ball | 16 | Linked records |
 | [149–150](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=78) | 78 | Cylindrical roller introduction and methods | 0 | Reference |
 | [151–152](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=79) | 79 | Cylindrical roller introduction and methods | 0 | Reference |

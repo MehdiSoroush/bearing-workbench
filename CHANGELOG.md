@@ -1,5 +1,9 @@
 # Version history
 
+## 0.39.0 — LYC 1206TN1
+
+- Added 1206TN1 from the [LYC online self-aligning ball bearing catalogue](https://www.lycbearing.com/products/self-aligning-ball-bearings/). The exact variant has dynamic and static ratings of 15.6 and 5.85 kN. Catalogue coverage totals 42,016 records, including 3,884 from LYC.
+
 ## 0.38.0 — LYC DX62 and DXN62 one-way clutches
 
 - Added 24 open and sealed variants from [printed pages 427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217). Catalog coverage totals 42,015 records, including 3,883 from LYC.

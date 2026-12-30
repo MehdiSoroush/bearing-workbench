@@ -83,6 +83,7 @@ def build_catalog():
         'lyc_large_bore_angular.csv': {'LYC'},
         'lyc_self_aligning_archived.csv': {'LYC'},
         'lyc_one_way.csv': {'LYC'},
+        'lyc_self_aligning_online.csv': {'LYC'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
