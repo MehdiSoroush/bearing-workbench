@@ -61,6 +61,7 @@ def build_catalog():
         'lyc_multirow_tapered.csv': {'LYC'},
         'lyc_cylindrical.csv': {'LYC'},
         'lyc_flanged_double_row.csv': {'LYC'},
+        'lyc_four_row_cylindrical.csv': {'LYC'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
