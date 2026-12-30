@@ -1,5 +1,10 @@
 # Version history
 
+## 0.37.0 — LYC self-aligning ball bearings
+
+- Added 62 cylindrical- and tapered-bore designations from printed pages D-3–D-5 of the [archived LYC General Catalogue](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=106). Catalog coverage totals 41,991 records, including 3,859 from LYC.
+- Checked dimensions and designations against the 2016 edition and retained the archived edition as the source for all published product fields. The 1206TN1 rating remains pending.
+
 ## 0.36.0 — LYC large-bore angular contact bearings
 
 - Added three single bearings and three matched pairs from printed pages 277–278 and 291–292. Catalog coverage totals 41,929 records, including 3,797 from LYC.

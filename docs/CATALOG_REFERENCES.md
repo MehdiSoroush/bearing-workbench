@@ -7,6 +7,7 @@
 - [JTEKT / Koyo · Ball & Roller Bearings, BS004EN, section B](https://koyo.jtekt.co.jp/en/support/catalog-download/uploads/catbs004en_b.pdf)
 - [KRW · Bearings Delivery Programme, 2006](https://bearingnet.eu/catalogs/catalog-krw.pdf)
 - [LYC · Bearings General Catalogue, 2016](https://bearingfactory.es/products/LYC-Catalogue.pdf)
+- [LYC · Bearings General Catalogue, archived edition, self-aligning ball bearing tables, pp. D-3–D-5](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=106)
 - [NACHI · Ball & Roller Bearings, B2100E-4](https://www.nachi.de/media/2014_-04-01_no-b2100e-4_brg_bearings-main-catalogue_bro_en_web.pdf)
 - [NKE · General Catalogue 2018/10](https://www.fersa.com/wp-content/uploads/2025/06/NKE_Hauptkatalog_General_Catalogue_ENDE_compressed.pdf)
 - [NSK · Rolling Bearings, E1103c, Part C](https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e1103c_partc.pdf)

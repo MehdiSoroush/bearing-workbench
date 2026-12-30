@@ -1,4 +1,4 @@
-# Catalog provenance — v0.36.0
+# Catalog provenance — v0.37.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,797 | Bearings General Catalogue, 2016 |
+| LYC | 3,859 | Bearings General Catalogue, 2016 and archived D-series edition |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,929 | 46 distinct bearing family labels |
+| Total | 41,991 | 46 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -260,7 +260,9 @@ Identities use the present designation column. Spaces within designations were r
 
 The file `data/lyc_self_aligning.csv` contains 16 self-aligning ball bearing designations from printed pages 147–148 and 538 spherical roller bearing designations from printed pages 215–234. Of the 554 entries, 291 have cylindrical bores and 263 have tapered bores. Only designations explicitly identified in the corresponding present-designation column are included. Where both bore designs share a row, their ratings, dimensions, lubricant-specific speeds and mass are the values published for that row.
 
-Printed pages 145–146 were excluded because the dynamic load rating column repeats the minimum corner-radius values. Entries with ambiguous or repeated designations were also excluded. The bore encoded by each retained designation agrees with its dimensional group in the table.
+The 2016 table on printed pages 145–146 repeats the minimum corner radius in the dynamic load rating column. The file `data/lyc_self_aligning_archived.csv` contains 62 corresponding designations from the [archived LYC General Catalogue](https://pioneerbearings.com/LYC%20General%20Catalog.pdf#page=106), with 28 on printed page D-3, 30 on D-4 and four on D-5. Each of the 31 rows supplies a cylindrical-bore designation and its tapered-bore variant. Their present designations and boundary dimensions agree with the 2016 table. The bore also agrees with the designation's size code.
+
+The archive supplies every imported numerical field, including both speed limits. Some static ratings, speeds and masses differ between editions. Each record identifies its exact printed page. The PDF link opens the first product table. The 1206TN1 variant remains pending exact LYC rating evidence.
 
 ### Additional spherical roller bearing variants and split assemblies
 
