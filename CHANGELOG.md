@@ -1,5 +1,10 @@
 # Version history
 
+## 0.36.0 — LYC large-bore angular contact bearings
+
+- Added three single bearings and three matched pairs from printed pages 277–278 and 291–292. Catalog coverage totals 41,929 records, including 3,797 from LYC.
+- Preserved the published pair speeds in the notes and kept them out of automatic speed screening pending confirmation. Updated the coverage ledger and shared references.
+
 ## 0.35.0 — LYC long cylindrical roller bearings
 
 - Added four assemblies from printed pages 253–254. Catalog coverage totals 41,923 records, including 3,791 from LYC.

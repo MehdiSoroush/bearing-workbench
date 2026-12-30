@@ -21,12 +21,12 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **41,923 unique manufacturer and designation combinations** across 15 brands and 46 bearing family labels.
+The bundled dataset contains **41,929 unique manufacturer and designation combinations** across 15 brands and 46 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
 | RKB | 4,829 |
-| LYC | 3,791 |
+| LYC | 3,797 |
 | KRW | 1,880 |
 | NKE | 3,208 |
 | ZKL | 3,352 |
@@ -40,6 +40,8 @@ The bundled dataset contains **41,923 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 542 |
 | THK | 195 |
+
+Version 0.36.0 adds six LYC large-bore angular contact designations. The app preserves the overall mounting width and ratings of each single bearing or matched pair.
 
 Version 0.35.0 adds four LYC long cylindrical roller bearings with both ring widths, basic ratings and separate grease and oil limits.
 

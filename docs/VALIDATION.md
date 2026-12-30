@@ -1,4 +1,4 @@
-# Validation — v0.35.0
+# Validation — v0.36.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 72 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,923 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 73 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 41,929 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -73,6 +73,8 @@ Version 0.33.0 verifies preservation of all 41,885 preceding records and checks 
 Version 0.34.0 verifies preservation of all 41,911 preceding records and tests NNF envelope width, grease-limit screening and blank oil speed. The browser test opens an NNF record and verifies the printed ring widths shown in its note.
 
 Version 0.35.0 verifies preservation of all 41,919 preceding records and tests long cylindrical roller envelope width, rating variants and both lubricant speed limits. The browser test opens the 118 mm assembly and verifies the width sent to dimensional comparison.
+
+Version 0.36.0 verifies preservation of all 41,923 preceding records. The tests check single and paired widths, arrangement-specific ratings and exclusion of unconfirmed speeds from default screening. The browser test opens the large-bore face-to-face pair and transfers its assembly ratings to the life form.
 
 Automated checks and selected source comparisons cannot establish the accuracy of every transcribed cell. Confirm the full designation, rating basis and operating limits in the current manufacturer documentation before equipment selection.
 
