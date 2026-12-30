@@ -1,4 +1,4 @@
-# Catalog provenance — v0.28.0
+# Catalog provenance — v0.29.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -7,7 +7,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Brand | Active designations | Source |
 |---|---:|---|
 | RKB | 4,829 | RKB Bearing Catalogue |
-| LYC | 3,458 | Bearings General Catalogue, 2016 |
+| LYC | 3,468 | Bearings General Catalogue, 2016 |
 | KRW | 1,880 | KRW Bearings Delivery Programme, 2006 edition |
 | NKE | 3,208 | NKE General Catalogue 2018/10 |
 | ZKL | 3,352 | ZKL Rolling Bearings, 2012 edition |
@@ -21,7 +21,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 542 | Schaeffler HR 1 (2006) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 41,590 | 39 distinct bearing family labels |
+| Total | 41,600 | 40 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -348,7 +348,13 @@ The tables on printed pages 411–422 list designations and boundary dimensions.
 
 The file `data/lyc_track_roller.csv` contains 14 NUTR and NUTR X designations from the yoke-type table on printed pages 425–426. Both variants in each row use the shared dimensions, load ratings, grease limit and mass that LYC publishes for that row. The normalized B field uses the overall bearing width. The outer ring width is recorded in the note. Oil limits are blank. Verify track contact and permissible track load separately.
 
-The stud-type NUKR table requires a separate review of stud diameter, mounting length and the reported dynamic rating for NUKR40 and NUKR40X.
+### Stud-type track rollers
+
+The file `data/lyc_stud_track_roller.csv` contains 10 NUKR and NUKR X designations from [printed pages 425–426](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=216). The diagram identifies d as the mounting stud diameter and B as the overall length. The record note gives the outer ring width. Each designation uses the ratings, grease limit and mass of its published row. Oil limits are blank. The NUKR40 and NUKR40X row lists a dynamic rating of 1834 kN alongside a static rating of 22.6 kN. Both variants were held pending confirmation.
+
+### One-way bearings
+
+The DX62 and DXN62 series on [printed pages 427–428](https://bearingfactory.es/products/LYC-Catalogue.pdf#page=217) publish torque and speed. Their load columns are labelled kN, with printed values such as 6555 and 3175 for DX6203. The load-unit basis requires confirmation before importing those values. The one-way tables on printed pages 429–432 publish torque and omit the basic load ratings required by the current schema. These designations remain pending.
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.

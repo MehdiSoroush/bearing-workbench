@@ -34,24 +34,24 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,41590);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,41590);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,41600);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,41600);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,41565);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
- assert.equal(new Set(rows.map(r=>r.family)).size,39);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,41575);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ assert.equal(new Set(rows.map(r=>r.family)).size,40);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3458});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:542,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3468});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,41590);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,41600);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -985,6 +985,28 @@ test('LYC yoke-type track rollers retain shared variant ratings and grease-only 
    const b = C.validate(row, '', row.status);
    assert.deepEqual([b.d, b.D, b.B, b.C, b.C0, B.speedLimit(b, 'grease'), b.mass], expected);
    assert.equal(B.speedLimit(b, 'oil'), null);
+  }
+ }
+});
+
+test('LYC stud-type track rollers are available without bore-based selection', () => {
+ const path = require('node:path');
+ const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
+ assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11518414)).digest('hex'),
+  'fd0b6be51ec55334ebd4403fbd391c08c71425fcb96afc487358f1909ee766a2');
+ const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_stud_track_roller.csv'), 'utf8'));
+ assert.equal(rows.length, 10);
+ assert.ok(!rows.some(row => row.code.startsWith('NUKR40')));
+ for (const [code, ...expected] of [
+  ['NUKR35', 16, 35, 52, 15, 16.8, 6500, 0.164],
+  ['NUKR90', 30, 90, 100, 79, 117, 1800, 1.96]
+ ]) {
+  for (const variant of [code, code + 'X']) {
+   const row = rows.find(item => item.code === variant);
+   const b = C.validate(row, '', row.status);
+   assert.deepEqual([b.d, b.D, b.B, b.C, b.C0, B.speedLimit(b, 'grease'), b.mass], expected);
+   assert.equal(B.familyType(b.family), null);
+   assert.deepEqual(B.screen([b], {d:b.d,maxD:b.D,maxB:b.B,P:1,P0:1,rpm:500,target:1,safety:1,mode:'grease'}), []);
   }
  }
 });
