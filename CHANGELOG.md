@@ -1,5 +1,9 @@
 # Version history
 
+## 0.21.0 — LYC four-point contact ball bearings
+
+- Added 13 QJ, 11 QJF and two QJS designations. Catalog coverage totals 41,156 records, including 3,024 from LYC.
+
 ## 0.20.0 — LYC needle roller bearings
 
 - Added 27 single-row and six double-row NA bearings with inner rings. The catalog contains 41,130 records, including 2,998 from LYC.
