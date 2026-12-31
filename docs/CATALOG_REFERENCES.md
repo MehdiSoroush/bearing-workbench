@@ -66,3 +66,4 @@
 - [SKF · Rolling bearings 17000/1 EN, CARB table, printed p. 858](https://bestbearings.az/uploads/products/pdf/SKF%20KATALOQ1723639620.pdf#page=860)
 - [SKF · 22205 E product listing, net mass](https://www.skf.com/productcatalogue?designation=22205+E)
 - [SKF · 22205 EK product listing, net mass](https://www.skf.com/uk/products/rolling-bearings/roller-bearings/spherical-roller-bearings/productid-22205%20EK)
+- [URB Group · General Rolling Bearings, v.15_2019, single-row angular contact ball bearings, pp. 142–144](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=142)

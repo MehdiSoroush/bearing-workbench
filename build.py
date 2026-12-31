@@ -104,6 +104,7 @@ def build_catalog():
         'ina_full_complement_yoke_rollers.csv': {'INA'},
         'urb_deep_groove.csv': {'URB'},
         'urb_self_aligning.csv': {'URB'},
+        'urb_angular.csv': {'URB'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):

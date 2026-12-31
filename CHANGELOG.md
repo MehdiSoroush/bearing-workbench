@@ -1,5 +1,9 @@
 # Version history
 
+## 0.47.0 — URB angular contact ball bearings
+
+- Added 126 single-row angular contact designations from URB v.15_2019, pp. 142–144, with 10–110 mm bores. Preserved previous records and variant-specific ratings. Total: 42,722 records across 16 manufacturers.
+
 ## 0.46.0 — URB self-aligning ball bearings
 
 - Added 183 exact designations with 5–110 mm bores from URB v.15_2019, pp. 122–126. Preserved all previous records. Withheld one questionable mass. The catalogue contains 42,596 records across 16 brands.
