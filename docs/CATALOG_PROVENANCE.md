@@ -21,8 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| URB | 394 | URB General Rolling Bearings v.15_2019 |
-| Total | 42,722 | 49 distinct bearing family labels |
+| URB | 571 | URB General Rolling Bearings v.15_2019 |
+| Total | 42,899 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -463,3 +463,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB single-row angular contact ball bearings
 
 `data/urb_angular.csv` contains 126 exact designations on printed and PDF pages 142–144 of the [URB General Rolling Bearings catalogue v.15_2019](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=142). Boundary dimensions d, D and B are in mm; radial ratings Cr and C0r in kN; separate grease and oil limits in rpm; mass in kg. Variant-specific published values are retained, including 7309 BTN and BEP and 7315BMAP6. Contact angles and arrangement factors are not inferred. Confirm the exact variant before selection.
+
+## URB large single-row angular contact bearings and matched pairs
+
+`data/urb_angular_pairs.csv` contains 13 singles from page 145 and 164 matched pairs from pages 146–150. The DT, DB and DF diagrams give B per bearing, so the normalized pair width is 2B. Radial ratings, mass and lubricant-specific speed limits are published assembly values. Confirm preload and arrangement before selection. Three- and four-bearing stacks are deferred. Five page-150 pairs (7228BDT, 7230BDB, 7230BMDB, 7330BMDF and 7330BMP5DT) have dynamic ratings below the corresponding published single-bearing value and are withheld pending confirmation.

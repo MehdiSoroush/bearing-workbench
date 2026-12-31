@@ -1,5 +1,9 @@
 # Version history
 
+## 0.48.0 — URB large angular contact singles and matched pairs
+
+- Added 13 singles and 164 matched pairs from URB v.15_2019, pp. 145–150. Pair widths use twice the printed single-bearing width; assembly ratings retained. Deferred stacks and five questionable pair ratings. Total: 42,899 records.
+
 ## 0.47.0 — URB angular contact ball bearings
 
 - Added 126 single-row angular contact designations from URB v.15_2019, pp. 142–144, with 10–110 mm bores. Preserved previous records and variant-specific ratings. Total: 42,722 records across 16 manufacturers.
