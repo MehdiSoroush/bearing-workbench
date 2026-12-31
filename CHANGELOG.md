@@ -1,5 +1,9 @@
 # Version history
 
+## 0.49.0 — URB cylindrical roller bearings
+
+- Added 99 N, NU, NJ and NUP designations from URB v.15_2019, pp. 160–165, with 15–30 mm bores. Preserved exact variant ratings, lubricant-specific speed limits and bearing-only masses. Total: 42,998 records.
+
 ## 0.48.0 — URB large angular contact singles and matched pairs
 
 - Added 13 singles and 164 matched pairs from URB v.15_2019, pp. 145–150. Pair widths use twice the printed single-bearing width; assembly ratings retained. Deferred stacks and five questionable pair ratings. Total: 42,899 records.

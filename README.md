@@ -25,7 +25,7 @@ Open `dist/BearingWorkbench.html` from the extracted release ZIP. The [user guid
 
 ## Catalog coverage
 
-The bundled dataset contains **42,899 unique manufacturer and designation combinations** across 16 brands and 49 bearing family labels.
+The bundled dataset contains **42,998 unique manufacturer and designation combinations** across 16 brands and 49 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
@@ -44,9 +44,11 @@ The bundled dataset contains **42,899 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 854 |
 | THK | 195 |
-| URB | 571 |
+| URB | 670 |
 
 Catalogue expansion prioritizes common bearing families, useful alternatives and verifiable manufacturer data. New families and brands can be added through the documented CSV format. [Data schema](docs/DATA_SCHEMA.md)
+
+Version 0.49.0 adds 99 URB single-row cylindrical roller bearings with 15–30 mm bores. [URB catalogue, pp. 160–165](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=160)
 
 Version 0.48.0 adds 13 URB single-row angular contact bearings and 164 matched pairs. [URB catalogue, pp. 145–150](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=145)
 
