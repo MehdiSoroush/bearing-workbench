@@ -1,5 +1,9 @@
 # Version history
 
+## 0.61.0 — URB double-row full complement cylindrical roller bearings
+
+- Added 60 NNC, NNCF and NNCL designations from URB v.15_2019, pp. 232–237, covering 140–240 mm bores. Total: 43,979 records.
+
 ## 0.60.0 — URB single- and double-row full complement cylindrical roller bearings
 
 - Added 50 designations from URB v.15_2019, pp. 226–231, completing the single-row full complement tables and beginning double-row NNC, NNCF and NNCL coverage. Total: 43,919 records.
