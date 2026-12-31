@@ -1,5 +1,9 @@
 # Version history
 
+## 0.45.5 — Duty-cycle numerical stability
+
+- Normalize the revolution-weighted load power sum, with a log-space fallback for highly disparate loads. Stationary segments contribute to elapsed time and peak static load only. Reject unknown speed-limit modes, including when screening yields no candidates. Catalogue data unchanged.
+
 ## 0.45.4 — CSV validation and family eligibility
 
 - Require mandatory CSV headers and decimal numeric notation, validate source URLs, and use collision-free composite identities. Restrict automated life screening to reviewed family labels; unrecognized families remain available for lookup and export. Added regression tests; bundled catalogue data unchanged.
