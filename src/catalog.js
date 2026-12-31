@@ -18,8 +18,30 @@ function validate(input,defaultBrand='',status='Imported'){
  if(r.url){try{if(!/^https?:\/\/[^\s]+$/i.test(r.url)||r.url.includes('\\'))throw Error();const u=new URL(r.url);if(!u.hostname||u.username||u.password)throw Error();}catch(e){throw Error('Source URL must be a valid HTTP(S) URL without credentials.');}}
  return r;
 }
-function importCSV(text,brand){const raw=parseCSV(text,['code','family','d','D','B','C','C0','source']),records=[],errors=[],seen=new Set();for(let i=0;i<raw.length;i++){try{let r=validate(raw[i],brand);if(seen.has(key(r)))throw Error('Duplicate brand and code in file.');seen.add(key(r));records.push(r);}catch(e){errors.push({row:i+2,message:e.message});}}return {records,errors};}
+// Restore only explicitly marked spreadsheet-escaped text fields.
+const escapeField='bw_escaped_fields';
+const needsEscape=s=>/^[\s]*[=+\-@\t\r\n＝＋－＠]/.test(s);
+function decodeEscaped(r){
+ if(!r[escapeField])return r;
+ const keys=r[escapeField].split(';');
+ if(new Set(keys).size!==keys.length)throw Error('Invalid export escape metadata.');
+ for(const k of keys){if(!fields.includes(k)||num.includes(k)||typeof r[k]!=='string'||!r[k].startsWith("'")||!needsEscape(r[k].slice(1)))throw Error('Invalid export escape metadata.');r[k]=r[k].slice(1);}
+ return r;
+}
+function importCSV(text,brand){const raw=parseCSV(text,['code','family','d','D','B','C','C0','source']),records=[],errors=[],seen=new Set();for(let i=0;i<raw.length;i++){try{let r=validate(decodeEscaped(raw[i]),brand);if(seen.has(key(r)))throw Error('Duplicate brand and code in file.');seen.add(key(r));records.push(r);}catch(e){errors.push({row:i+2,message:e.message});}}return {records,errors};}
 function merge(built,existing,incoming){const map=new Map([...built,...existing].map(r=>[key(r),r])),added=[];let skipped=0;for(const r of incoming){if(map.has(key(r))){skipped++;continue;}map.set(key(r),r);added.push(r);}return {added,skipped};}
-function csv(rows){const esc=x=>{let s=String(x??'');if(typeof x==='string'&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};return [fields.join(','),...rows.map(r=>fields.map(k=>esc(r[k])).join(','))].join('\r\n');}
-return {fields,key,parseCSV,validate,importCSV,merge,csv};
+// A corrupted saved row must not hide otherwise valid local imports.
+function restoreStored(built,saved){
+ if(!Array.isArray(saved))throw Error('Saved imports are not an array.');
+ const valid=[];let invalid=0;
+ for(const r of saved){try{if(!r||typeof r!=='object'||Array.isArray(r))throw Error();valid.push(validate(r,'','Imported'));}catch(e){invalid++;}}
+ const {added,skipped}=merge(built,[],valid);return {added,invalid,skipped};
+}
+function csv(rows){
+ const marked=rows.map(r=>fields.filter(k=>!num.includes(k)&&typeof r[k]==='string'&&needsEscape(r[k])));
+ const hasEscapes=marked.some(keys=>keys.length);
+ const quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+ return [[...fields,...(hasEscapes?[escapeField]:[])].join(','),...rows.map((r,i)=>[...fields.map(k=>quote(marked[i].includes(k)?"'"+r[k]:r[k])),...(hasEscapes?[quote(marked[i].join(';'))]:[])].join(','))].join('\r\n');
+}
+return {fields,key,parseCSV,validate,importCSV,merge,restoreStored,csv};
 });

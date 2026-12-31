@@ -1543,3 +1543,27 @@ test('speed-order warnings preserve source limits and screen outcomes',()=>{
  for(const r of flagged){assert.equal(B.speedLimit(r,'grease'),r.grease);assert.equal(B.speedLimit(r,'oil'),r.oil);assert.match(B.speedWarning(r),/confirm both limits/);}
  assert.equal(B.speedWarning({grease:100,oil:200}),'');assert.equal(B.speedWarning({grease:100,oil:null}),'');
 });
+
+
+test('diagnostic harmonics have finite values and dimensionless orders',()=>{
+ const v={rpm:1800,z:8,element:8,pitch:40,angle:0,harmonics:10};
+ const {fundamentals,rows}=B.frequencyHarmonics(v);assert.equal(rows.length,60);
+ for(const r of rows){near(r.hz,fundamentals[r.signature]*r.harmonic);near(r.order,r.hz/fundamentals.shaft);}
+ near(B.frequency({...v,element:8e307,pitch:1.6e308}).BSF,22.5);
+ assert.throws(()=>B.frequency({...v,z:Number.MAX_SAFE_INTEGER+1}));
+ assert.throws(()=>B.frequencyHarmonics({...v,rpm:1e308,z:100,harmonics:10}),RangeError);
+ for(const harmonics of [0,11,1.5])assert.throws(()=>B.frequencyHarmonics({...v,harmonics}));
+});
+test('spreadsheet-safe CSV export preserves exact text on direct reimport',()=>{
+ const a={...seed.records[0],brand:'=Test',code:'+001',note:'@note, "quoted"',source:'-source'},b={...a,code:"'+001",note:'ordinary'};
+ const csv=C.csv([a,b]);assert.match(csv,/bw_escaped_fields/);assert.match(csv,/"'\+001"/);
+ const result=C.importCSV(csv,'');assert.equal(result.errors.length,0);assert.deepEqual(result.records,[C.validate(a),C.validate(b)]);
+ const forged=csv.replace('brand;code;source;note','C');assert.equal(C.importCSV(forged,'').errors.length,1);
+ assert.ok(!C.csv(seed.records).split('\r\n')[0].includes('bw_escaped_fields'));
+});
+test('saved import recovery retains valid rows and reports invalid or duplicate records',()=>{
+ const a={...seed.records[0],brand:'Test',code:'Saved'},bad={...a,code:'Bad',C:0};
+ const result=C.restoreStored(seed.records,[a,bad,null,a,seed.records[0]]);
+ assert.deepEqual(result.added,[C.validate(a)]);assert.equal(result.invalid,2);assert.equal(result.skipped,2);
+ assert.throws(()=>C.restoreStored(seed.records,{}),/not an array/);
+});

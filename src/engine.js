@@ -59,8 +59,15 @@ function duty(rows,type){
  }
  return {meanRPM,equivalentP:checked(equivalentP),peakP0,totalTurns,totalHours};
 }
-function frequency({rpm,z,element,pitch,angle}){numeric({rpm,z,element,pitch},['rpm','z','element','pitch']);if(!Number.isInteger(z)||z<2)throw Error('Element count must be an integer ≥ 2.');if(element>=pitch)throw Error('Element diameter must be smaller than pitch diameter.');nonneg(angle,'Contact angle');if(angle>=90)throw Error('Contact angle must be below 90°.');
- const f=rpm/60,k=element/pitch*Math.cos(angle*Math.PI/180),ftf=f*(1-k)/2,bsf=f*pitch/(2*element)*(1-k*k);const o={shaft:f,FTF:ftf,BPFO:z*ftf,BPFI:z*f*(1+k)/2,BSF:bsf,'2×BSF':2*bsf};Object.values(o).forEach(checked);return o;}
+function frequency({rpm,z,element,pitch,angle}){numeric({rpm,z,element,pitch},['rpm','z','element','pitch']);if(!Number.isSafeInteger(z)||z<2)throw Error('Element count must be an integer ≥ 2.');if(element>=pitch)throw Error('Element diameter must be smaller than pitch diameter.');nonneg(angle,'Contact angle');if(angle>=90)throw Error('Contact angle must be below 90°.');
+ const f=checked(rpm/60),ratio=element/pitch,k=ratio*Math.cos(angle*Math.PI/180),ftf=f*((1-k)/2);
+ const bsf=recover((f/2)*(1-k)*(1+k)/ratio,Math.log(f)-Math.log(2)+Math.log1p(-k)+Math.log1p(k)+Math.log(pitch)-Math.log(element));
+ const o={shaft:f,FTF:ftf,BPFO:z*ftf,BPFI:z*(f*((1+k)/2)),BSF:bsf,'2×BSF':2*bsf};Object.values(o).forEach(checked);return o;}
+function frequencyHarmonics(v){
+ if(!Number.isInteger(v.harmonics)||v.harmonics<1||v.harmonics>10)throw Error('Harmonics must be an integer from 1 to 10.');
+ const fundamentals=frequency(v),rows=Object.entries(fundamentals).flatMap(([signature,hz])=>Array.from({length:v.harmonics},(_,i)=>({signature,harmonic:i+1,hz:checked(hz*(i+1)),order:checked((hz/fundamentals.shaft)*(i+1))})));
+ return {fundamentals,rows};
+}
 function lubrication({visc,required,D,B,rpm}){numeric({visc,required,D,B,rpm},['visc','required','D','B','rpm']);return {kappa:checked(visc/required),grease:checked(0.005*D*B),surfaceSpeed:checked(Math.PI*D*rpm/60000)};}
 function validateSpeedMode(mode){if(!['grease','oil','general'].includes(mode))throw Error('Choose grease, oil or general speed limit.');}
 function speedLimit(r,mode){validateSpeedMode(mode);return mode==='grease'?(r.grease??r.limiting):mode==='oil'?(r.oil??r.limiting):r.limiting;}
@@ -84,5 +91,5 @@ function screenDetailed(records,v){
 }
 // Preserve the array API without silently discarding out-of-range candidates.
 function screen(records,v){const result=screenDetailed(records,v);if(result.excluded.length)throw new RangeError('Some candidates are outside the supported numerical range; use screenDetailed for partial results.');return result.matches;}
-return {exponent,familyType,isStudTrackRoller,isRacewayCombined,equivalent,life,duty,frequency,lubrication,screen,screenDetailed,speedLimit,speedWarning};
+return {exponent,familyType,isStudTrackRoller,isRacewayCombined,equivalent,life,duty,frequency,frequencyHarmonics,lubrication,screen,screenDetailed,speedLimit,speedWarning};
 });

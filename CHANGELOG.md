@@ -1,5 +1,9 @@
 # Version history
 
+## 0.45.7 — Diagnostic harmonics and import recovery
+
+- Validate diagnostic harmonics and orders before charting or export. Use dimensionless frequency geometry and guard chart bounds. Recover valid saved records independently of damaged rows, and preserve escaped text on direct CSV reimport using explicit optional metadata. Bundled catalogue unchanged.
+
 ## 0.45.6 — Rating-life numerical range and speed warnings
 
 - Recover representable rating-life outputs using logarithmic fallback when intermediate arithmetic overflows or underflows. Report individually unevaluable screening candidates without losing valid matches. Display warnings for grease limits above oil limits, without changing source values or pass criteria. Use scientific notation for extreme displayed results. Catalogue data unchanged.
