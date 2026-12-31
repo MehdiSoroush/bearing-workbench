@@ -1,5 +1,10 @@
 # Version history
 
+## 0.41.0 — INA stud-type track rollers
+
+- Added 52 INA KR, KRE and KRV designations from [TPI 108, printed pages 12–15](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=14), including 14 eccentric-collar variants. The catalogue contains 42,113 records.
+- Added the source to the repository and in-app catalogue references.
+
 ## 0.40.0 — INA yoke-type track rollers
 
 - Added 45 INA NATR and NATV designations from [TPI 108, printed page 9](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=11), including 26 contact-sealed PP variants. The catalogue contains 42,061 records.

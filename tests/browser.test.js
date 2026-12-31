@@ -9,7 +9,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'42,061');
+ assert.equal(await page.locator('#recordCount').innerText(),'42,113');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
@@ -19,6 +19,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
   ['LYC','DXN6206-RS','LYC Bearings General Catalogue 2016'],
+  ['INA','KRE 72 PP','INA Needle track rollers with axial guidance, TPI 108 (2000)'],
   ['INA','NATV 12 PP','INA Needle track rollers with axial guidance, TPI 108 (2000)'],
   ['LYC','1206TN1','LYC online self-aligning ball bearing catalogue'],
   ['LYC','1203K','LYC Bearings General Catalogue, archived D-series edition'],
@@ -165,11 +166,15 @@ const C=require('../src/catalog');const fs=require('node:fs');
    assert.match(await page.locator('#compareOut').innerText(),/GACZ19S/);
    await page.locator('[data-view="catalog"]').click();
   }
-  if(code==='NUKR35X'){
+  if(code==='KRE 72 PP'){
+   assert.match(await page.locator('#detail').innerText(),/28 mm diameter × 22 mm width with 1 mm eccentricity/);
+   assert.ok((await page.locator('#detail a[href*="schaeffler.com"]').getAttribute('href')).endsWith('#page=16'));
+  }
+  if(code==='NUKR35X'||code==='KRE 72 PP'){
    assert.match(await page.locator('#detail').innerText(),/Stud diameter d/);
    assert.match(await page.locator('#detail').innerText(),/Overall length B/);
    for(const id of ['toLife','toCompare','toLube']) assert.ok(await page.locator('#'+id).isDisabled());
-   await page.locator('#boreFilter').fill('16');
+   await page.locator('#boreFilter').fill(code==='KRE 72 PP'?'24':'16');
    assert.equal(await page.locator('#catalogRows').getByRole('button',{name:code,exact:true}).count(),0);
    await page.locator('#boreFilter').fill('');
   }

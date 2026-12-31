@@ -85,6 +85,7 @@ def build_catalog():
         'lyc_one_way.csv': {'LYC'},
         'lyc_self_aligning_online.csv': {'LYC'},
         'ina_yoke_track_rollers.csv': {'INA'},
+        'ina_stud_track_rollers.csv': {'INA'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
