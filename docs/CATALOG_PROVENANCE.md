@@ -21,8 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| URB | 1335 | URB General Rolling Bearings v.15_2019 |
-| Total | 43,663 | 49 distinct bearing family labels |
+| URB | 1404 | URB General Rolling Bearings v.15_2019 |
+| Total | 43,732 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -499,3 +499,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB cylindrical roller bearings, pages 202–207
 
 `data/urb_cylindrical_202_207.csv` adds 71 designations from even pages 202–206 and the facing bearing mass tables on pages 203–207. Page images were checked against the [distributor-hosted copy of v.15_2019](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=202). Optional HJ collar masses are excluded. NU2338 EM6 retains the printed static rating of 1635 kN (NJ/NUP2338 EM6: 2628 kN). NU10/600 M retains printed grease/oil limits of 580/480 rpm; both discrepancies require manufacturer confirmation. This completes the single-row cylindrical roller table section.
+
+## URB single-row full complement cylindrical roller bearings, pages 208–213
+
+`data/urb_full_complement_208_213.csv` adds 69 NC, NCF and NJ...VH designations from even pages 208–212 with speed and mass from facing pages 209–213. Page images checked against the [distributor-hosted copy of v.15_2019](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=208). Page 208 lists NCF3005 V and NJ2305 VH while page 209 lists NCF3005 VH and NJ2305 V; retain dimensions and ratings from page 208 and withhold speeds and masses for both until the manufacturer confirms exact variants. Preserve the printed NCF2911V spacing and distinct NC3008 V/NCF3008 V and NC2917 V/NCF2917 V ratings.
