@@ -1,4 +1,4 @@
-# Catalog provenance — v0.44.0
+# Catalog provenance — v0.45.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -21,7 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 42,328 | 49 distinct bearing family labels |
+| URB | 85 | URB General Rolling Bearings v.15_2019 |
+| Total | 42,413 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -135,6 +136,12 @@ The oil variants use the printed oil limit. The grease variants use 60% of the t
 `data/ina_full_complement_yoke_rollers.csv` contains 18 NUTR, 18 PWTR-2RS and 11 NNTR-2ZL designations from [Schaeffler HR 1, printed pages 865–867](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=365). The mounting dimensions use bore d, outside diameter D and overall width B. The note preserves the outer ring width C, seal type and the NNTR crown radius where stated. NUTR and PWTR masses are converted from grams to kilograms. NNTR masses are published in kilograms.
 
 The normalized fields use the radial track roller ratings Crw and C0rw in kN. The note records the separately tabulated permissible radial forces for NUTR and PWTR. The NNTR table supplies basic ratings without tabulating the fatigue load limit or permissible track forces. The speed field uses the [continuous grease speed basis on page 840](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=340). The PWTR-2RS-RR series is described in the chapter and requires exact designation-level data before import.
+
+## URB single-row deep groove ball bearings
+
+`data/urb_deep_groove.csv` covers the 60, 62 and 63 series with 15–50 mm bores from the [URB General Rolling Bearings catalogue v.15_2019, printed pages 94–100](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=94). The 85 designations include 31 open bearings, including eight TN variants, 27 shielded 2ZR variants and 27 sealed 2RSR variants. Catalogue suffixes follow the printed designation column.
+
+The tables provide boundary dimensions in mm, basic radial ratings in kN, mass in kg and separate grease and oil limits in rpm. The shielded and sealed rows supply grease limits. The fatigue and reference speed fields are blank. The 23 mm-wide row on page 100 reads 62210 2RSR and is outside this batch. The retained 6210 2RSR has a 20 mm width.
 
 ## JTEKT / Koyo, NACHI and Timken
 
