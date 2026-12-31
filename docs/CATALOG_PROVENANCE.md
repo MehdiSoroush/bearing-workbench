@@ -451,3 +451,7 @@ The bundled SKF catalog covers 13 selected families and is not an exhaustive man
 - NJ 410 and NU 410: normalized bore corrected from 110 mm to 50 mm; the [SKF cylindrical roller table, printed p. 530](https://www.metalservices.nl/uploads/categories/9/documents/skf-cilinderlagers.pdf#page=29) confirms the 50 × 130 × 31 mm boundary dimensions. Other fields are unchanged.
 - C 5915-2CS5V/GEM9: the published 3.9 kg mass is withheld from the normalized catalogue. A solid steel annulus of 75 × 105 × 40 mm has an approximate mass of 1.33 kg at 7,850 kg/m³. The [2018 SKF table, printed p. 858](https://bestbearings.az/uploads/products/pdf/SKF%20KATALOQ1723639620.pdf#page=860) retains the suspect value. No replacement mass is inferred.
 - The original extraction and its SHA-256 remain unchanged.
+
+## SKF spherical roller mass updates (0.45.3)
+
+The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792). The solid steel annular envelope for 25 × 52 × 18 mm is approximately 0.231 kg at 7,850 kg/m³; the historical values warrant review. Exact current SKF product listings give [22205 E](https://www.skf.com/productcatalogue?designation=22205+E) at 0.174 kg and [22205 EK](https://www.skf.com/uk/products/rolling-bearings/roller-bearings/spherical-roller-bearings/productid-22205%20EK) at 0.171 kg. Only the normalized mass fields use the current listings; the source edition, ratings, speeds, dimensions and original CSV remain unchanged. The record notes identify the edition-specific override.

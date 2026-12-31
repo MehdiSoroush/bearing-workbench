@@ -37,7 +37,7 @@ test('catalog build preserves source numerical fields except documented correcti
  const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42413);
  const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42413);
  const base=C.importCSV(skfRaw,'SKF').records;
- for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],field==='d'&&['NJ 410','NU 410'].includes(r.code)?50:field==='mass'&&r.code==='C 5915-2CS5V/GEM9'?null:r[field],r.code+' '+field);}
+ for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],field==='d'&&['NJ 410','NU 410'].includes(r.code)?50:field==='mass'&&r.code==='C 5915-2CS5V/GEM9'?null:field==='mass'&&r.code==='22205 E'?0.174:field==='mass'&&r.code==='22205 EK'?0.171:r[field],r.code+' '+field);}
  const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,42388);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  assert.equal(new Set(rows.map(r=>r.family)).size,49);
  const counts={};
@@ -58,6 +58,13 @@ test('SKF corrections retain identities, source and explanatory notes',()=>{
  const full=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
  for(const code of ['NJ 410','NU 410']){const r=full.find(x=>x.brand==='SKF'&&x.code===code);assert.deepEqual([r.d,r.D,r.B],[50,130,31]);assert.match(r.note,/Bore corrected/);}
  const r=full.find(x=>x.brand==='SKF'&&x.code==='C 5915-2CS5V/GEM9');assert.equal(r.mass,null);assert.match(r.note,/Published mass 3.9 kg withheld/);
+});
+test('SKF 22205 E and EK mass updates are exact and edition-specific',()=>{
+ const full=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
+ for(const [code,mass] of [['22205 E',0.174],['22205 EK',0.171]]){
+  const r=full.find(x=>x.brand==='SKF'&&x.code===code);
+  assert.deepEqual([r.d,r.D,r.B,r.mass],[25,52,18,mass]);assert.match(r.note,/other fields retain the 2018 edition/);
+ }
 });
 test('combined catalog CSV round trip and family-safe screening',()=>{
  const full=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
@@ -408,7 +415,8 @@ test('THK ring mass units and crossed roller screening with unknown speed',()=>{
 // All current field-level values are independently checked above.
 function historicalPrefix(raw, length) {
  const original=raw.toString('utf8').replace(/^SKF,(?:NJ 410|NU 410),[^\r\n]+/gm, line=>line.replace(',50.0,130.0,31.0,',',110.0,130.0,31.0,').replace(' Bore corrected from 110 to 50 mm against SKF cylindrical roller table; see provenance.','')).replace(/^SKF,C 5915-2CS5V\/GEM9,[^\r\n]+/gm,line=>line.replace(',130.0,,,,SKF Rolling',',130.0,,,3.9,SKF Rolling').replace(' Published mass 3.9 kg withheld: exceeds the solid steel annular envelope; confirmation required.',''));
- return Buffer.from(original,'utf8').subarray(0,length);
+ const legacy=original.replace(/^SKF,22205 EK?,[^\r\n]+/gm,line=>line.replace(/,0\.17[14],SKF Rolling/,',0.26,SKF Rolling').replace(' Mass updated from 0.26 kg using the exact current SKF product page; other fields retain the 2018 edition. See provenance.',''));
+ return Buffer.from(legacy,'utf8').subarray(0,length);
 }
 test('ZKL catalog additions preserve all 29,692 prior normalized records',()=>{
  const raw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'));
