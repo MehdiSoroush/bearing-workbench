@@ -1,5 +1,9 @@
 # Version history
 
+## 0.57.0 — URB full complement cylindrical roller bearings, 20–85 mm
+
+- Added 69 designations from URB v.15_2019, pp. 208–213. Preserved published radial ratings and variant-specific speed and mass values; withheld speed and mass for two conflicting suffixes. Total: 43,732 records.
+
 ## 0.56.0 — URB cylindrical roller bearings, 190–710 mm
 
 - Added 71 designations from URB v.15_2019, pp. 202–207. Preserved published radial ratings, lubricant-specific speed limits and bearing-only masses. Total: 43,663 records.
