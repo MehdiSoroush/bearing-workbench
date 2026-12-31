@@ -31,13 +31,13 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
  assert.equal(new Set(parsed.records.map(C.key)).size,3911);assert.equal(new Set(parsed.records.map(r=>r.family)).size,13);
  assert.ok(parsed.records.every(r=>r.source==='SKF Rolling bearings 17000/1 EN'&&r.page&&r.pdf_page));
 });
-test('catalog build preserves all source numerical fields and alternate editions',()=>{
+test('catalog build preserves source numerical fields except documented corrections and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
  const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42413);
  const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42413);
  const base=C.importCSV(skfRaw,'SKF').records;
- for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
+ for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],field==='d'&&['NJ 410','NU 410'].includes(r.code)?50:field==='mass'&&r.code==='C 5915-2CS5V/GEM9'?null:r[field],r.code+' '+field);}
  const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,42388);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  assert.equal(new Set(rows.map(r=>r.family)).size,49);
  const counts={};
@@ -54,6 +54,11 @@ test('catalog build preserves all source numerical fields and alternate editions
  assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42413);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
+test('SKF corrections retain identities, source and explanatory notes',()=>{
+ const full=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
+ for(const code of ['NJ 410','NU 410']){const r=full.find(x=>x.brand==='SKF'&&x.code===code);assert.deepEqual([r.d,r.D,r.B],[50,130,31]);assert.match(r.note,/Bore corrected/);}
+ const r=full.find(x=>x.brand==='SKF'&&x.code==='C 5915-2CS5V/GEM9');assert.equal(r.mass,null);assert.match(r.note,/Published mass 3.9 kg withheld/);
+});
 test('combined catalog CSV round trip and family-safe screening',()=>{
  const full=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
  assert.equal(C.importCSV(C.csv(full),'').errors.length,0);
@@ -399,9 +404,15 @@ test('THK ring mass units and crossed roller screening with unknown speed',()=>{
  near(rb.millionRev,3.63**(10/3));
 });
 
+// Restore only the documented historical SKF exceptions for legacy prefix hashes.
+// All current field-level values are independently checked above.
+function historicalPrefix(raw, length) {
+ const original=raw.toString('utf8').replace(/^SKF,(?:NJ 410|NU 410),[^\r\n]+/gm, line=>line.replace(',50.0,130.0,31.0,',',110.0,130.0,31.0,').replace(' Bore corrected from 110 to 50 mm against SKF cylindrical roller table; see provenance.','')).replace(/^SKF,C 5915-2CS5V\/GEM9,[^\r\n]+/gm,line=>line.replace(',130.0,,,,SKF Rolling',',130.0,,,3.9,SKF Rolling').replace(' Published mass 3.9 kg withheld: exceeds the solid steel annular envelope; confirmation required.',''));
+ return Buffer.from(original,'utf8').subarray(0,length);
+}
 test('ZKL catalog additions preserve all 29,692 prior normalized records',()=>{
  const raw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'));
- const previous=raw.subarray(0,7395095);
+ const previous=historicalPrefix(raw, 7395095);
  assert.equal(require('node:crypto').createHash('sha256').update(previous).digest('hex'),"c1742a874654df5b22e828dfba99d1a9c648f05db2b5ba39cf95ab756b8ab3ff");
  const rows=C.parseCSV(raw.toString('utf8')).filter(r=>r.brand==='ZKL');
  assert.equal(rows.length,3352);
@@ -442,7 +453,7 @@ test('ZKL representative source dimensions, rating columns and thermal speed bas
 
 test('NKE additions preserve all 33,044 preceding normalized records',()=>{
  const raw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0,8666864)).digest('hex'),'34adfa4b9708e971d039fb78c3f06ed68638e67a6fdaccd2b638c87e9c641136');
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 8666864)).digest('hex'),'34adfa4b9708e971d039fb78c3f06ed68638e67a6fdaccd2b638c87e9c641136');
  const rows=C.parseCSV(raw.toString('utf8')).filter(r=>r.brand==='NKE');
  assert.equal(rows.length,3208);
  assert.equal(new Set(rows.map(r=>C.key(r).replaceAll(' ',''))).size,3208);
@@ -492,7 +503,7 @@ test('NKE source examples, paired mounting width and lubricant-specific screenin
 test('KRW preserves the preceding catalog and maps seven product tables to the correct rating and speed fields', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- const previous = raw.subarray(0, 10087895);
+ const previous = historicalPrefix(raw, 10087895);
  assert.equal(require('node:crypto').createHash('sha256').update(previous).digest('hex'),
   'f1d81323645aa3053a9abdcb129af7bcf27411d648745a2c66918e63cffffa6e');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/krw.csv'), 'utf8'));
@@ -522,7 +533,7 @@ test('KRW preserves the preceding catalog and maps seven product tables to the c
 test('KRW cylindrical tables preserve earlier records and distinguish lubricant limits from reference speed', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 10462705)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 10462705)).digest('hex'),
   'd3396319bddfd4a52a32844defa04da09b30c938cc55be94bad133982ca87ad5');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/krw_cylindrical.csv'), 'utf8'));
  assert.equal(rows.length, 443);
@@ -554,7 +565,7 @@ test('KRW cylindrical tables preserve earlier records and distinguish lubricant 
 test('LYC coverage preserves the preceding catalog and separates grease and oil limits', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 10589074)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 10589074)).digest('hex'),
   '2b62f0dcc086493dca54188b575bb5267ca2756315df1558a27f93683140095c');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_ball.csv'), 'utf8'));
  for (const row of rows) {
@@ -578,7 +589,7 @@ test('LYC coverage preserves the preceding catalog and separates grease and oil 
 test('LYC self-aligning bearings preserve the existing catalog and distinguish bore designs', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 10725430)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 10725430)).digest('hex'),
   'eefb2eeba4b7639d0e172f9d5c3782a826ad2baf8176f9022b8268e2ff70bea6');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_self_aligning.csv'), 'utf8'));
  assert.equal(rows.length, 554);
@@ -606,7 +617,7 @@ test('LYC self-aligning bearings preserve the existing catalog and distinguish b
 test('LYC angular contact pair widths, assembly ratings and speed eligibility', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 10864424)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 10864424)).digest('hex'),
   '38d7dd08d11b084284eab67eb7b49a272450281f4bfe3616d3695d54b4e61aac');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_angular.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, C.validate(row, '', row.status)]));
@@ -631,7 +642,7 @@ test('LYC angular contact pair widths, assembly ratings and speed eligibility', 
 test('LYC tapered roller assemblies preserve mounting width and lubricant-specific speeds', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11074070)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11074070)).digest('hex'),
   'ae1653937527554d918e0cf876ba6db3510fa19b8e4b75908b8487d40264678f');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_tapered.csv'), 'utf8'));
  assert.equal(rows.length, 342);
@@ -657,7 +668,7 @@ test('LYC tapered roller assemblies preserve mounting width and lubricant-specif
 test('LYC multi-row tapered bearings use assembly widths and preserve unknown speeds', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11165793)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11165793)).digest('hex'),
   '3504ca5cd74026db9353553e8dd2c7b2e57686d332431f215c0873f96271fc96');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_multirow_tapered.csv'), 'utf8'));
  assert.equal(rows.filter(row => row.family === 'Double row tapered roller').length, 45);
@@ -682,7 +693,7 @@ test('LYC multi-row tapered bearings use assembly widths and preserve unknown sp
 test('LYC single-row cylindrical bearings preserve bore groups, ratings and speed columns', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11219587)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11219587)).digest('hex'),
   '06f8ce578cb36a9992b6220aca7145003de4cedbddcf685179769557cdbb9314');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_cylindrical.csv'), 'utf8'));
  assert.equal(rows.length, 432);
@@ -706,7 +717,7 @@ test('LYC single-row cylindrical bearings preserve bore groups, ratings and spee
 test('LYC NUP and double-row tables preserve the previous catalog and row classification', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11324815)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11324815)).digest('hex'),
   'cd0be513ba08c5e14a0f282048a5f14771077b9723d19426be57dff2d4704c66');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_flanged_double_row.csv'), 'utf8'));
  assert.equal(rows.length, 147);
@@ -729,7 +740,7 @@ test('LYC NUP and double-row tables preserve the previous catalog and row classi
 test('LYC four-row cylindrical bearings retain assembly dimensions and unknown speeds', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11360494)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11360494)).digest('hex'),
   '757db169d405a3b54cd3815b9f11191c8cfc37119460e237f0db63b2c44964e6');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_four_row_cylindrical.csv'), 'utf8'));
  assert.equal(rows.length, 66);
@@ -756,7 +767,7 @@ test('LYC four-row cylindrical bearings retain assembly dimensions and unknown s
 test('LYC needle roller bearings retain the inner-ring bore and lubricant-specific limits', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11376545)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11376545)).digest('hex'),
   'b33f82f542d193aa33c91b5439498dfbef4ac95cb865b4bc577d24ec4946e290');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_needle.csv'), 'utf8'));
  assert.equal(rows.length, 33);
@@ -781,7 +792,7 @@ test('LYC needle roller bearings retain the inner-ring bore and lubricant-specif
 test('LYC four-point contact tables preserve the catalog and the published speed order', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11384963)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11384963)).digest('hex'),
   '4796332f97c1f37977f4314f1caa7e2d2658f347e207c91f856fd16bc5e9a7e7');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_four_point.csv'), 'utf8'));
  assert.equal(rows.length, 26);
@@ -804,7 +815,7 @@ test('LYC four-point contact tables preserve the catalog and the published speed
 test('LYC spherical roller variants retain bore type, split assembly width and speed availability', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11392026)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11392026)).digest('hex'),
   '28150b613e74d13a4f0c00f8ba408acdec6a8228fc8abd072df98adeeabc31b2');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_spherical.csv'), 'utf8'));
  assert.equal(rows.length, 57);
@@ -836,7 +847,7 @@ test('LYC spherical roller variants retain bore type, split assembly width and s
 test('LYC thrust ball bearings preserve shaft bore, assembly height and axial ratings', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11406887)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11406887)).digest('hex'),
   '7a50333edf295c5d5c8174f758a209fbe2f78e756dc5f41e46b1b2b806fb64cb');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_thrust_ball.csv'), 'utf8'));
  assert.equal(rows.length, 158);
@@ -865,7 +876,7 @@ test('LYC thrust ball bearings preserve shaft bore, assembly height and axial ra
 test('LYC double-direction and angular contact thrust bearings retain the assembly dimensions', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11453649)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11453649)).digest('hex'),
   '640442c60686186ba4fe76c99c7fdd9c0224c3a7791b58206c590ba182831fff');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_thrust_ball_variants.csv'), 'utf8'));
  assert.equal(rows.length, 38);
@@ -895,7 +906,7 @@ test('LYC double-direction and angular contact thrust bearings retain the assemb
 test('LYC cylindrical roller thrust records preserve fractional bores and unknown fields', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11466667)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11466667)).digest('hex'),
   '4e9b06cbdcaeb1cfbb618df25c7169b084d80d47fc83183587803aba26722e79');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_thrust_cylindrical.csv'), 'utf8'));
  assert.equal(rows.length, 65);
@@ -922,7 +933,7 @@ test('LYC cylindrical roller thrust records preserve fractional bores and unknow
 test('LYC tapered roller thrust bearings preserve assembly heights and confirmed mass', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11485026)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11485026)).digest('hex'),
   '59444eea2ecbe77bf7a976a29e11c07ca297521c329e83d20858a9edf8d11fe1');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_thrust_tapered.csv'), 'utf8'));
  assert.equal(rows.length, 12);
@@ -944,7 +955,7 @@ test('LYC tapered roller thrust bearings preserve assembly heights and confirmed
 test('LYC spherical roller thrust bearings use overall height and dynamic rating', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11488487)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11488487)).digest('hex'),
   '57298f08943deaff008c5d044704e395a45dc8918d2827ae8b894dd6ed19e44c');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_thrust_spherical.csv'), 'utf8'));
  assert.equal(rows.length, 90);
@@ -971,7 +982,7 @@ test('LYC spherical roller thrust bearings use overall height and dynamic rating
 test('LYC yoke-type track rollers retain shared variant ratings and grease-only limits', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11513939)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11513939)).digest('hex'),
   'f10ae2806b3399f2fdddd1f7271d6a096336df14c0c4bab7af4a31b5f503cdd8');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_track_roller.csv'), 'utf8'));
  assert.equal(rows.length, 14);
@@ -992,7 +1003,7 @@ test('LYC yoke-type track rollers retain shared variant ratings and grease-only 
 test('LYC stud-type track rollers are available without bore-based selection', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11518414)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11518414)).digest('hex'),
   'fd0b6be51ec55334ebd4403fbd391c08c71425fcb96afc487358f1909ee766a2');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_stud_track_roller.csv'), 'utf8'));
  assert.equal(rows.length, 10);
@@ -1014,7 +1025,7 @@ test('LYC stud-type track rollers are available without bore-based selection', (
 test('LYC spherical plain bearings retain assembly heights and sliding-contact ratings', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11521727)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11521727)).digest('hex'),
   'ddd70dbbeee20560d6eaed7eebbfd27002b3a4a068f905854dfb02c7513843d2');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_spherical_plain.csv'), 'utf8'));
  assert.equal(rows.length, 104);
@@ -1041,7 +1052,7 @@ test('LYC spherical plain bearings retain assembly heights and sliding-contact r
 test('LYC thin-section designs retain exact bore, contact type and seal speed limits', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11550836)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11550836)).digest('hex'),
   'a6f3c3f906c1bde58aec7f0a6d0559909126be012b52e1be9e0c7ad92fc38d58');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_thin_section.csv'), 'utf8'));
  assert.equal(rows.length, 58);
@@ -1062,7 +1073,7 @@ test('LYC thin-section designs retain exact bore, contact type and seal speed li
 test('LYC metric double-row tapered assemblies retain widths and unknown speed limits', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11566183)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11566183)).digest('hex'),
   'f8639fb3263bfd0085636f1d3f642dbc1c282a6c47d36013e8b6283f70feef86');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_metric_double_row_tapered.csv'), 'utf8'));
  assert.equal(rows.length, 123);
@@ -1087,7 +1098,7 @@ test('LYC metric double-row tapered assemblies retain widths and unknown speed l
 test('LYC inch-series double-row assemblies retain paired designations and printed metric precision', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11600746)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11600746)).digest('hex'),
   '44843d031c9190cd2c1e7d898b8a8b15314db6aa523a8ff7efbee1300b87270c');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_inch_double_row_tapered.csv'), 'utf8'));
  assert.equal(rows.length, 26);
@@ -1114,7 +1125,7 @@ test('LYC inch-series double-row assemblies retain paired designations and print
 test('LYC NNF assemblies use the larger published ring width and grease-only limits', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11608876)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11608876)).digest('hex'),
   'b2996fa781b6e09cbe7413cb454b77945895571a169ba5d47d8a6a1fc5bab498');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_nnf.csv'), 'utf8'));
  assert.equal(rows.length, 8);
@@ -1145,7 +1156,7 @@ test('LYC NNF assemblies use the larger published ring width and grease-only lim
 test('LYC long cylindrical roller bearings retain the inner-ring envelope and variant ratings', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11611844)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11611844)).digest('hex'),
   'bc372c56248da9630a6cc2824baa736d7583500237b08154aaf90aa239d8844f');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_long_cylindrical.csv'), 'utf8'));
  assert.equal(rows.length, 4);
@@ -1169,7 +1180,7 @@ test('LYC long cylindrical roller bearings retain the inner-ring envelope and va
 test('LYC large-bore angular contact assemblies retain matched geometry and rating basis', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11613338)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11613338)).digest('hex'),
   'f461a293d6153e914ee5e4e4f1e243975794c945cf9087c3fe2eb573e34f70ad');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_large_bore_angular.csv'), 'utf8'));
  assert.equal(rows.length, 6);
@@ -1194,7 +1205,7 @@ test('LYC large-bore angular contact assemblies retain matched geometry and rati
 test('LYC archived self-aligning ball bearings retain edition-specific ratings and variants', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11615451)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11615451)).digest('hex'),
   'd97339f0e6a5b9de2b1117fa102422e3f3f2ebd7365baaba9a1f676b98618ab4');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_self_aligning_archived.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, row]));
@@ -1228,7 +1239,7 @@ test('LYC archived self-aligning ball bearings retain edition-specific ratings a
 test('LYC DX62 and DXN62 clutches preserve N-to-kN ratings and exact variants', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11632258)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11632258)).digest('hex'),
   '4affee27f8154ee60f58f5c1963c9cb50adaec4ed1a9772a0d1b9716c32b189a');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_one_way.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, row]));
@@ -1261,7 +1272,7 @@ test('LYC DX62 and DXN62 clutches preserve N-to-kN ratings and exact variants', 
 test('LYC 1206TN1 uses the exact online catalogue row', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11640209)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11640209)).digest('hex'),
   '952186769d0cb26a7405975e7302f1a142e10c07fb0fb2c180f803286cf1368e');
  const [row] = C.parseCSV(fs.readFileSync(path.join(root, 'data/lyc_self_aligning_online.csv'), 'utf8'));
  const b = C.validate(row, '', 'Catalog-derived');
@@ -1276,7 +1287,7 @@ test('LYC 1206TN1 uses the exact online catalogue row', () => {
 test('INA TPI 108 yoke rollers retain variant ratings and continuous grease speeds', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11640502)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11640502)).digest('hex'),
   '2239f8946e65172134b205d95f195ced3f33264902a59a33ab99fb8f21e81dc1');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/ina_yoke_track_rollers.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, row]));
@@ -1302,7 +1313,7 @@ test('INA TPI 108 yoke rollers retain variant ratings and continuous grease spee
 test('INA TPI 108 stud rollers retain their assembly dimensions and collar variants', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11661620)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11661620)).digest('hex'),
   '273244df2fd2094386f7be6eb386868048472e367fca6317aff2ea582371d117');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/ina_stud_track_rollers.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, row]));
@@ -1335,7 +1346,7 @@ test('INA TPI 108 stud rollers retain their assembly dimensions and collar varia
 test('INA axial cylindrical roller assemblies retain axial ratings and lubricant-specific speeds', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11688481)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11688481)).digest('hex'),
   '39688c8a2242f04c04887e04d87c9a450078cf7de46016dff2d1b04ac6611767');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/ina_axial_cylindrical_rollers.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, row]));
@@ -1369,7 +1380,7 @@ test('INA axial cylindrical roller assemblies retain axial ratings and lubricant
 test('INA NX, NKX and NKXR preserve separate component ratings and lubricant variants', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11735313)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11735313)).digest('hex'),
   'bd2907d4642c1fc7688e086d267b8f8663d926d0b8363e764b62c60a1fc1dc96');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/ina_combined_needle_rollers.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, C.validate(row, '', row.status)]));
@@ -1404,7 +1415,7 @@ test('INA NX, NKX and NKXR preserve separate component ratings and lubricant var
 test('INA full-complement yoke rollers retain mounting widths and the radial rating basis', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11769313)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11769313)).digest('hex'),
   'de2e8dd31a58148910c22a7ee49ce64cd4ebc0d468a96f2bcb62d68f11f27f0b');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/ina_full_complement_yoke_rollers.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, C.validate(row, '', row.status)]));
@@ -1433,7 +1444,7 @@ test('INA full-complement yoke rollers retain mounting widths and the radial rat
 test('URB deep groove balls retain printed variants and lubricant-specific speeds', () => {
  const path = require('node:path');
  const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
- assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11792529)).digest('hex'),
+ assert.equal(require('node:crypto').createHash('sha256').update(historicalPrefix(raw, 11792529)).digest('hex'),
   '9eb9a94dcceaad2748fa64cb38a381f1ab4d088e12550b09d192ec3d40571ab7');
  const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/urb_deep_groove.csv'), 'utf8'));
  const byCode = new Map(rows.map(row => [row.code, C.validate(row, '', row.status)]));

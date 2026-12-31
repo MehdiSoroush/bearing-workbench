@@ -1,5 +1,9 @@
 # Version history
 
+## 0.45.1 — SKF catalogue integrity
+
+- Corrected the normalized bore of NJ 410 and NU 410 to 50 mm and withheld the unconfirmed mass of C 5915-2CS5V/GEM9. Original extraction bytes are unchanged. Added regression coverage and source notes.
+
 ## 0.45.0 — URB deep groove ball bearings
 
 - Added 85 URB 60, 62 and 63 series designations with 15–50 mm bores from the [URB General Rolling Bearings catalogue, pp. 94–100](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=94). The app contains 42,413 records across 16 brands.

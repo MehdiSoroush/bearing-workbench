@@ -58,3 +58,8 @@
 - [Timken · EE722115 cone and related 722186CD cup](https://cad.timken.com/item/tapered-roller-bearings---single-cones/tapered-roller-bearings-single-cones-imperial/ee722115)
 - [Timken · HM259049 / HM259010D double-row assembly](https://cad.timken.com/item/timken--double-row-tapered-roller-bearing/tapered-roller-bearings---tdo--tapered-double-oute/hm259049-hm259010d)
 - [Timken · HM926749 cone bore and HM926710 cup dimensions](https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-imperi-2/hm926749-hm926710)
+
+## SKF correction cross-checks
+
+- [SKF · Single-row cylindrical roller bearings, printed p. 530](https://www.metalservices.nl/uploads/categories/9/documents/skf-cilinderlagers.pdf#page=29)
+- [SKF · Rolling bearings 17000/1 EN, CARB table, printed p. 858](https://bestbearings.az/uploads/products/pdf/SKF%20KATALOQ1723639620.pdf#page=860)
