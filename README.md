@@ -48,6 +48,8 @@ The bundled dataset contains **42,413 unique manufacturer and designation combin
 
 Catalogue expansion prioritizes common bearing families, useful alternatives and verifiable manufacturer data. New families and brands can be added through the documented CSV format. [Data schema](docs/DATA_SCHEMA.md)
 
+Version 0.45.1 documents and corrects three SKF extraction fields without modifying the original source file.
+
 Version 0.45.0 adds 85 URB 60, 62 and 63 series deep groove ball bearings with 15–50 mm bores. [URB General Rolling Bearings catalogue](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=94)
 
 Version 0.44.0 adds 47 INA NUTR, PWTR and NNTR full-complement yoke track rollers from [Schaeffler HR 1](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=365).

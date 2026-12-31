@@ -22,6 +22,15 @@ def build_catalog():
         r={k:row.get(k,'') for k in fields}
         r.update(brand='SKF',status='Catalog-derived',url=skf_url+'#page='+r['pdf_page'],
                  note='2018 catalog extraction; confirm current product data.')
+        # Retain the source extraction and apply only documented, exact-record corrections.
+        if r['code'] in {'NJ 410', 'NU 410'}:
+            if r['d'] != '110.0': raise ValueError('Unexpected SKF 410 source bore')
+            r['d'] = '50.0'
+            r['note'] += ' Bore corrected from 110 to 50 mm against SKF cylindrical roller table; see provenance.'
+        elif r['code'] == 'C 5915-2CS5V/GEM9':
+            if r['mass'] != '3.9': raise ValueError('Unexpected SKF CARB source mass')
+            r['mass'] = ''
+            r['note'] += ' Published mass 3.9 kg withheld: exceeds the solid steel annular envelope; confirmation required.'
         k=key(r)
         if k in records: raise ValueError('Duplicate SKF catalog identity: '+str(k))
         records[k]=r

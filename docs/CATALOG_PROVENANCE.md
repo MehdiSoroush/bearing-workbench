@@ -1,4 +1,4 @@
-# Catalog provenance — v0.45.0
+# Catalog provenance — v0.45.1
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -25,7 +25,7 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | Total | 42,413 | 49 distinct bearing family labels |
 
 ## SKF original source
-The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
+The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
 
 Original catalog: https://www.skf.com/binaries/pub12/Images/0901d196802809de-Rolling-bearings---17000_1-EN_tcm_12-121486.pdf
 
@@ -445,3 +445,9 @@ The FPXU and CRB entries and the other specialty listings on [pages 453–454](h
 
 ## Expansion and use
 The bundled SKF catalog covers 13 selected families and is not an exhaustive manufacturer catalog. Coverage remains partial for all 15 brands. Additional bulk imports require their own rights review and extraction audit. Manufacturer names and products are identified for reference only; no endorsement is implied. Verify current data, correct bearing suffix and rating context for any actual machine engineering work.
+
+## SKF extraction corrections (0.45.1)
+
+- NJ 410 and NU 410: normalized bore corrected from 110 mm to 50 mm; the [SKF cylindrical roller table, printed p. 530](https://www.metalservices.nl/uploads/categories/9/documents/skf-cilinderlagers.pdf#page=29) confirms the 50 × 130 × 31 mm boundary dimensions. Other fields are unchanged.
+- C 5915-2CS5V/GEM9: the published 3.9 kg mass is withheld from the normalized catalogue. A solid steel annulus of 75 × 105 × 40 mm has an approximate mass of 1.33 kg at 7,850 kg/m³. The [2018 SKF table, printed p. 858](https://bestbearings.az/uploads/products/pdf/SKF%20KATALOQ1723639620.pdf#page=860) retains the suspect value. No replacement mass is inferred.
+- The original extraction and its SHA-256 remain unchanged.
