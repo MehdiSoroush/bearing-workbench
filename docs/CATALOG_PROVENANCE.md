@@ -21,8 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| URB | 85 | URB General Rolling Bearings v.15_2019 |
-| Total | 42,413 | 49 distinct bearing family labels |
+| URB | 268 | URB General Rolling Bearings v.15_2019 |
+| Total | 42,596 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -455,3 +455,7 @@ The bundled SKF catalog covers 13 selected families and is not an exhaustive man
 ## SKF spherical roller mass updates (0.45.3)
 
 The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792). The solid steel annular envelope for 25 × 52 × 18 mm is approximately 0.231 kg at 7,850 kg/m³; the historical values warrant review. Exact current SKF product listings give [22205 E](https://www.skf.com/productcatalogue?designation=22205+E) at 0.174 kg and [22205 EK](https://www.skf.com/uk/products/rolling-bearings/roller-bearings/spherical-roller-bearings/productid-22205%20EK) at 0.171 kg. Only the normalized mass fields use the current listings; the source edition, ratings, speeds, dimensions and original CSV remain unchanged. The record notes identify the edition-specific override.
+
+## URB self-aligning ball bearings
+
+`data/urb_self_aligning.csv` covers 183 exact designations on printed and PDF pages 122–126 of the [URB General Rolling Bearings catalogue v.15_2019](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=122). The figures were checked against the page images. Boundary dimensions are d, D and B in mm, basic radial ratings Cr and C0r in kN, and lubricant-specific speed limits in rpm. Blank oil limits remain unknown. The printed 0.62 kg mass of 1300 exceeds its approximate solid steel annular envelope (0.076 kg); the mass is withheld pending confirmation. The 2207 RSR suffix is retained as printed. No source ratings are inferred from adjacent variants.

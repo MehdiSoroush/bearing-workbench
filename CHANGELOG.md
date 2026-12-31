@@ -1,5 +1,9 @@
 # Version history
 
+## 0.46.0 — URB self-aligning ball bearings
+
+- Added 183 exact designations with 5–110 mm bores from URB v.15_2019, pp. 122–126. Preserved all previous records. Withheld one questionable mass. The catalogue contains 42,596 records across 16 brands.
+
 ## 0.45.7 — Diagnostic harmonics and import recovery
 
 - Validate diagnostic harmonics and orders before charting or export. Use dimensionless frequency geometry and guard chart bounds. Recover valid saved records independently of damaged rows, and preserve escaped text on direct CSV reimport using explicit optional metadata. Bundled catalogue unchanged.

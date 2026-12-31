@@ -25,7 +25,7 @@ Open `dist/BearingWorkbench.html` from the extracted release ZIP. The [user guid
 
 ## Catalog coverage
 
-The bundled dataset contains **42,413 unique manufacturer and designation combinations** across 16 brands and 49 bearing family labels.
+The bundled dataset contains **42,596 unique manufacturer and designation combinations** across 16 brands and 49 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
@@ -44,9 +44,11 @@ The bundled dataset contains **42,413 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 854 |
 | THK | 195 |
-| URB | 85 |
+| URB | 268 |
 
 Catalogue expansion prioritizes common bearing families, useful alternatives and verifiable manufacturer data. New families and brands can be added through the documented CSV format. [Data schema](docs/DATA_SCHEMA.md)
+
+Version 0.46.0 adds 183 URB self-aligning ball bearings with 5–110 mm bores. [URB catalogue, pp. 122–126](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=122)
 
 Version 0.45.3 updates two SKF spherical roller bearing masses using current exact-designation product listings; other fields retain their original edition.
 
