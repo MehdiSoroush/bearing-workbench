@@ -8,7 +8,7 @@ Required columns:
 |---|---|---|
 | brand | Manufacturer (or default import brand) | text |
 | code | Exact designation including suffixes | text |
-| family | Bearing family. Life screening requires exactly one of “ball” or “roller”. | text |
+| family | Bearing family. Life screening requires a reviewed family label; see the bundled catalogue family selector. | text |
 | d | Bore diameter | mm |
 | D | Outside diameter | mm |
 | B | Total mounting width; for tapered bearings use T | mm |
@@ -35,3 +35,5 @@ For CSV without brand, select the manufacturer in the application. The legacy in
 Add new catalogue document links to [Catalogue references](CATALOG_REFERENCES.md) using the existing Markdown link format. The build uses this list in the app and checks that each Catalogue-derived source URL appears in it.
 
 Each new source batch should be reviewed for units, bearing variants, rating basis, speed basis, extraction accuracy, catalog edition and redistribution rights. Source-linked seed rows were individually checked against the public product pages listed in the CSV on 28 December 2026. Blank fields were left blank instead of inferred.
+
+CSV input requires the case-sensitive headers code, family, d, D, B, C, C0 and source, plus brand or a default manufacturer. Numeric fields accept decimal and scientific notation, not thousands separators, hexadecimal notation or unit suffixes. Optional source URLs must be valid HTTP(S) URLs without embedded credentials. Unrecognized family labels remain available for lookup and export but are excluded from automated life transfer and screening until reviewed.
