@@ -110,6 +110,7 @@ def build_catalog():
         'urb_cylindrical_166_171.csv': {'URB'},
         'urb_cylindrical_172_177.csv': {'URB'},
         'urb_cylindrical_178_183.csv': {'URB'},
+        'urb_cylindrical_184_189.csv': {'URB'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
