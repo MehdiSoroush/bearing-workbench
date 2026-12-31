@@ -63,3 +63,5 @@
 
 - [SKF · Single-row cylindrical roller bearings, printed p. 530](https://www.metalservices.nl/uploads/categories/9/documents/skf-cilinderlagers.pdf#page=29)
 - [SKF · Rolling bearings 17000/1 EN, CARB table, printed p. 858](https://bestbearings.az/uploads/products/pdf/SKF%20KATALOQ1723639620.pdf#page=860)
+- [SKF · 22205 E product listing, net mass](https://www.skf.com/productcatalogue?designation=22205+E)
+- [SKF · 22205 EK product listing, net mass](https://www.skf.com/uk/products/rolling-bearings/roller-bearings/spherical-roller-bearings/productid-22205%20EK)

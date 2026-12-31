@@ -1,5 +1,9 @@
 # Version history
 
+## 0.45.3 — SKF spherical roller mass verification
+
+- Updated the mass of SKF 22205 E and 22205 EK to 0.174 kg and 0.171 kg using exact current manufacturer product listings. Retained the original extraction and the 2018 edition of all other fields. Added regression coverage.
+
 ## 0.45.2 — Result invalidation
 
 - Invalidate dimensional comparison and screening results when the catalogue changes. Clear previous equivalent-load transfer messages when factors or transferred loads are edited, and invalidate rating-life results when imported records are removed. Add browser regression coverage.

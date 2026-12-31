@@ -31,6 +31,10 @@ def build_catalog():
             if r['mass'] != '3.9': raise ValueError('Unexpected SKF CARB source mass')
             r['mass'] = ''
             r['note'] += ' Published mass 3.9 kg withheld: exceeds the solid steel annular envelope; confirmation required.'
+        elif r['code'] in {'22205 E', '22205 EK'}:
+            if r['mass'] != '0.26': raise ValueError('Unexpected SKF 22205 source mass')
+            r['mass'] = {'22205 E': '0.174', '22205 EK': '0.171'}[r['code']]
+            r['note'] += ' Mass updated from 0.26 kg using the exact current SKF product page; other fields retain the 2018 edition. See provenance.'
         k=key(r)
         if k in records: raise ValueError('Duplicate SKF catalog identity: '+str(k))
         records[k]=r

@@ -1,4 +1,4 @@
-# Validation — v0.45.2
+# Validation — v0.45.3
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 83 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,413 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 84 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,413 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -103,3 +103,5 @@ Version 0.45.0 retains all 42,328 preceding records byte for byte. Tests cover t
 Version 0.45.1 adds a regression test for two SKF bore corrections and one withheld mass. The source-field comparison permits only these three documented numeric changes; all identities, other numerical fields and raw source bytes remain unchanged.
 
 Version 0.45.2 extends browser regression coverage for catalogue mutations, equivalent-load transfer messages and clearing imported bearing selections. The calculation core and catalogue bytes are unchanged.
+
+Version 0.45.3 tests the two exact SKF 22205 mass overrides, their original geometry and edition-specific notes. The original source SHA-256 and historical prefix tests remain enforced. No calculation or interface layout changes.
