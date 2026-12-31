@@ -106,6 +106,7 @@ def build_catalog():
         'urb_self_aligning.csv': {'URB'},
         'urb_angular.csv': {'URB'},
         'urb_angular_pairs.csv': {'URB'},
+        'urb_cylindrical.csv': {'URB'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):

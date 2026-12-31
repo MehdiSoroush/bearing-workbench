@@ -21,8 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| URB | 571 | URB General Rolling Bearings v.15_2019 |
-| Total | 42,899 | 49 distinct bearing family labels |
+| URB | 670 | URB General Rolling Bearings v.15_2019 |
+| Total | 42,998 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -467,3 +467,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB large single-row angular contact bearings and matched pairs
 
 `data/urb_angular_pairs.csv` contains 13 singles from page 145 and 164 matched pairs from pages 146–150. The DT, DB and DF diagrams give B per bearing, so the normalized pair width is 2B. Radial ratings, mass and lubricant-specific speed limits are published assembly values. Confirm preload and arrangement before selection. Three- and four-bearing stacks are deferred. Five page-150 pairs (7228BDT, 7230BDB, 7230BMDB, 7330BMDF and 7330BMP5DT) have dynamic ratings below the corresponding published single-bearing value and are withheld pending confirmation.
+
+## URB single-row cylindrical roller bearings
+
+`data/urb_cylindrical.csv` contains 99 exact N, NU, NJ and NUP designations on pages 160, 162 and 164 of the URB v.15_2019 catalogue, with corresponding bearing masses on facing pages 161, 163 and 165. Dimensions are d, D and B in mm, basic radial ratings Cr and C0r in kN, and lubricant-specific speed limits in rpm. The bearing-mass column is distinct from the optional thrust-collar mass. Variant-specific values are retained, including NJ204 ETN and NU2206 ETN. HJ thrust collars are not separate bearing records. Axial load capability depends on the configuration and operating conditions.
