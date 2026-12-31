@@ -1,4 +1,4 @@
-# Catalog provenance — v0.43.0
+# Catalog provenance — v0.44.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -19,9 +19,9 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | NSK | 2,492 | NSK E1103c, E1237d and individual product pages |
 | Timken | 2,234 | Four product catalogs and four product pages |
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
-| INA | 807 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
+| INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 42,281 | 49 distinct bearing family labels |
+| Total | 42,328 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -129,6 +129,12 @@ The normalized d, D and B fields use shaft-washer bore d, housing-washer outside
 The geometry fields store shaft raceway diameter Fw, housing fit diameter D and overall width C. The note records the axial section clearance diameter D1 or D2 where tabulated for that variant, and the recommended separate inner ring if listed. The numeric rating fields carry the radial Cr, C0r and Cur. The note preserves the axial Ca, C0a and Cua in kN.
 
 The oil variants use the printed oil limit. The grease variants use 60% of the table speed as specified in [the manufacturer’s design guidance](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=176). NKXR retains the separate reference speed. These assemblies are available in the catalogue and export. Bore comparison, lubricant calculator transfer and single-component life estimates require a different geometry or rating basis.
+
+### INA full-complement yoke track rollers
+
+`data/ina_full_complement_yoke_rollers.csv` contains 18 NUTR, 18 PWTR-2RS and 11 NNTR-2ZL designations from [Schaeffler HR 1, printed pages 865–867](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=365). The mounting dimensions use bore d, outside diameter D and overall width B. The note preserves the outer ring width C, seal type and the NNTR crown radius where stated. NUTR and PWTR masses are converted from grams to kilograms. NNTR masses are published in kilograms.
+
+The normalized fields use the radial track roller ratings Crw and C0rw in kN. The note records the separately tabulated permissible radial forces for NUTR and PWTR. The NNTR table supplies basic ratings without tabulating the fatigue load limit or permissible track forces. The speed field uses the [continuous grease speed basis on page 840](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=340). The PWTR-2RS-RR series is described in the chapter and requires exact designation-level data before import.
 
 ## JTEKT / Koyo, NACHI and Timken
 

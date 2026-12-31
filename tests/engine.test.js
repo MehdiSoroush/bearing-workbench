@@ -34,24 +34,24 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42281);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42281);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42328);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42328);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,42256);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,42303);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  assert.equal(new Set(rows.map(r=>r.family)).size,49);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:807,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3884});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:854,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3884});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular','lyc_self_aligning_archived','lyc_one_way','lyc_self_aligning_online','ina_yoke_track_rollers','ina_stud_track_rollers','ina_axial_cylindrical_rollers','ina_combined_needle_rollers']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular','lyc_self_aligning_archived','lyc_one_way','lyc_self_aligning_online','ina_yoke_track_rollers','ina_stud_track_rollers','ina_axial_cylindrical_rollers','ina_combined_needle_rollers','ina_full_complement_yoke_rollers']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42281);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42328);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -1399,4 +1399,33 @@ test('INA NX, NKX and NKXR preserve separate component ratings and lubricant var
  assert.match(nkxr.note, /Ca 14\.4 kN, C0a 28\.5 kN, Cua 4 kN/);
  assert.equal(nkxr.url, 'https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=186');
  assert.deepEqual(B.screen([nkxr], {d:15,maxD:24,maxB:23,P:1,P0:1,rpm:500,target:1,safety:1,mode:'grease'}), []);
+});
+
+test('INA full-complement yoke rollers retain mounting widths and the radial rating basis', () => {
+ const path = require('node:path');
+ const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
+ assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11769313)).digest('hex'),
+  'de2e8dd31a58148910c22a7ee49ce64cd4ebc0d468a96f2bcb62d68f11f27f0b');
+ const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/ina_full_complement_yoke_rollers.csv'), 'utf8'));
+ const byCode = new Map(rows.map(row => [row.code, C.validate(row, '', row.status)]));
+ assert.equal(rows.length, 47);
+ assert.equal(byCode.size, 47);
+ for (const [prefix, count] of [['NUTR',18],['PWTR',18],['NNTR',11]]) {
+  assert.equal(rows.filter(row => row.code.startsWith(prefix)).length, count);
+ }
+ assert.ok(rows.every(row => !row.code.endsWith('-RR')));
+ for (const [code, pdfPage, ...values] of [
+  ['NUTR15', 366, 15, 35, 19, 15, 16.8, 2.22, 6500, 0.099],
+  ['PWTR15-2RS', 366, 15, 35, 19, 11.6, 11.3, 1.78, 6000, 0.099],
+  ['PWTR50110-2RS', 367, 50, 110, 32, 59, 82, 11, 1100, 1.69],
+  ['NNTR130X310X146-2ZL', 365, 130, 310, 146, 1020, 1600, null, 240, 65.2]
+ ]) {
+  const bearing = byCode.get(code);
+  assert.deepEqual([bearing.d, bearing.D, bearing.B, bearing.C, bearing.C0, bearing.Pu, B.speedLimit(bearing, 'grease'), bearing.mass], values, code);
+  assert.equal(B.speedLimit(bearing, 'oil'), null);
+  assert.equal(B.speedLimit(bearing, 'general'), null);
+  assert.equal(bearing.url, 'https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=' + pdfPage);
+ }
+ assert.match(byCode.get('NUTR15').note, /Fr per 8\.6 kN and F0r per 16\.8 kN/);
+ assert.match(byCode.get('NNTR130X310X146-2ZL').note, /crown radius 15,000 mm.*Outer ring width 144 mm/);
 });

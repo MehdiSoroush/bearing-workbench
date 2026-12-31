@@ -1,5 +1,10 @@
 # Version history
 
+## 0.44.0 — INA full-complement yoke track rollers and user guide
+
+- Added 47 INA NUTR, PWTR and NNTR designations from [Schaeffler HR 1, printed pages 865–867](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=365). The catalogue contains 42,328 records.
+- Added a [user guide](USER_GUIDE.md) with launch instructions, a worked rating-life example and guidance for search, screening and CSV operations.
+
 ## 0.43.0 — INA combined needle roller bearings
 
 - Added 62 INA NX, NKX and NKXR designations from [Schaeffler HR 1, printed pages 682–687](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=182). The catalogue contains 42,281 records.

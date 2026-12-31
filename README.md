@@ -6,6 +6,10 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ![CI](https://github.com/MehdiSoroush/bearing-workbench/actions/workflows/ci.yml/badge.svg)
 
+## Getting started
+
+Open `dist/BearingWorkbench.html` from the extracted release ZIP. The [user guide](USER_GUIDE.md) covers setup, a worked example and the catalog tools.
+
 ## Engineering modules
 
 | Module | Capabilities |
@@ -21,7 +25,7 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **42,281 unique manufacturer and designation combinations** across 15 brands and 49 bearing family labels.
+The bundled dataset contains **42,328 unique manufacturer and designation combinations** across 15 brands and 49 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
@@ -38,8 +42,10 @@ The bundled dataset contains **42,281 unique manufacturer and designation combin
 | NSK | 2,492 |
 | Timken | 2,234 |
 | IKO | 639 |
-| INA | 807 |
+| INA | 854 |
 | THK | 195 |
+
+Version 0.44.0 adds 47 INA NUTR, PWTR and NNTR full-complement yoke track rollers from [Schaeffler HR 1](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=365).
 
 Version 0.43.0 adds 62 INA NX, NKX and NKXR combined needle roller bearings from [Schaeffler HR 1](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=182).
 
