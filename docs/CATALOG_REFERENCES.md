@@ -82,3 +82,5 @@
 - [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 202–207](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=202)
 - [URB Group · General Rolling Bearings, v.15_2019, single-row full complement cylindrical roller bearings, pp. 208–213](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=208)
 - [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 208–213](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=208)
+- [URB Group · General Rolling Bearings, v.15_2019, single-row full complement cylindrical roller bearings, pp. 214–219](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=214)
+- [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 214–219](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=214)
