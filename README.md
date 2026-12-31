@@ -21,7 +21,7 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 ## Catalog coverage
 
-The bundled dataset contains **42,219 unique manufacturer and designation combinations** across 15 brands and 47 bearing family labels.
+The bundled dataset contains **42,281 unique manufacturer and designation combinations** across 15 brands and 49 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
@@ -38,8 +38,10 @@ The bundled dataset contains **42,219 unique manufacturer and designation combin
 | NSK | 2,492 |
 | Timken | 2,234 |
 | IKO | 639 |
-| INA | 745 |
+| INA | 807 |
 | THK | 195 |
+
+Version 0.43.0 adds 62 INA NX, NKX and NKXR combined needle roller bearings from [Schaeffler HR 1](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=182).
 
 Version 0.42.0 adds 106 complete INA 811, 812, 893 and 894 axial cylindrical roller assemblies from [Schaeffler HR 1](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=7).
 

@@ -1,4 +1,4 @@
-# Catalog provenance — v0.42.0
+# Catalog provenance — v0.43.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -19,9 +19,9 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | NSK | 2,492 | NSK E1103c, E1237d and individual product pages |
 | Timken | 2,234 | Four product catalogs and four product pages |
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
-| INA | 745 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
+| INA | 807 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 42,219 | 47 distinct bearing family labels |
+| Total | 42,281 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -121,6 +121,14 @@ The table gives stud diameter d1 and overall length B. The record note gives the
 `data/ina_axial_cylindrical_rollers.csv` joins four facing table spreads in [Schaeffler HR 1, printed pages 766–773](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=7). It contains 34 series 811 and 29 series 812 single-row assemblies, and 19 series 893 and 24 series 894 double-row assemblies. The designation and mass come from the complete bearing columns.
 
 The normalized d, D and B fields use shaft-washer bore d, housing-washer outside diameter D and overall thrust assembly height T. The basic axial ratings Ca and C0a and the fatigue load limit Cua are converted from N to kN. The reference field retains nB and the oil field retains nG. Per [the lubrication guidance, printed page 764](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=5), the grease field takes 25% of nG, including fractional rpm. The generic limiting field is blank.
+
+### INA combined needle roller bearings
+
+`data/ina_combined_needle_rollers.csv` joins three facing spreads in [Schaeffler HR 1, printed pages 682–687](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=182). It contains 18 NX, 26 NKX and 18 NKXR designations. NX and NKX have axial deep groove ball components. NKXR has an axial cylindrical roller component. The variants use individual published masses when supplied. NX uses the common mass column.
+
+The geometry fields store shaft raceway diameter Fw, housing fit diameter D and overall width C. The note records the axial section clearance diameter D1 or D2 where tabulated for that variant, and the recommended separate inner ring if listed. The numeric rating fields carry the radial Cr, C0r and Cur. The note preserves the axial Ca, C0a and Cua in kN.
+
+The oil variants use the printed oil limit. The grease variants use 60% of the table speed as specified in [the manufacturer’s design guidance](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=176). NKXR retains the separate reference speed. These assemblies are available in the catalogue and export. Bore comparison, lubricant calculator transfer and single-component life estimates require a different geometry or rating basis.
 
 ## JTEKT / Koyo, NACHI and Timken
 

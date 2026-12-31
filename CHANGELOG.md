@@ -1,5 +1,10 @@
 # Version history
 
+## 0.43.0 — INA combined needle roller bearings
+
+- Added 62 INA NX, NKX and NKXR designations from [Schaeffler HR 1, printed pages 682–687](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=182). The catalogue contains 42,281 records.
+- Displayed the shaft raceway and housing fit dimensions for these families. The catalogue retains both components’ load ratings and the lubricant-specific speed limit.
+
 ## 0.42.0 — INA axial cylindrical roller bearings
 
 - Added 106 complete INA 811, 812, 893 and 894 assemblies from [Schaeffler HR 1, printed pages 766–773](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=7). The catalogue contains 42,219 records.

@@ -87,6 +87,7 @@ def build_catalog():
         'ina_yoke_track_rollers.csv': {'INA'},
         'ina_stud_track_rollers.csv': {'INA'},
         'ina_axial_cylindrical_rollers.csv': {'INA'},
+        'ina_combined_needle_rollers.csv': {'INA'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
