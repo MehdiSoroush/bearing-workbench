@@ -4,7 +4,7 @@
 const finite=(x,name,min=0,strict=true)=>{if(typeof x!=='number'||!Number.isFinite(x)||(strict?x<=min:x<min))throw new Error(name+' must be '+(strict?'greater than ':'at least ')+min+'.');return x};
 const pos=(x,n)=>finite(x,n), nonneg=(x,n)=>finite(x,n,0,false);
 const numeric=(obj,fields)=>fields.forEach(k=>pos(obj[k],k));
-const checked=x=>{if(!Number.isFinite(x)||x<=0)throw new Error('Result outside supported numerical range.');return x};
+const checked=x=>{if(!Number.isFinite(x)||x<=0)throw new RangeError('Result outside supported numerical range.');return x};
 function exponent(type){if(type==='ball')return 3;if(type==='roller')return 10/3;throw new Error('Choose ball or roller bearing.')}
 function isStudTrackRoller(family){return /^\s*stud-type track roller\s*$/i.test(family);}
 function isRacewayCombined(family){return /^Combined needle roller \/ axial (deep groove ball|cylindrical roller)$/i.test(family);}
@@ -16,7 +16,25 @@ function familyType(f){
  return ballFamilies.has(label)?'ball':rollerFamilies.has(label)?'roller':null;
 }
 function equivalent({Fr,Fa,X,Y,X0,Y0,radialFloor=false}){const v={Fr,Fa,X,Y,X0,Y0};Object.entries(v).forEach(([k,x])=>nonneg(x,k));const P=X*Fr+Y*Fa,P0=X0*Fr+Y0*Fa;return {P:checked(P),P0:checked(radialFloor?Math.max(Fr,P0):P0)}}
-function life(v){numeric(v,['C','C0','P','P0','rpm','target','safety','a1','aISO']);if(v.a1>1)throw Error('a₁ must not exceed 1 for reliability ≥90%.');const p=exponent(v.type);const millionRev=checked((v.C/v.P)**p),hours=checked(1e6*millionRev/(60*v.rpm)),modified=checked(hours*v.a1*v.aISO),staticSafety=checked(v.C0/v.P0),requiredC=checked(v.P*(v.target*60*v.rpm/1e6)**(1/p)),requiredC0=checked(v.P0*v.safety);return {p,millionRev,hours,modified,staticSafety,requiredC,requiredC0,basicPass:hours>=v.target,staticPass:staticSafety>=v.safety};}
+// Keep ordinary arithmetic for normal ranges; recover representable outputs
+// when an intermediate product or quotient leaves the normal range.
+const normal=x=>Number.isFinite(x)&&x>=2.2250738585072014e-308;
+const recover=(direct,logValue)=>checked(normal(direct)?direct:Math.exp(logValue));
+function life(v){
+ numeric(v,['C','C0','P','P0','rpm','target','safety','a1','aISO']);
+ if(v.a1>1)throw Error('a₁ must not exceed 1 for reliability ≥90%.');
+ const p=exponent(v.type),logRev=p*(Math.log(v.C)-Math.log(v.P));
+ const millionRev=recover((v.C/v.P)**p,logRev);
+ const logHours=Math.log(1e6/60)+logRev-Math.log(v.rpm);
+ const numerator=1e6*millionRev,denominator=60*v.rpm;
+ const hours=recover(normal(numerator)&&normal(denominator)&&normal(millionRev)?numerator/denominator:NaN,logHours);
+ const intermediate=hours*v.a1;
+ const modified=recover(normal(hours)&&normal(intermediate)?intermediate*v.aISO:NaN,logHours+Math.log(v.a1)+Math.log(v.aISO));
+ const staticSafety=checked(v.C0/v.P0),requiredC0=checked(v.P0*v.safety);
+ const targetTurns=v.target*60*v.rpm/1e6;
+ const requiredC=recover(normal(targetTurns)?v.P*targetTurns**(1/p):NaN,Math.log(v.P)+(Math.log(v.target)+Math.log(v.rpm)+Math.log(60/1e6))/p);
+ return {p,millionRev,hours,modified,staticSafety,requiredC,requiredC0,basicPass:hours>=v.target,staticPass:staticSafety>=v.safety};
+}
 function duty(rows,type){
  if(!Array.isArray(rows)||!rows.length)throw Error('Enter at least one duty segment.');
  const p=exponent(type);let totalHours=0,totalTurns=0,peakP0=0,maxP=0;const moving=[];
@@ -46,13 +64,25 @@ function frequency({rpm,z,element,pitch,angle}){numeric({rpm,z,element,pitch},['
 function lubrication({visc,required,D,B,rpm}){numeric({visc,required,D,B,rpm},['visc','required','D','B','rpm']);return {kappa:checked(visc/required),grease:checked(0.005*D*B),surfaceSpeed:checked(Math.PI*D*rpm/60000)};}
 function validateSpeedMode(mode){if(!['grease','oil','general'].includes(mode))throw Error('Choose grease, oil or general speed limit.');}
 function speedLimit(r,mode){validateSpeedMode(mode);return mode==='grease'?(r.grease??r.limiting):mode==='oil'?(r.oil??r.limiting):r.limiting;}
-function screen(records,v){
+function speedWarning(r){return r.grease!=null&&r.oil!=null&&r.grease>r.oil?'Reported grease speed exceeds oil speed; confirm both limits with the manufacturer.':'';}
+function screenDetailed(records,v){
  validateSpeedMode(v.mode);
  numeric(v,['d','maxD','maxB','P','P0','rpm','target','safety']);
  if(v.maxD<=v.d)throw Error('Maximum OD must exceed the bore.');
- return records.filter(r=>r.d===v.d&&r.D<=v.maxD&&r.B<=v.maxB&&(!v.family||r.family===v.family)&&(!v.brand||r.brand===v.brand)).map(r=>{
-  let type=familyType(r.family);if(!type)return null;
-  let calc=life({...v,C:r.C,C0:r.C0,type,a1:1,aISO:1});const limit=speedLimit(r,v.mode);return {r,...calc,limit,speedStatus:limit==null?'Unknown':v.rpm>limit?'Exceeds':'Within'};}).filter(Boolean).filter(a=>a.basicPass&&a.staticPass&&a.speedStatus!=='Exceeds'&&(v.allowUnknown||a.speedStatus!=='Unknown')).sort((a,b)=>b.hours-a.hours);
+ const matches=[],excluded=[];
+ for(const r of records){
+  if(!(r.d===v.d&&r.D<=v.maxD&&r.B<=v.maxB&&(!v.family||r.family===v.family)&&(!v.brand||r.brand===v.brand)))continue;
+  const type=familyType(r.family);if(!type)continue;
+  const limit=speedLimit(r,v.mode),speedStatus=limit==null?'Unknown':v.rpm>limit?'Exceeds':'Within';
+  if(speedStatus==='Exceeds'||(speedStatus==='Unknown'&&!v.allowUnknown))continue;
+  let calc;
+  try{calc=life({...v,C:r.C,C0:r.C0,type,a1:1,aISO:1});}
+  catch(e){if(!(e instanceof RangeError))throw e;excluded.push({r,reason:e.message});continue;}
+  if(calc.basicPass&&calc.staticPass)matches.push({r,...calc,limit,speedStatus});
+ }
+ return {matches:matches.sort((a,b)=>b.hours-a.hours),excluded};
 }
-return {exponent,familyType,isStudTrackRoller,isRacewayCombined,equivalent,life,duty,frequency,lubrication,screen,speedLimit};
+// Preserve the array API without silently discarding out-of-range candidates.
+function screen(records,v){const result=screenDetailed(records,v);if(result.excluded.length)throw new RangeError('Some candidates are outside the supported numerical range; use screenDetailed for partial results.');return result.matches;}
+return {exponent,familyType,isStudTrackRoller,isRacewayCombined,equivalent,life,duty,frequency,lubrication,screen,screenDetailed,speedLimit,speedWarning};
 });

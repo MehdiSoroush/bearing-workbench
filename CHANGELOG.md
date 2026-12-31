@@ -1,5 +1,9 @@
 # Version history
 
+## 0.45.6 — Rating-life numerical range and speed warnings
+
+- Recover representable rating-life outputs using logarithmic fallback when intermediate arithmetic overflows or underflows. Report individually unevaluable screening candidates without losing valid matches. Display warnings for grease limits above oil limits, without changing source values or pass criteria. Use scientific notation for extreme displayed results. Catalogue data unchanged.
+
 ## 0.45.5 — Duty-cycle numerical stability
 
 - Normalize the revolution-weighted load power sum, with a log-space fallback for highly disparate loads. Stationary segments contribute to elapsed time and peak static load only. Reject unknown speed-limit modes, including when screening yields no candidates. Catalogue data unchanged.
