@@ -1538,8 +1538,8 @@ test('detailed screening retains valid matches and reports numerical exclusions'
 });
 test('speed-order warnings preserve source limits and screen outcomes',()=>{
  const records=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
- const flagged=records.filter(B.speedWarning);assert.equal(flagged.length,5);
- assert.deepEqual(flagged.map(r=>r.code).sort(),['618/710MA/C9','21313','306/22','NNU4148M','QJ234N2'].sort());
+ const flagged=records.filter(B.speedWarning);assert.equal(flagged.length,6);
+ assert.deepEqual(flagged.map(r=>r.code).sort(),['618/710MA/C9','21313','306/22','NNU4148M','QJ234N2','NU10/600 M'].sort());
  for(const r of flagged){assert.equal(B.speedLimit(r,'grease'),r.grease);assert.equal(B.speedLimit(r,'oil'),r.oil);assert.match(B.speedWarning(r),/confirm both limits/);}
  assert.equal(B.speedWarning({grease:100,oil:200}),'');assert.equal(B.speedWarning({grease:100,oil:null}),'');
 });
