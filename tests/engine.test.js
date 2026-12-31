@@ -34,24 +34,24 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42328);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42328);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42413);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42413);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,42303);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,42388);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  assert.equal(new Set(rows.map(r=>r.family)).size,49);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:854,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3884});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:854,URB:85,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3884});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular','lyc_self_aligning_archived','lyc_one_way','lyc_self_aligning_online','ina_yoke_track_rollers','ina_stud_track_rollers','ina_axial_cylindrical_rollers','ina_combined_needle_rollers','ina_full_complement_yoke_rollers']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular','lyc_self_aligning_archived','lyc_one_way','lyc_self_aligning_online','ina_yoke_track_rollers','ina_stud_track_rollers','ina_axial_cylindrical_rollers','ina_combined_needle_rollers','ina_full_complement_yoke_rollers','urb_deep_groove']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42328);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42413);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -1428,4 +1428,31 @@ test('INA full-complement yoke rollers retain mounting widths and the radial rat
  }
  assert.match(byCode.get('NUTR15').note, /Fr per 8\.6 kN and F0r per 16\.8 kN/);
  assert.match(byCode.get('NNTR130X310X146-2ZL').note, /crown radius 15,000 mm.*Outer ring width 144 mm/);
+});
+
+test('URB deep groove balls retain printed variants and lubricant-specific speeds', () => {
+ const path = require('node:path');
+ const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
+ assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11792529)).digest('hex'),
+  '9eb9a94dcceaad2748fa64cb38a381f1ab4d088e12550b09d192ec3d40571ab7');
+ const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/urb_deep_groove.csv'), 'utf8'));
+ const byCode = new Map(rows.map(row => [row.code, C.validate(row, '', row.status)]));
+ assert.equal(rows.length, 85);
+ assert.equal(byCode.size, 85);
+ for (const [prefix, count] of [['60',26],['62',30],['63',29]]) {
+  assert.equal(rows.filter(row => row.code.startsWith(prefix)).length, count);
+ }
+ for (const [code, pdfPage, ...values] of [
+  ['6202 TN', 94, 15, 35, 11, 7.65, 3.75, 19000, 24000, 0.046],
+  ['6205', 96, 25, 52, 15, 14, 7.9, 12000, 15000, 0.142],
+  ['6205 2ZR', 96, 25, 52, 15, 14, 7.9, 12000, null, 0.142],
+  ['6205 2RSR', 96, 25, 52, 15, 14, 7.9, 8000, null, 0.142],
+  ['6210 2RSR', 100, 50, 90, 20, 35.1, 23.2, 4500, null, 0.46]
+ ]) {
+  const bearing = byCode.get(code);
+  assert.deepEqual([bearing.d, bearing.D, bearing.B, bearing.C, bearing.C0, B.speedLimit(bearing, 'grease'), B.speedLimit(bearing, 'oil'), bearing.mass], values, code);
+  assert.equal(B.speedLimit(bearing, 'general'), null);
+  assert.equal(bearing.url, 'https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=' + pdfPage);
+ }
+ assert.ok(!byCode.has('62210 2RSR'));
 });

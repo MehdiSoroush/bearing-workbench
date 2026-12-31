@@ -1,5 +1,9 @@
 # Version history
 
+## 0.45.0 — URB deep groove ball bearings
+
+- Added 85 URB 60, 62 and 63 series designations with 15–50 mm bores from the [URB General Rolling Bearings catalogue, pp. 94–100](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=94). The app contains 42,413 records across 16 brands.
+
 ## 0.44.0 — INA full-complement yoke track rollers and user guide
 
 - Added 47 INA NUTR, PWTR and NNTR designations from [Schaeffler HR 1, printed pages 865–867](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=365). The catalogue contains 42,328 records.
