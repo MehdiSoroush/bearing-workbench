@@ -70,3 +70,4 @@
 - [URB Group · General Rolling Bearings, v.15_2019, large angular contact singles and matched pairs, pp. 145–150](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=145)
 - [URB Group · General Rolling Bearings, v.15_2019, single-row cylindrical roller bearings, pp. 160–165](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=160)
 - [URB Group · General Rolling Bearings, v.15_2019, single-row cylindrical roller bearings, pp. 166–171](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=166)
+- [URB Group · General Rolling Bearings, v.15_2019, single-row cylindrical roller bearings, pp. 172–177](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=172)
