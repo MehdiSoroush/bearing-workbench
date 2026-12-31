@@ -9,7 +9,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'43,493');
+ assert.equal(await page.locator('#recordCount').innerText(),'43,592');
  assert.equal(await page.locator('#brandCount').innerText(),'16');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
@@ -29,6 +29,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
   ['URB','NP1016 MB','URB General Rolling Bearings v.15_2019'],
   ['URB','NUP217 EM','URB General Rolling Bearings v.15_2019'],
   ['URB','NUP424 M','URB General Rolling Bearings v.15_2019'],
+  ['URB','N334 EM','URB General Rolling Bearings v.15_2019'],
   ['INA','PWTR15-2RS','Schaeffler HR 1 (2006), full-complement yoke track rollers'],
   ['INA','NKXR15-Z','Schaeffler HR 1 (2006), combined needle roller bearings'],
   ['INA','81226-TV','Schaeffler HR 1 (2006), axial cylindrical roller bearings'],
@@ -83,6 +84,9 @@ const C=require('../src/catalog');const fs=require('node:fs');
    await page.locator('#toLife').click();await page.locator('#lifeForm button').click();
    assert.match(await page.locator('#lifeOut').innerText(),/confirm both limits with the manufacturer/);
    await page.locator('[data-view="catalog"]').click();
+  }
+  if(code==='N334 EM'){
+   await page.locator('#toLife').click();assert.equal(await page.locator('#l_C').inputValue(),'800');assert.equal(await page.locator('#l_C0').inputValue(),'1020');await page.locator('[data-view="catalog"]').click();
   }
   if(code==='NUP424 M'){
    await page.locator('#toLife').click();assert.equal(await page.locator('#l_C').inputValue(),'673');assert.equal(await page.locator('#l_C0').inputValue(),'770');await page.locator('[data-view="catalog"]').click();
@@ -391,7 +395,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  assert.ok((await page.locator('.sidebar-foot small').innerText()).includes('v'+version));
  // Reload with one damaged stored row: valid records must survive recovery.
  await page.evaluate(()=>{const key='ms-bearing-workbench-v1';const rows=JSON.parse(localStorage.getItem(key));rows.push({...rows[0],code:'Broken',C:0});localStorage.setItem(key,JSON.stringify(rows));});
- await page.reload();assert.equal(await page.locator('#recordCount').innerText(),'43,496');
+ await page.reload();assert.equal(await page.locator('#recordCount').innerText(),'43,595');
  assert.match(await page.locator('#storageStatus').textContent(),/1 invalid and 0 duplicate saved records/);
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed.');
