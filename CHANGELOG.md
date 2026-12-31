@@ -1,5 +1,9 @@
 # Version history
 
+## 0.54.0 — URB cylindrical roller bearings, 100–130 mm
+
+- Added 99 designations from URB v.15_2019, pp. 190–195. Preserved published radial ratings, lubricant-specific speed limits and bearing-only masses. Total: 43,493 records.
+
 ## 0.53.0 — URB cylindrical roller bearings, 80–100 mm
 
 - Added 99 designations from URB v.15_2019, pp. 184–189. Preserved published radial ratings, lubricant-specific speed limits and bearing-only masses. Total: 43,394 records.
