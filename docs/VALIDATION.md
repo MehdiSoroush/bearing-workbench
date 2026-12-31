@@ -1,4 +1,4 @@
-# Validation — v0.46.0
+# Validation — v0.47.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 96 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,596 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 97 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,722 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -115,3 +115,5 @@ Version 0.45.6 checks representable life outputs despite intermediate overflow a
 Version 0.45.7 tests diagnostic harmonics and extreme geometry, spreadsheet-safe direct CSV round trips, and recovery of valid saved records. Browser regressions check invalid harmonic results and damaged stored rows.
 
 Version 0.46.0 retains the complete v0.45.7 catalogue byte-for-byte as a prefix and adds 183 URB self-aligning ball bearings. Regression checks cover per-page counts, exact source designations, dimensions, ratings, speed limits and the withheld mass.
+
+Version 0.47.0 preserves the complete v0.46.0 catalogue as a byte-identical prefix and adds 126 URB angular contact ball bearings. Regression checks cover per-page counts, exact variant ratings, geometry, mass and speed limits.
