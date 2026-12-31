@@ -1499,3 +1499,18 @@ test('unreviewed imported family labels are excluded from life screening',()=>{
  const r={...seed.records[0],family:'Ball screw',d:25,D:52,B:15,C:100,C0:50,limiting:10000};
  assert.equal(B.screen([r],{d:25,maxD:65,maxB:20,P:2,P0:2,rpm:1500,target:1,safety:1.5,mode:'grease'}).length,0);
 });
+
+
+test('duty remains stable for extreme finite loads and stationary segments',()=>{
+ const relative=(actual,expected)=>assert.ok(Math.abs(actual/expected-1)<1e-12,actual+' != '+expected);
+ for(const type of ['ball','roller'])for(const scale of [1e-200,1,1e200]){
+  const d=B.duty([{hours:1,rpm:100,P:scale,P0:2},{hours:2,rpm:100,P:2*scale,P0:3},{hours:1,rpm:0,P:1e300,P0:9}],type);
+  const p=B.exponent(type);relative(d.equivalentP,scale*((1+2*2**p)/3)**(1/p));relative(d.meanRPM,75);assert.equal(d.peakP0,9);assert.equal(d.totalTurns,18000);assert.equal(d.totalHours,4);
+ }
+ const d=B.duty([{hours:1,rpm:1e-200,P:1e200,P0:1},{hours:1,rpm:1e100,P:1e-100,P0:1}],'ball');relative(d.equivalentP,1e100);
+ assert.throws(()=>B.duty([{hours:1e300,rpm:1e300,P:1,P0:1}],'ball'),/numerical range/);
+});
+test('speed mode is explicit even for empty screening results',()=>{
+ const r={grease:1000,oil:2000,limiting:3000};assert.equal(B.speedLimit(r,'grease'),1000);assert.equal(B.speedLimit(r,'oil'),2000);assert.equal(B.speedLimit(r,'general'),3000);
+ for(const mode of [undefined,null,'','water','Grease']){assert.throws(()=>B.speedLimit(r,mode),/Choose grease/);assert.throws(()=>B.screen([],{d:25,maxD:60,maxB:20,P:2,P0:2,rpm:1500,target:5,safety:1.5,mode}),/Choose grease/);}
+});
