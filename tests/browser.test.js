@@ -9,16 +9,17 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'42,219');
+ assert.equal(await page.locator('#recordCount').innerText(),'42,281');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
- assert.equal(await page.locator('#familyCount').innerText(),'47');
+ assert.equal(await page.locator('#familyCount').innerText(),'49');
  for(const [brand,code,source] of [
   ['JTEKT / Koyo','6205 2RS','BS004EN'],
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
   ['LYC','DXN6206-RS','LYC Bearings General Catalogue 2016'],
+  ['INA','NKXR15-Z','Schaeffler HR 1 (2006), combined needle roller bearings'],
   ['INA','81226-TV','Schaeffler HR 1 (2006), axial cylindrical roller bearings'],
   ['INA','KRE 72 PP','INA Needle track rollers with axial guidance, TPI 108 (2000)'],
   ['INA','NATV 12 PP','INA Needle track rollers with axial guidance, TPI 108 (2000)'],
@@ -66,6 +67,16 @@ const C=require('../src/catalog');const fs=require('node:fs');
   assert.ok((await page.locator('#detail').innerText()).includes(source));
   if(code==='527/950.8YB2') assert.match(await page.locator('#detail').innerText(),/Housing washer bore d2 = 950\.8 mm/);
   if(code==='567284') assert.match(await page.locator('#detail').innerText(),/Contact angle 45°/);
+  if(code==='NKXR15-Z'){
+   const detail=await page.locator('#detail').innerText();
+   assert.match(detail,/Shaft raceway diameter Fw/);
+   assert.match(detail,/Ca 14\.4 kN, C0a 28\.5 kN, Cua 4 kN/);
+   assert.equal(await page.locator('#detail a[href*="mir-podshipnikov.info"]').getAttribute('href'),'https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf#page=186');
+   for(const id of ['toLife','toCompare','toLube']) assert.ok(await page.locator('#'+id).isDisabled());
+   await page.locator('#boreFilter').fill('15');
+   assert.equal(await page.locator('#catalogRows').getByRole('button',{name:code,exact:true}).count(),0);
+   await page.locator('#boreFilter').fill('');
+  }
   if(code==='81226-TV'){
    assert.match(await page.locator('#detail').innerText(),/Overall height T/);
    assert.equal(await page.locator('#detail a[href*="handel.pro"]').getAttribute('href'),'https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=11');

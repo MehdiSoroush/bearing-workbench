@@ -25,9 +25,10 @@ $('print').onclick=()=>window.print();
 function metric(label,v,unit=''){return '<div class="metric"><small>'+E(label)+'</small><strong>'+fmt(v)+(unit?' <small>'+E(unit)+'</small>':'')+'</strong></div>'}
 function detailMetric(label,v,u=''){return '<div><small>'+E(label)+'</small><b>'+fmt(v)+(v!=null&&u?' <small>'+E(u)+'</small>':'')+'</b></div>'}
 function fail(id,e){$(id).innerHTML='<p class="err" role="alert">'+E(e.message||e)+'</p>'}
+function hasBore(r){return !Bearing.isStudTrackRoller(r.family)&&!Bearing.isRacewayCombined(r.family);}
 function renderCatalog(){
  const q=$('search').value.toLowerCase().trim(),brand=$('brandFilter').value,fam=$('familyFilter').value,bore=$('boreFilter').value;
- filtered=records.filter(r=>(!q||(r.code+' '+r.brand).toLowerCase().includes(q))&&(!brand||r.brand===brand)&&(!fam||r.family===fam)&&(!bore||(!Bearing.isStudTrackRoller(r.family)&&r.d===Number(bore))));
+ filtered=records.filter(r=>(!q||(r.code+' '+r.brand).toLowerCase().includes(q))&&(!brand||r.brand===brand)&&(!fam||r.family===fam)&&(!bore||(hasBore(r)&&r.d===Number(bore))));
  const len=filtered.length,per=18;page=Math.max(0,Math.min(page,Math.ceil(len/per)-1));const current=filtered.slice(page*per,(page+1)*per);
  $('catalogRows').innerHTML=current.map((r,i)=>'<tr><td><button class="pick" data-index="'+i+'">'+E(r.code)+'</button></td><td><span class="tag">'+E(r.brand)+'</span></td><td>'+E(r.family)+'</td><td>'+dims(r)+'</td><td>'+fmt(r.C)+'</td><td>'+fmt(r.C0)+'</td><td><button class="quiet" data-index="'+i+'" aria-label="Inspect '+E(r.brand+' '+r.code)+'">View</button></td></tr>').join('')||'<tr><td colspan="7" class="empty">No records match these filters.</td></tr>';
  $('catalogRows').querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>inspect(current[Number(b.dataset.index)]));$('resultsCount').textContent=len?((page*per+1)+'–'+Math.min((page+1)*per,len)+' of '+len.toLocaleString()):'0 results';$('prev').disabled=page===0;$('next').disabled=(page+1)*per>=len;
@@ -42,9 +43,10 @@ function inspect(r){
  const stud=Bearing.isStudTrackRoller(r.family);
  const plain=/spherical plain$/i.test(r.family);
  const oneWay=r.family==='One-way clutch';
- const combined=r.family==='Combined needle roller / angular contact ball';
+ const raceway=Bearing.isRacewayCombined(r.family);
+ const combined=raceway||r.family==='Combined needle roller / angular contact ball';
  const metrics=[
-  [stud?'Stud diameter d':'Bore d',r.d,'mm'],['Outside D',r.D,'mm'],[stud?'Overall length B':'Width B / T',r.B,'mm'],
+  [stud?'Stud diameter d':raceway?'Shaft raceway diameter Fw':'Bore d',r.d,'mm'],[raceway?'Housing fit D':'Outside D',r.D,'mm'],[stud?'Overall length B':raceway?'Overall width C':'Width B / T',r.B,'mm'],
   [combined?'Radial C':'Dynamic C',r.C,'kN'],[combined?'Radial C₀':'Static C₀',r.C0,'kN'],
   [combined?'Radial fatigue limit':'Fatigue limit',r.Pu,'kN'],['Limiting speed',r.limiting,'rpm'],
   ['Reference speed',r.reference,'rpm'],['Grease speed',r.grease,'rpm'],
@@ -52,7 +54,7 @@ function inspect(r){
  ];
  const source=r.url?'<a target="_blank" rel="noopener" href="'+E(r.url)+'">'+E(r.source)+'</a>':E(r.source);
  const notice=plain?'Sliding-contact ratings require the manufacturer’s spherical plain bearing method.':
-  stud?'Stud mounting requires its own fit and track-load checks.':combined?'The radial roller and axial ball components require separate life calculations.':
+  stud?'Stud mounting requires its own fit and track-load checks.':raceway?'Evaluate the radial and axial components separately.':combined?'The radial roller and axial ball components require separate life calculations.':
   oneWay?'Use the manufacturer’s clutch selection method for torque, speed and service life.':
   'Life transfer requires a single bearing type (ball or roller).';
  $('detail').innerHTML='<div class="detail-brand">'+E(r.brand)+'</div><div class="detail-title">'+E(r.code)+'</div>'+
@@ -65,8 +67,8 @@ function inspect(r){
   '<button id="toCompare" class="secondary">Compare dimensions</button>'+
   '<button id="toLube" class="secondary">Use dimensions</button></div>';
  $('toLife').disabled=!canRate;
- $('toCompare').disabled=stud;
- $('toLube').disabled=stud||plain||oneWay;
+ $('toCompare').disabled=!hasBore(r);
+ $('toLube').disabled=!hasBore(r)||plain||oneWay;
  $('toLife').onclick=()=>useLife(r);
  $('toCompare').onclick=()=>{set('c_d',r.d);set('c_D',r.D);set('c_B',r.B);show('compare');compare();};
  $('toLube').onclick=()=>{set('g_D',r.D);set('g_B',r.B);$('lubeOut').innerHTML='';show('lube');};
@@ -79,7 +81,7 @@ function obj(prefix,names){return Object.fromEntries(names.map(k=>[k,n(prefix+k)
 const types=[['ball','Ball bearing (p = 3)'],['roller','Roller bearing (p = 10/3)']];
 const speedModes=[['grease','Grease (or general limit)'],['oil','Oil (or general limit)'],['general','General catalog limit only']];
 fields('compareForm',[['c_d','Bore d (mm)',25],['c_D','Outer diameter D (mm)',52],['c_B','Width B/T (mm)',15]]);
-function compare(){try{const v=obj('c_',['d','D','B']);if(v.d<=0||v.B<=0||v.D<=v.d)throw Error('Enter valid positive dimensions (D > d).');const found=records.filter(r=>!Bearing.isStudTrackRoller(r.family)&&r.d===v.d&&r.D===v.D&&r.B===v.B);$('compareOut').innerHTML='<h3>'+found.length+' exact boundary matches</h3>'+resultTable(found,[['Brand',r=>E(r.brand)],['Designation',r=>E(r.code)],['Family',r=>E(r.family)],['C (kN)',r=>fmt(r.C)],['C₀ (kN)',r=>fmt(r.C0)],['Limit (rpm)',r=>fmt(r.limiting)],['Grease (rpm)',r=>fmt(r.grease)],['Oil (rpm)',r=>fmt(r.oil)],['Reference (rpm)',r=>fmt(r.reference)],['Variant / note',r=>E(r.note)],['Source',r=>r.url?'<a href="'+E(r.url)+'" target="_blank" rel="noopener">'+E(r.source)+'</a>':E(r.source)]]);}catch(e){fail('compareOut',e)}}
+function compare(){try{const v=obj('c_',['d','D','B']);if(v.d<=0||v.B<=0||v.D<=v.d)throw Error('Enter valid positive dimensions (D > d).');const found=records.filter(r=>hasBore(r)&&r.d===v.d&&r.D===v.D&&r.B===v.B);$('compareOut').innerHTML='<h3>'+found.length+' exact boundary matches</h3>'+resultTable(found,[['Brand',r=>E(r.brand)],['Designation',r=>E(r.code)],['Family',r=>E(r.family)],['C (kN)',r=>fmt(r.C)],['C₀ (kN)',r=>fmt(r.C0)],['Limit (rpm)',r=>fmt(r.limiting)],['Grease (rpm)',r=>fmt(r.grease)],['Oil (rpm)',r=>fmt(r.oil)],['Reference (rpm)',r=>fmt(r.reference)],['Variant / note',r=>E(r.note)],['Source',r=>r.url?'<a href="'+E(r.url)+'" target="_blank" rel="noopener">'+E(r.source)+'</a>':E(r.source)]]);}catch(e){fail('compareOut',e)}}
 function resultTable(rows,cols){return '<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+E(c[0])+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+(!rows.length?'<tr><td colspan="'+cols.length+'" class="empty">No matching records.</td></tr>':'')+'</tbody></table></div>'}
 $('runCompare').onclick=compare;
 fields('lifeFields',[['l_type','Bearing type','ball',types],['l_mode','Lubrication speed basis','grease',speedModes],['l_C','Dynamic rating C (kN)',30],['l_C0','Static rating C₀ (kN)',20],['l_P','Equivalent dynamic P (kN)',5],['l_P0','Equivalent static P₀ (kN)',4],['l_rpm','Speed (rpm)',1500],['l_target','Target basic life (h)',10000],['l_safety','Minimum static safety',1.5],['l_a1','Reliability factor a₁',1],['l_aISO','Life adjustment aISO',1]]);
