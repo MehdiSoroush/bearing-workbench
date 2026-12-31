@@ -1,4 +1,4 @@
-# Validation — v0.45.1
+# Validation — v0.45.2
 
 | Verification area | Scope |
 |---|---|
@@ -101,3 +101,5 @@ Version 0.44.0 preserves all 42,281 preceding records byte for byte. Tests cover
 Version 0.45.0 retains all 42,328 preceding records byte for byte. Tests cover the URB bore groups, exact suffixes, assembly dimensions, manufacturer-specific ratings, and lubricant limits. The browser checks the URB filter, source link and rating transfer.
 
 Version 0.45.1 adds a regression test for two SKF bore corrections and one withheld mass. The source-field comparison permits only these three documented numeric changes; all identities, other numerical fields and raw source bytes remain unchanged.
+
+Version 0.45.2 extends browser regression coverage for catalogue mutations, equivalent-load transfer messages and clearing imported bearing selections. The calculation core and catalogue bytes are unchanged.
