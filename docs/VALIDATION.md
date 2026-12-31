@@ -1,4 +1,4 @@
-# Validation — v0.45.6
+# Validation — v0.45.7
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 92 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,413 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 95 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,413 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -111,3 +111,5 @@ Version 0.45.4 tests malformed headers, decimal numeric notation, source URLs, c
 Version 0.45.5 adds extreme-load duty-cycle regression cases, stationary high-load segments, disparate revolution counts and explicit speed-mode validation. Finite representable aggregate revolution counts and elapsed durations remain required. These are numerical stress tests, not validated physical operating ranges.
 
 Version 0.45.6 checks representable life outputs despite intermediate overflow and underflow, explicit screening exclusions for unrepresentable outputs, and speed-order warnings. Browser checks cover warning display and mixed valid/out-of-range candidates. Extreme values are arithmetic stress tests, not physically validated operating conditions.
+
+Version 0.45.7 tests diagnostic harmonics and extreme geometry, spreadsheet-safe direct CSV round trips, and recovery of valid saved records. Browser regressions check invalid harmonic results and damaged stored rows.

@@ -284,6 +284,9 @@ const C=require('../src/catalog');const fs=require('node:fs');
  await page.locator('[data-view="selection"]').click();await page.locator('#screenForm button').click();assert.match(await page.locator('#screenOut').innerText(),/screening matches/);
  await page.locator('[data-view="diagnostics"]').click();await page.locator('#freqForm button').click();assert.match(await page.locator('#freqOut').innerText(),/BPFO/);
  assert.equal(await page.locator('#exportFreq').isEnabled(),true);
+ await page.locator('#f_rpm').fill('1e308');await page.locator('#f_z').fill('100');await page.locator('#f_harmonics').fill('10');
+ await page.locator('#freqForm button').click();assert.match(await page.locator('#freqOut').innerText(),/numerical range/);assert.ok(await page.locator('#exportFreq').isDisabled());
+ await page.locator('#f_rpm').fill('1800');await page.locator('#f_z').fill('8');await page.locator('#f_harmonics').fill('3');await page.locator('#freqForm button').click();assert.ok(await page.locator('#exportFreq').isEnabled());
  await page.locator('[data-view="lube"]').click();await page.locator('#lubeForm button').click();assert.match(await page.locator('#lubeOut').innerText(),/3.9/);
  // Regression: changing equivalent-load factors invalidates the transfer message.
  await page.locator('[data-view="life"]').click();
@@ -335,6 +338,10 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const version = fs.readFileSync('CITATION.cff','utf8').match(/^version: (\S+)$/m)[1];
  assert.ok((await page.locator('#about h1 + p').innerText()).includes('Version '+version));
  assert.ok((await page.locator('.sidebar-foot small').innerText()).includes('v'+version));
+ // Reload with one damaged stored row: valid records must survive recovery.
+ await page.evaluate(()=>{const key='ms-bearing-workbench-v1';const rows=JSON.parse(localStorage.getItem(key));rows.push({...rows[0],code:'Broken',C:0});localStorage.setItem(key,JSON.stringify(rows));});
+ await page.reload();assert.equal(await page.locator('#recordCount').innerText(),'42,416');
+ assert.match(await page.locator('#storageStatus').textContent(),/1 invalid and 0 duplicate saved records/);
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed.');
  }finally{await b.close()}
