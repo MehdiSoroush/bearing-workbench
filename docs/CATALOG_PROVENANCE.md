@@ -21,8 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| URB | 1165 | URB General Rolling Bearings v.15_2019 |
-| Total | 43,493 | 49 distinct bearing family labels |
+| URB | 1264 | URB General Rolling Bearings v.15_2019 |
+| Total | 43,592 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -491,3 +491,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB cylindrical roller bearings, pages 190–195
 
 `data/urb_cylindrical_190_195.csv` adds 99 designations from even pages 190–194 and the facing bearing mass tables on pages 191–195. Page images were checked against the [distributor-hosted copy of v.15_2019](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=190). Optional HJ collar masses are excluded. The NUP424 M retains its published 673 kN dynamic and 770 kN static ratings, distinct from the 670/780 kN ratings of adjacent 424 M variants.
+
+## URB cylindrical roller bearings, pages 196–201
+
+`data/urb_cylindrical_196_201.csv` adds 99 designations from even pages 196–200 and the facing bearing mass tables on pages 197–201. Page images were checked against the [distributor-hosted copy of v.15_2019](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=196). Optional HJ collar masses are excluded. The N334 EM retains its published 800 kN dynamic and 1020 kN static ratings, distinct from the 928/1150 kN ratings of adjacent 334 EM variants.
