@@ -21,8 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| URB | 868 | URB General Rolling Bearings v.15_2019 |
-| Total | 43,196 | 49 distinct bearing family labels |
+| URB | 967 | URB General Rolling Bearings v.15_2019 |
+| Total | 43,295 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -479,3 +479,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB single-row cylindrical roller bearings: pages 172–177
 
 `data/urb_cylindrical_172_177.csv` contains 99 exact N, NU, NJ and NUP designations from even pages 172–176 with bearing masses from facing pages 173–177. Optional HJ collar masses are excluded. The distinct NJ210 ETN, NU311 ETN, NJ212 ETN ratings and variant-specific speeds in the 2212 and 312 series are retained. Confirm axial load capability for the actual arrangement.
+
+## URB single-row cylindrical roller bearings: pages 178–183
+
+`data/urb_cylindrical_178_183.csv` contains 99 exact N, NU, NJ and NUP designations from even pages 178–182 with bearing masses from facing pages 179–183. Optional HJ collar masses are excluded. The printed 50 mm width of NJ2314 EM6 (other 2314 variants 51 mm) is retained with a confirmation note. NP1016 MB retains its printed 16.5 mm width and distinct radial ratings. Confirm axial load capability for the actual arrangement.
