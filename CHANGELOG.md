@@ -1,5 +1,10 @@
 # Version history
 
+## 0.42.0 — INA axial cylindrical roller bearings
+
+- Added 106 complete INA 811, 812, 893 and 894 assemblies from [Schaeffler HR 1, printed pages 766–773](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=7). The catalogue contains 42,219 records.
+- Recorded the printed oil and reference speeds and applied the [manufacturer’s grease-speed rule](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=5).
+
 ## 0.41.0 — INA stud-type track rollers
 
 - Added 52 INA KR, KRE and KRV designations from [TPI 108, printed pages 12–15](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=14), including 14 eccentric-collar variants. The catalogue contains 42,113 records.
