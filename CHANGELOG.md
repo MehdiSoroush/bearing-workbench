@@ -1,5 +1,9 @@
 # Version history
 
+## 0.60.0 — URB single- and double-row full complement cylindrical roller bearings
+
+- Added 50 designations from URB v.15_2019, pp. 226–231, completing the single-row full complement tables and beginning double-row NNC, NNCF and NNCL coverage. Total: 43,919 records.
+
 ## 0.59.0 — URB full complement cylindrical roller bearings, 200–480 mm
 
 - Added 69 designations from URB v.15_2019, pp. 220–225. Preserved distinct variant masses and published ratings. Total: 43,869 records.
