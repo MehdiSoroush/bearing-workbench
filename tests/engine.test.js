@@ -1514,3 +1514,32 @@ test('speed mode is explicit even for empty screening results',()=>{
  const r={grease:1000,oil:2000,limiting:3000};assert.equal(B.speedLimit(r,'grease'),1000);assert.equal(B.speedLimit(r,'oil'),2000);assert.equal(B.speedLimit(r,'general'),3000);
  for(const mode of [undefined,null,'','water','Grease']){assert.throws(()=>B.speedLimit(r,mode),/Choose grease/);assert.throws(()=>B.screen([],{d:25,maxD:60,maxB:20,P:2,P0:2,rpm:1500,target:5,safety:1.5,mode}),/Choose grease/);}
 });
+
+
+test('rating life recovers representable results after extreme intermediate arithmetic',()=>{
+ const relative=(actual,expected)=>assert.ok(Math.abs(actual/expected-1)<1e-12,actual+' != '+expected);
+ const x=B.life({...base,C:1e102,P:1,rpm:1e307,target:1e10,a1:1,aISO:1});
+ relative(x.millionRev,1e306);relative(x.hours,1e5/60);relative(x.requiredC,Math.exp((Math.log(6)+312*Math.LN10)/3)); // target turns = 6e312
+ const y=B.life({...base,C:1e-100,P:1,rpm:1e-300,target:1e-30,a1:1e-310,aISO:1e300});
+ relative(y.hours,1e6/60);relative(y.modified,(1e6/60)*1e-10);relative(y.requiredC,Math.exp((Math.log(6)-335*Math.LN10)/3));
+ const z=B.life({...base,C:1e-100,P:1,rpm:1e-20,target:1,a1:1e-100,aISO:1e300});
+ relative(z.modified,(1e6/60)*1e-80);
+ assert.throws(()=>B.life({...base,C:1e300,P:1}),RangeError);
+});
+test('detailed screening retains valid matches and reports numerical exclusions',()=>{
+ const v={d:25,maxD:65,maxB:20,P:2,P0:2,rpm:1500,target:1,safety:1.5,mode:'grease'};
+ const good={brand:'Test',code:'good',family:'Deep groove ball',d:25,D:52,B:15,C:100,C0:50,grease:10000};
+ const extreme={...good,code:'extreme',C:1e300};
+ const result=B.screenDetailed([extreme,good],v);
+ assert.deepEqual(result.matches.map(x=>x.r.code),['good']);assert.deepEqual(result.excluded.map(x=>x.r.code),['extreme']);
+ assert.match(result.excluded[0].reason,/numerical range/);assert.throws(()=>B.screen([extreme,good],v),RangeError);
+ assert.throws(()=>B.screenDetailed([good],{...v,P:0}));assert.throws(()=>B.screenDetailed([{...good,C:0}],v));
+ assert.equal(B.screenDetailed([{...extreme,grease:100}],v).excluded.length,0);
+});
+test('speed-order warnings preserve source limits and screen outcomes',()=>{
+ const records=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
+ const flagged=records.filter(B.speedWarning);assert.equal(flagged.length,5);
+ assert.deepEqual(flagged.map(r=>r.code).sort(),['618/710MA/C9','21313','306/22','NNU4148M','QJ234N2'].sort());
+ for(const r of flagged){assert.equal(B.speedLimit(r,'grease'),r.grease);assert.equal(B.speedLimit(r,'oil'),r.oil);assert.match(B.speedWarning(r),/confirm both limits/);}
+ assert.equal(B.speedWarning({grease:100,oil:200}),'');assert.equal(B.speedWarning({grease:100,oil:null}),'');
+});

@@ -69,6 +69,12 @@ const C=require('../src/catalog');const fs=require('node:fs');
   assert.ok((await page.locator('#detail').innerText()).includes(source));
   if(code==='527/950.8YB2') assert.match(await page.locator('#detail').innerText(),/Housing washer bore d2 = 950\.8 mm/);
   if(code==='567284') assert.match(await page.locator('#detail').innerText(),/Contact angle 45°/);
+  if(code==='QJ234N2'){
+   assert.match(await page.locator('#detail').innerText(),/Reported grease speed exceeds oil speed/);
+   await page.locator('#toLife').click();await page.locator('#lifeForm button').click();
+   assert.match(await page.locator('#lifeOut').innerText(),/confirm both limits with the manufacturer/);
+   await page.locator('[data-view="catalog"]').click();
+  }
   if(brand==='URB'){
    assert.match(await page.locator('#detail').innerText(),/Contact seals on both sides/);
    assert.equal(await page.locator('#detail a[href*="urbgroup.com"]').getAttribute('href'),'https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=96');
@@ -310,6 +316,16 @@ const C=require('../src/catalog');const fs=require('node:fs');
  await page.locator('#import').click();
  await page.locator('#importOut').getByText(/1 imported/).waitFor();
  await page.locator('[data-view="catalog"]').click();await page.locator('#brandFilter').selectOption('');await page.locator('#search').fill('ABC');assert.match(await page.locator('#catalogRows').innerText(),/ABC/);
+ // Verify a numerically unevaluable import cannot hide an otherwise valid match.
+ await page.locator('[data-view="data"]').click();
+ await page.locator('#file').setInputFiles({name:'range.csv',mimeType:'text/csv',buffer:Buffer.from('brand,code,family,d,D,B,C,C0,grease,oil,source\nRange audit,Normal,Deep groove ball,25,52,15,100,50,10000,5000,Test fixture\nRange audit,Extreme,Deep groove ball,25,52,15,1e300,50,10000,5000,Test fixture\n')});
+ await page.locator('#confirmImport').check();await page.locator('#import').click();
+ await page.locator('#importOut').getByText(/2 imported/).waitFor();
+ await page.locator('[data-view="selection"]').click();await page.locator('#s_brand').selectOption('Range audit');
+ await page.locator('#screenForm button').click();
+ const screen=await page.locator('#screenOut').innerText();
+ assert.match(screen,/1 screening matches/);assert.match(screen,/1 candidate\(s\) not evaluated/);
+ assert.match(screen,/Range audit Extreme/);assert.match(screen,/Normal/);assert.match(screen,/Reported grease speed exceeds oil speed/);
  await page.locator('[data-view="about"]').click();
  const references = fs.readFileSync('docs/CATALOG_REFERENCES.md','utf8');
  const expectedUrls = [...references.matchAll(/^- \[[^\]]+\]\((https:\/\/[^\s)]+)\)$/gm)].map(match=>match[1]);
