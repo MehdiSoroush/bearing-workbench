@@ -22,6 +22,8 @@
 - [RKB · Bearing Catalogue](https://www.rkbbearings.com/wp-content/uploads/2021/12/RKB_Bearing_Catalogue_EN.pdf)
 - [Schaeffler INA · Needle track rollers with axial guidance, TPI 108, 2000, p. 9](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=11)
 - [Schaeffler INA · Needle track rollers with axial guidance, TPI 108, 2000, pp. 12–15](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=14)
+- [Schaeffler INA · Rolling Bearings, HR 1, 2006, axial cylindrical roller bearing dimension tables, pp. 766–773](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=7)
+- [Schaeffler INA · Rolling Bearings, HR 1, 2006, oil and grease limits for axial cylindrical roller bearings, p. 764](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=5)
 - [Schaeffler FAG / INA · Rolling Bearings, HR 1, 2006, first volume](https://7000765.fs1.hubspotusercontent-na1.net/hubfs/7000765/Knowledge%20Base/INA/INA%20Roller%20Bearings.pdf)
 - [Schaeffler FAG / INA · Rolling Bearings, HR 1, 2006, second volume](https://mir-podshipnikov.info/upload/pdf/schaeffler/obsshij-katalog-ina-chast-2.pdf)
 - [SKF · Rolling bearings, PUB BU/P1 17000/1 EN, October 2018](https://www.skf.com/binaries/pub12/Images/0901d196802809de-Rolling-bearings---17000_1-EN_tcm_12-121486.pdf)

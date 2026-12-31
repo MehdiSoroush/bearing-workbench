@@ -1,4 +1,4 @@
-# Validation — v0.41.0
+# Validation — v0.42.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 78 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,113 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 79 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 42,219 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -91,3 +91,5 @@ Version 0.39.0 checks the exact 1206TN1 designation, including its dynamic and s
 Version 0.40.0 preserves all 42,016 preceding records byte for byte. Tests cover the INA yoke-roller widths, distinct sealed designations, mass conversion, ratings and grease-only speeds. The browser checks source lookup and transfer of track-roller ratings to the life form.
 
 Version 0.41.0 preserves all 42,061 preceding records byte for byte. Tests check the INA stud dimensions, equivalent grease speed fields, radial ratings, eccentric-collar details and independent masses. The browser checks the linked source and the unavailable life, comparison and lubrication transfers.
+
+Version 0.42.0 preserves all 42,113 preceding records byte for byte. Tests cover each INA axial cylindrical roller series, washer geometry, rating units, the reference speed, and the manufacturer’s lubricant-specific limits. The browser checks the source link and transfer of axial ratings to the life form.

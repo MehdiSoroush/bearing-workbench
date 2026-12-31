@@ -1,4 +1,4 @@
-# Catalog provenance — v0.41.0
+# Catalog provenance — v0.42.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -19,9 +19,9 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | NSK | 2,492 | NSK E1103c, E1237d and individual product pages |
 | Timken | 2,234 | Four product catalogs and four product pages |
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
-| INA | 639 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
+| INA | 745 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 42,113 | 47 distinct bearing family labels |
+| Total | 42,219 | 47 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -115,6 +115,12 @@ The drawings identify d as the shaft bore and B as overall mounting width. The n
 `data/ina_stud_track_rollers.csv` joins the facing dimension and rating tables in [INA TPI 108, September 2000, printed pages 12–15](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=14). It contains 24 caged KR, 14 eccentric-collar KRE and 14 full-complement KRV designations. The two PP SK variants retain their explicit designations and catalogue lubrication restriction.
 
 The table gives stud diameter d1 and overall length B. The record note gives the outer ring width C and, for KRE, the eccentric-collar diameter de, width Be and eccentricity e. The normalized C, C0 and Pu fields store radial track-roller ratings and fatigue limits in kN. The grease field stores the footnoted speed for continuous operation with grease. The mass is converted from grams to kilograms, using the separate mass column for KRE. Verify permissible track load separately. Stud-type track rollers are available for catalogue lookup and export.
+
+### INA axial cylindrical roller bearings
+
+`data/ina_axial_cylindrical_rollers.csv` joins four facing table spreads in [Schaeffler HR 1, printed pages 766–773](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=7). It contains 34 series 811 and 29 series 812 single-row assemblies, and 19 series 893 and 24 series 894 double-row assemblies. The designation and mass come from the complete bearing columns.
+
+The normalized d, D and B fields use shaft-washer bore d, housing-washer outside diameter D and overall thrust assembly height T. The basic axial ratings Ca and C0a and the fatigue load limit Cua are converted from N to kN. The reference field retains nB and the oil field retains nG. Per [the lubrication guidance, printed page 764](https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=5), the grease field takes 25% of nG, including fractional rpm. The generic limiting field is blank.
 
 ## JTEKT / Koyo, NACHI and Timken
 

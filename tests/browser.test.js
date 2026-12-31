@@ -9,7 +9,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'42,113');
+ assert.equal(await page.locator('#recordCount').innerText(),'42,219');
  assert.equal(await page.locator('#brandCount').innerText(),'15');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
@@ -19,6 +19,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
   ['RKB','6205 2RS','RKB Bearing Catalogue'],
   ['ZKL','30202','ZKL Rolling Bearings'],
   ['LYC','DXN6206-RS','LYC Bearings General Catalogue 2016'],
+  ['INA','81226-TV','Schaeffler HR 1 (2006), axial cylindrical roller bearings'],
   ['INA','KRE 72 PP','INA Needle track rollers with axial guidance, TPI 108 (2000)'],
   ['INA','NATV 12 PP','INA Needle track rollers with axial guidance, TPI 108 (2000)'],
   ['LYC','1206TN1','LYC online self-aligning ball bearing catalogue'],
@@ -65,6 +66,15 @@ const C=require('../src/catalog');const fs=require('node:fs');
   assert.ok((await page.locator('#detail').innerText()).includes(source));
   if(code==='527/950.8YB2') assert.match(await page.locator('#detail').innerText(),/Housing washer bore d2 = 950\.8 mm/);
   if(code==='567284') assert.match(await page.locator('#detail').innerText(),/Contact angle 45°/);
+  if(code==='81226-TV'){
+   assert.match(await page.locator('#detail').innerText(),/Overall height T/);
+   assert.equal(await page.locator('#detail a[href*="handel.pro"]').getAttribute('href'),'https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=11');
+   await page.locator('#toLife').click();
+   assert.equal(await page.locator('#l_type').inputValue(),'roller');
+   assert.equal(await page.locator('#l_C').inputValue(),'480');
+   assert.equal(await page.locator('#l_C0').inputValue(),'1520');
+   await page.locator('[data-view="catalog"]').click();
+  }
   if(code==='817/34.925'){
    assert.match(await page.locator('#detail').innerText(),/Overall height H/);
    await page.locator('#toLife').click();

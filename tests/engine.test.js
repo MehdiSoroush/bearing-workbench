@@ -34,24 +34,24 @@ test('bundled SKF source dataset has exact row count, unique identities and vali
 test('catalog build preserves all source numerical fields and alternate editions',()=>{
  const cp=require('node:child_process');cp.execFileSync(process.env.PYTHON||'python',['build.py'],{cwd:root});
  const allRaw=fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8');
- const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42113);
- const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42113);
+ const combined=C.importCSV(allRaw,'');assert.equal(combined.errors.length,0);assert.equal(combined.records.length,42219);
+ const map=new Map(combined.records.map(r=>[C.key(r),r]));assert.equal(map.size,42219);
  const base=C.importCSV(skfRaw,'SKF').records;
  for(const r of base){const x=map.get(C.key(r));assert.ok(x);for(const field of ['code','family','d','D','B','C','C0','Pu','reference','limiting','mass','page','pdf_page','source'])assert.equal(x[field],r[field],r.code+' '+field);}
- const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,42088);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
+ const rows=C.parseCSV(allRaw);assert.equal(rows.filter(r=>r.status==='Catalog-derived').length,42194);assert.equal(rows.filter(r=>r.status==='Source-linked').length,25);
  assert.equal(new Set(rows.map(r=>r.family)).size,47);
  const counts={};
  for(const r of rows)counts[r.brand]=(counts[r.brand]||0)+1;
- assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:639,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3884});
+ assert.deepEqual(counts,{'JTEKT / Koyo':4135,NACHI:4026,SKF:3911,NTN:3627,FAG:3062,NSK:2492,Timken:2234,INA:745,RKB:4829,IKO:639,THK:195,ZKL:3352,NKE:3208,KRW:1880,LYC:3884});
  const byIdentity=new Map(rows.map(r=>[C.key(r),r]));
- for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular','lyc_self_aligning_archived','lyc_one_way','lyc_self_aligning_online','ina_yoke_track_rollers','ina_stud_track_rollers']){
+ for(const file of ['hr1','ntn','nsk','koyo_ball','koyo_roller','nachi','timken','rkb_ball','rkb_roller','rkb_heavy','iko','thk','zkl_ball','zkl_roller','nke_ball','nke_roller','krw','krw_cylindrical','lyc_ball','lyc_self_aligning','lyc_angular','lyc_tapered','lyc_multirow_tapered','lyc_cylindrical','lyc_flanged_double_row','lyc_four_row_cylindrical','lyc_needle','lyc_four_point','lyc_spherical','lyc_thrust_ball','lyc_thrust_ball_variants','lyc_thrust_cylindrical','lyc_thrust_tapered','lyc_thrust_spherical','lyc_track_roller','lyc_stud_track_roller','lyc_spherical_plain','lyc_thin_section','lyc_metric_double_row_tapered','lyc_inch_double_row_tapered','lyc_nnf','lyc_long_cylindrical','lyc_large_bore_angular','lyc_self_aligning_archived','lyc_one_way','lyc_self_aligning_online','ina_yoke_track_rollers','ina_stud_track_rollers','ina_axial_cylindrical_rollers']){
   const original=C.parseCSV(fs.readFileSync(require('path').join(root,'data',file+'.csv'),'utf8'));
   for(const row of original)assert.deepEqual(byIdentity.get(C.key(row)),row,C.key(row));
  }
  for(const r of seed.records.filter(r=>r.brand!=='SKF'))assert.deepEqual(map.get(C.key(r)),r);
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
- assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42113);assert.equal(result.alt.length,4);
+ assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42219);assert.equal(result.alt.length,4);
  assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
  });
 test('combined catalog CSV round trip and family-safe screening',()=>{
@@ -1330,4 +1330,38 @@ test('INA TPI 108 stud rollers retain their assembly dimensions and collar varia
  }
  assert.match(byCode.get('KRE 72 PP').note, /28 mm diameter × 22 mm width with 1 mm eccentricity/);
  assert.match(byCode.get('KR 19 PP SK').note, /Relubrication unavailable/);
+});
+
+test('INA axial cylindrical roller assemblies retain axial ratings and lubricant-specific speeds', () => {
+ const path = require('node:path');
+ const raw = fs.readFileSync(path.join(root, 'dist/catalog.csv'));
+ assert.equal(require('node:crypto').createHash('sha256').update(raw.subarray(0, 11688481)).digest('hex'),
+  '39688c8a2242f04c04887e04d87c9a450078cf7de46016dff2d1b04ac6611767');
+ const rows = C.parseCSV(fs.readFileSync(path.join(root, 'data/ina_axial_cylindrical_rollers.csv'), 'utf8'));
+ const byCode = new Map(rows.map(row => [row.code, row]));
+ assert.equal(rows.length, 106);
+ assert.equal(byCode.size, 106);
+ for (const [series, count] of [['811', 34], ['812', 29], ['893', 19], ['894', 24]]) {
+  assert.equal(rows.filter(row => row.code.startsWith(series)).length, count);
+ }
+ for (const row of rows) {
+  const bearing = C.validate(row, '', row.status);
+  assert.equal(B.speedLimit(bearing, 'grease'), B.speedLimit(bearing, 'oil') / 4, row.code);
+  assert.equal(B.speedLimit(bearing, 'general'), null);
+  assert.equal(bearing.family, 'Cylindrical roller thrust');
+  assert.equal(B.familyType(bearing.family), 'roller');
+ }
+ for (const [code, page, pdfPage, ...values] of [
+  ['81102-TV', 766, 7, 15, 28, 9, 14.4, 28.5, 4, 6300, 3350, 13400, 0.024],
+  ['81226-TV', 770, 11, 130, 190, 45, 480, 1520, 143, 710, 450, 1800, 3.98],
+  ['89318-M', 768, 9, 90, 155, 39, 335, 1200, 108, 980, 587.5, 2350, 3.63],
+  ['89464-M', 772, 13, 320, 580, 155, 5500, 19900, 1430, 185, 160, 640, 203]
+ ]) {
+  const row = byCode.get(code);
+  const bearing = C.validate(row, '', row.status);
+  assert.deepEqual([bearing.d, bearing.D, bearing.B, bearing.C, bearing.C0, bearing.Pu, bearing.reference, bearing.grease, bearing.oil, bearing.mass], values, code);
+  assert.equal(Number(row.page), page);
+  assert.equal(Number(row.pdf_page), pdfPage);
+  assert.equal(bearing.url, 'https://handel.pro/content/catalog/acb0603d-3d4d-49a0-acd8-a4dd829d6936/EN/Axialcylindrica-1.pdf#page=' + pdfPage);
+ }
 });
