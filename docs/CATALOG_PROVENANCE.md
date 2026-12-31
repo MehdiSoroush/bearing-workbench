@@ -21,8 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| URB | 670 | URB General Rolling Bearings v.15_2019 |
-| Total | 42,998 | 49 distinct bearing family labels |
+| URB | 769 | URB General Rolling Bearings v.15_2019 |
+| Total | 43,097 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -471,3 +471,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB single-row cylindrical roller bearings
 
 `data/urb_cylindrical.csv` contains 99 exact N, NU, NJ and NUP designations on pages 160, 162 and 164 of the URB v.15_2019 catalogue, with corresponding bearing masses on facing pages 161, 163 and 165. Dimensions are d, D and B in mm, basic radial ratings Cr and C0r in kN, and lubricant-specific speed limits in rpm. The bearing-mass column is distinct from the optional thrust-collar mass. Variant-specific values are retained, including NJ204 ETN and NU2206 ETN. HJ thrust collars are not separate bearing records. Axial load capability depends on the configuration and operating conditions.
+
+## URB single-row cylindrical roller bearings: continuation
+
+`data/urb_cylindrical_166_171.csv` contains 99 exact N, NU, NJ and NUP designations on pages 166, 168 and 170 of URB v.15_2019; bearing masses are taken from facing pages 167, 169 and 171. The published radial ratings in kN, dimensions in mm, and grease and oil limits in rpm are retained. Optional HJ collar masses are excluded. The 207 ETN and NJ2208 ETN variants retain their distinct published ratings. Confirm axial load capability for the actual arrangement.

@@ -1,5 +1,9 @@
 # Version history
 
+## 0.50.0 — URB cylindrical roller bearings, continuation
+
+- Added 99 N, NU, NJ and NUP designations from URB v.15_2019, pp. 166–171, with 30–45 mm bores. Preserved exact variant ratings, lubricant-specific speed limits and bearing-only masses. Total: 43,097 records.
+
 ## 0.49.0 — URB cylindrical roller bearings
 
 - Added 99 N, NU, NJ and NUP designations from URB v.15_2019, pp. 160–165, with 15–30 mm bores. Preserved exact variant ratings, lubricant-specific speed limits and bearing-only masses. Total: 42,998 records.
