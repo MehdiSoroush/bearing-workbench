@@ -1,4 +1,4 @@
-# Validation — v0.58.0
+# Validation — v0.59.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 108 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 43,800 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 109 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 43,869 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -139,3 +139,5 @@ Version 0.56.0 preserves the previous 43,592 records byte-for-byte and adds 71 U
 Version 0.57.0 preserves the previous 43,663 records byte-for-byte and adds 69 URB full complement cylindrical roller bearings. Regression checks cover per-page counts, exact variant ratings, speed limits, facing-page masses and missing optional fields for ambiguous suffixes.
 
 Version 0.58.0 preserves the previous 43,732 records byte-for-byte and adds 68 URB full complement cylindrical roller bearings. Regression checks cover per-page counts, exact variant ratings, speed limits, facing-page masses and exclusion of NJ2336 VH for conflicting dimensions.
+
+Version 0.59.0 preserves the previous 43,800 records byte-for-byte and adds 69 URB full complement cylindrical roller bearings. Regression checks cover per-page counts, exact variant ratings, speed limits, facing-page masses and mass-envelope plausibility.

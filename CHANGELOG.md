@@ -1,5 +1,9 @@
 # Version history
 
+## 0.59.0 — URB full complement cylindrical roller bearings, 200–480 mm
+
+- Added 69 designations from URB v.15_2019, pp. 220–225. Preserved distinct variant masses and published ratings. Total: 43,869 records.
+
 ## 0.58.0 — URB full complement cylindrical roller bearings, 90–190 mm
 
 - Added 68 designations from URB v.15_2019, pp. 214–219. Withheld NJ2336 VH due to conflicting boundary and internal dimensions. Total: 43,800 records.

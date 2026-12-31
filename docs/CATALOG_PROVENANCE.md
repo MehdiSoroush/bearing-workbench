@@ -21,8 +21,8 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
 | INA | 854 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| URB | 1472 | URB General Rolling Bearings v.15_2019 |
-| Total | 43,800 | 49 distinct bearing family labels |
+| URB | 1541 | URB General Rolling Bearings v.15_2019 |
+| Total | 43,869 | 49 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 source records are retained. The normalized catalogue applies the three documented field-level exceptions below. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -507,3 +507,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB single-row full complement cylindrical roller bearings, pages 214–219
 
 `data/urb_full_complement_214_219.csv` adds 68 NC, NCF and NJ...VH designations from even pages 214–218 with speed and mass from facing pages 215–219. Page images checked against the [distributor-hosted copy of v.15_2019](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=214). NJ2336 VH is excluded pending manufacturer confirmation: page 218 gives D = 300 mm, while page 219 gives D1 = 314.6 mm, greater than the stated outside diameter. No corrected dimension is inferred. The distinct NC2932 V and NCF2932 V masses (4 and 4.05 kg) are retained as printed.
+
+## URB single-row full complement cylindrical roller bearings, pages 220–225
+
+`data/urb_full_complement_220_225.csv` adds 69 NC, NCF and NJ...VH designations from even pages 220–224 with speed and mass from facing pages 221–225. Page images checked against the [distributor-hosted copy of v.15_2019](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=220). NC2972 V and NCF2972 V span separate table spreads and retain their distinct bearing masses of 36.8 and 36.5 kg. NCF2884 V retains its published 945.6 kN dynamic and 2329 kN static ratings.
