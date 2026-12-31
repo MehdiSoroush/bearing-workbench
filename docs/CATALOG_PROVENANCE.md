@@ -1,4 +1,4 @@
-# Catalog provenance — v0.40.0
+# Catalog provenance — v0.41.0
 
 The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography for the data below and for the app. Individual rows retain their source links.
 
@@ -19,9 +19,9 @@ The [catalogue references](CATALOG_REFERENCES.md) give the linked bibliography f
 | NSK | 2,492 | NSK E1103c, E1237d and individual product pages |
 | Timken | 2,234 | Four product catalogs and four product pages |
 | IKO | 639 | Needle Roller Bearings and Crossed Roller Bearings |
-| INA | 587 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
+| INA | 639 | Schaeffler HR 1 (2006), INA TPI 108 (2000) and one individual product sheet |
 | THK | 195 | Cross-Roller Ring, 515-1E |
-| Total | 42,061 | 47 distinct bearing family labels |
+| Total | 42,113 | 47 distinct bearing family labels |
 
 ## SKF original source
 The project incorporates a pre-existing extraction of the SKF catalog identified above. The supplied extraction was not independently recreated by this project and is preserved byte-for-byte. The original source file SHA-256 is `02cf19811338630fe032e7886ea29e81e84a83b10df02a13821cbac323809d19`. All 3,911 records are preserved, including source edition, printed page, PDF page, load ratings, dimensions, speeds and mass. Data status: Catalog-derived. This indicates source lineage; it is not a claim that every extracted numerical value was individually checked against the PDF.
@@ -109,6 +109,12 @@ The catalog reflects its publication date. Confirm current suffixes, ratings and
 `data/ina_yoke_track_rollers.csv` adds 23 caged NATR and 22 full-complement NATV designations from [INA TPI 108, September 2000, printed page 9](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=11). The 26 PP designations use the contact-seal column. The other 19 designations use the gap-seal column. The document supplies separate approximate masses for the two seal types in grams. The build stores those masses in kilograms.
 
 The drawings identify d as the shaft bore and B as overall mounting width. The narrower outer ring width C appears in the note. The normalized C, C0 and Pu fields store the table’s radial track-roller ratings and fatigue limit in kN. The grease field stores the footnoted speed for continuous operation with grease. Verify permissible track load separately. The gap-sealed column prints NATR 12 twice with different data. The row paired with NATR 12 PP supplies NATR 12. The duplicate cell paired with NATV 12 PP remains excluded while the expressly identified NATV 12 PP is retained.
+
+### INA stud-type track rollers
+
+`data/ina_stud_track_rollers.csv` joins the facing dimension and rating tables in [INA TPI 108, September 2000, printed pages 12–15](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi108_gb_gb.pdf#page=14). It contains 24 caged KR, 14 eccentric-collar KRE and 14 full-complement KRV designations. The two PP SK variants retain their explicit designations and catalogue lubrication restriction.
+
+The table gives stud diameter d1 and overall length B. The record note gives the outer ring width C and, for KRE, the eccentric-collar diameter de, width Be and eccentricity e. The normalized C, C0 and Pu fields store radial track-roller ratings and fatigue limits in kN. The grease field stores the footnoted speed for continuous operation with grease. The mass is converted from grams to kilograms, using the separate mass column for KRE. Verify permissible track load separately. Stud-type track rollers are available for catalogue lookup and export.
 
 ## JTEKT / Koyo, NACHI and Timken
 
