@@ -46,7 +46,7 @@ Use mm for dimensions, kN for loads and ratings, rpm for speed, kg for catalog m
 ## Import, export and retain your work
 
 1. In **Catalog management**, use **Download CSV template**. Match the header names and units in the [data schema](docs/DATA_SCHEMA.md).
-2. Choose a default manufacturer if your file has no brand column. Select the CSV, confirm your authorization, then select **Validate & import**. Review the reported errors and duplicates. Existing brand and designation pairs take precedence.
+2. Choose a default manufacturer if your file has no brand column. Select the CSV, confirm your authorization, then select **Validate & import**. Review the reported errors and duplicates. Existing brand and designation pairs take precedence. Use decimal or scientific notation without units or thousands separators. Unrecognized family labels can be stored but are not eligible for automated rating life or screening.
 3. Use **Export results CSV** for the current catalog filter or **Export all records** for the workspace. Imported records use browser-local storage where available. Export an authorized backup before clearing imports, switching browsers or moving the app.
 4. Use **Print / Save PDF** for a copy of the active view. Keep the operating inputs, exact product designation and source edition with your results.
 

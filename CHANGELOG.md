@@ -1,5 +1,9 @@
 # Version history
 
+## 0.45.4 — CSV validation and family eligibility
+
+- Require mandatory CSV headers and decimal numeric notation, validate source URLs, and use collision-free composite identities. Restrict automated life screening to reviewed family labels; unrecognized families remain available for lookup and export. Added regression tests; bundled catalogue data unchanged.
+
 ## 0.45.3 — SKF spherical roller mass verification
 
 - Updated the mass of SKF 22205 E and 22205 EK to 0.174 kg and 0.171 kg using exact current manufacturer product listings. Retained the original extraction and the 2018 edition of all other fields. Added regression coverage.

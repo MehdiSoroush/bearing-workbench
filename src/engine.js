@@ -8,12 +8,12 @@ const checked=x=>{if(!Number.isFinite(x)||x<=0)throw new Error('Result outside s
 function exponent(type){if(type==='ball')return 3;if(type==='roller')return 10/3;throw new Error('Choose ball or roller bearing.')}
 function isStudTrackRoller(family){return /^\s*stud-type track roller\s*$/i.test(family);}
 function isRacewayCombined(family){return /^Combined needle roller \/ axial (deep groove ball|cylindrical roller)$/i.test(family);}
+// Only explicitly reviewed family labels may enter the single-exponent rating model.
+const ballFamilies=new Set(['angular contact ball','angular contact spindle ball','angular contact thrust ball','deep groove ball','double row angular contact ball','double row deep groove ball','double-direction thrust ball','filling-slot ball','four-point contact ball','matched angular contact ball pair','self-aligning ball','stainless deep groove ball','thin-section ball','thin-section four-point contact ball','thrust ball']);
+const rollerFamilies=new Set(['barrel roller','carb toroidal roller','crossed roller','cylindrical roller','cylindrical roller thrust','double row cylindrical roller','double row full complement cylindrical roller','double row tapered roller','four-row cylindrical roller','four-row tapered roller','full complement cylindrical roller','high-capacity cylindrical roller','long cylindrical roller','low friction cylindrical roller','matched tapered roller pair','multiple row full complement cylindrical roller','needle roller','spherical roller','spherical roller thrust','split cylindrical roller','split spherical roller','tapered roller','tapered roller (metric)','tapered roller thrust','toroidal roller','yoke-type track roller']);
 function familyType(f){
- if(isStudTrackRoller(f)||isRacewayCombined(f))return null;
- const ball=/ball/i.test(f), roller=/roller/i.test(f);
- // A combined assembly needs separate life calculations for its two components.
- if(ball===roller)return null;
- return ball?'ball':'roller';
+ const label=String(f??'').trim().toLowerCase();
+ return ballFamilies.has(label)?'ball':rollerFamilies.has(label)?'roller':null;
 }
 function equivalent({Fr,Fa,X,Y,X0,Y0,radialFloor=false}){const v={Fr,Fa,X,Y,X0,Y0};Object.entries(v).forEach(([k,x])=>nonneg(x,k));const P=X*Fr+Y*Fa,P0=X0*Fr+Y0*Fa;return {P:checked(P),P0:checked(radialFloor?Math.max(Fr,P0):P0)}}
 function life(v){numeric(v,['C','C0','P','P0','rpm','target','safety','a1','aISO']);if(v.a1>1)throw Error('a₁ must not exceed 1 for reliability ≥90%.');const p=exponent(v.type);const millionRev=checked((v.C/v.P)**p),hours=checked(1e6*millionRev/(60*v.rpm)),modified=checked(hours*v.a1*v.aISO),staticSafety=checked(v.C0/v.P0),requiredC=checked(v.P*(v.target*60*v.rpm/1e6)**(1/p)),requiredC0=checked(v.P0*v.safety);return {p,millionRev,hours,modified,staticSafety,requiredC,requiredC0,basicPass:hours>=v.target,staticPass:staticSafety>=v.safety};}

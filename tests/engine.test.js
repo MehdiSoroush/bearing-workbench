@@ -52,7 +52,7 @@ test('catalog build preserves source numerical fields except documented correcti
  const html=fs.readFileSync(require('path').join(root,'dist/BearingWorkbench.html'),'utf8');
  const vm=require('node:vm');const seedScript=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);
  assert.ok(seedScript);const result=vm.runInNewContext(seedScript[1]+'\n;({seed:SEED,alt:ALTERNATE})');assert.equal(result.seed.length,42413);assert.equal(result.alt.length,4);
- assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get('skf|6205').mass,0.13);
+ assert.equal(result.alt.find(r=>r.code==='6205').mass,'0.125');assert.equal(map.get(C.key({brand:'SKF',code:'6205'})).mass,0.13);
  });
 test('SKF corrections retain identities, source and explanatory notes',()=>{
  const full=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
@@ -1474,4 +1474,28 @@ test('URB deep groove balls retain printed variants and lubricant-specific speed
   assert.equal(bearing.url, 'https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=' + pdfPage);
  }
  assert.ok(!byCode.has('62210 2RSR'));
+});
+
+test('CSV import requires decimal notation and complete headers',()=>{
+ const row=seed.records[0];
+ for(const value of ['0x20','0b101','0o10','1,000','Infinity','NaN','1_000','5 kN'])assert.throws(()=>C.validate({...row,C:value}),/decimal numeric notation/);
+ for(const [value,expected] of [['1e2',100],['.5',0.5],['+12.0',12],['12.',12]])assert.equal(C.validate({...row,C:value}).C,expected);
+ for(const text of ['brand,code\n','code,family,d,D,B,C,C0,source,\n','code,code\n'])assert.throws(()=>C.importCSV(text,''));
+ assert.throws(()=>C.validate({...row,brand:''},'  '),/brand is required/);
+ for(const url of ['https://?','https://user:pass@example.com','https://example.com\\evil'])assert.throws(()=>C.validate({...row,url}),/valid HTTP/);
+ assert.equal(C.validate({...row,url:'https://example.com/catalog.pdf#page=2'}).url,'https://example.com/catalog.pdf#page=2');
+});
+test('composite identities cannot collide at a delimiter',()=>{
+ const row=seed.records[0],a={...row,brand:'A|B',code:'C'},b={...row,brand:'A',code:'B|C'};
+ assert.notEqual(C.key(a),C.key(b));assert.equal(C.key({...a,brand:' a|b ',code:' c '}),C.key(a));
+ const result=C.importCSV(C.csv([a,b]),'');assert.equal(result.errors.length,0);assert.equal(result.records.length,2);
+});
+test('unreviewed imported family labels are excluded from life screening',()=>{
+ for(const family of ['Ball screw','Roller chain','Unknown ball bearing','Roller coupling','Combined needle roller / axial cylindrical roller','Stud-type track roller'])assert.equal(B.familyType(family),null);
+ assert.equal(B.familyType(' Deep Groove Ball '),'ball');assert.equal(B.familyType('Cylindrical roller'),'roller');
+ const records=C.importCSV(fs.readFileSync(require('path').join(root,'dist/catalog.csv'),'utf8'),'').records;
+ // All bundled labels retain exactly the previous eligibility classification.
+ for(const family of new Set(records.map(r=>r.family))){const ball=/ball/i.test(family),roller=/roller/i.test(family);const old=B.isStudTrackRoller(family)||B.isRacewayCombined(family)||ball===roller?null:ball?'ball':'roller';assert.equal(B.familyType(family),old,family);}
+ const r={...seed.records[0],family:'Ball screw',d:25,D:52,B:15,C:100,C0:50,limiting:10000};
+ assert.equal(B.screen([r],{d:25,maxD:65,maxB:20,P:2,P0:2,rpm:1500,target:1,safety:1.5,mode:'grease'}).length,0);
 });
