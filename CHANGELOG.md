@@ -1,5 +1,9 @@
 # Version history
 
+## 0.45.2 — Result invalidation
+
+- Invalidate dimensional comparison and screening results when the catalogue changes. Clear previous equivalent-load transfer messages when factors or transferred loads are edited, and invalidate rating-life results when imported records are removed. Add browser regression coverage.
+
 ## 0.45.1 — SKF catalogue integrity
 
 - Corrected the normalized bore of NJ 410 and NU 410 to 50 mm and withheld the unconfirmed mass of C 5915-2CS5V/GEM9. Original extraction bytes are unchanged. Added regression coverage and source notes.
