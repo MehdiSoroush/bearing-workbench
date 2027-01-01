@@ -177,3 +177,6 @@
 - [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 392–397](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=392)
 - [URB Group · General Rolling Bearings, v.15_2019, single-direction thrust ball bearings, pp. 450–453](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=450)
 - [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 450–453](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=450)
+
+- [URB Group · General Rolling Bearings, v.15_2019, thrust ball bearings, pp. 454–465](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=454)
+- [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 454–465](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=454)

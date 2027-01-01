@@ -1,5 +1,9 @@
 # Version history
 
+## 0.91.0 — URB thrust ball bearings
+
+- Added 89 single-direction and 16 double-direction thrust ball designations from URB v.15_2019, pp. 454–465. Four conflicting rows deferred and ten masses withheld. Total: 45,739 records.
+
 ## 0.90.0 — URB spherical roller and thrust ball bearings
 
 - Added 73 spherical roller and 38 single-direction thrust ball designations from URB v.15_2019, pp. 392–397 and 450–453. Standard spherical roller tables completed. Thrust ratings are axial and width is assembly height. Total: 45,634 records.
