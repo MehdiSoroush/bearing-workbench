@@ -1,4 +1,4 @@
-# Validation — v0.73.0
+# Validation — v0.74.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 123 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 44,674 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 124 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 44,724 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -169,3 +169,5 @@ Version 0.71.0 adds 67 URB inch-series tapered roller records and preserves all 
 Version 0.72.0 adds seven URB tapered roller assemblies and preserves the previous 44,617 records. The browser regression checks all six locales, Farsi direction, canonical filter values, unchanged counts and navigation after switching. The localization layer does not change calculation methods or catalog records.
 
 Version 0.73.0 adds 50 URB spherical roller records and preserves all previous 44,624 records byte-for-byte. Checks cover exact source page counts, distinct cage and bore variants, published radial ratings, facing-page speeds and masses, three withheld masses and two flagged load factors. The multilingual interface is unchanged apart from version metadata.
+
+Version 0.74.0 adds 50 URB spherical roller records and preserves all previous 44,674 records byte-for-byte. Checks cover exact source page counts, distinct cage and bore variants, published radial ratings, facing-page speeds and masses, and the flagged static rating. The multilingual interface is unchanged apart from version metadata.
