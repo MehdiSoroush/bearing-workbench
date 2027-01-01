@@ -1,5 +1,9 @@
 # Version history
 
+## 0.67.0 — URB single-row tapered roller bearings
+
+- Added 80 standard metric designations from URB v.15_2019, pp. 290–293. Retained overall mounting width T; withheld one anomalous printed mass. Total: 44,358 records.
+
 ## 0.66.0 — URB extended-inner-ring and split cylindrical roller bearings
 
 - Added 25 designations from URB v.15_2019, pp. 262–263. Withheld spherical outside diameter and boreless roller assembly records. Total: 44,278 records.
