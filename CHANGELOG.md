@@ -1,5 +1,9 @@
 # Version history
 
+## 0.64.0 — URB sealed, axle-box and nonstandard cylindrical roller bearings
+
+- Added 10 sealed NNF bearings, 14 railway axle-box pairs and 67 nonstandard single-row designations from URB v.15_2019, pp. 250–255. Withheld six inconsistent or ambiguous entries. Total: 44,175 records.
+
 ## 0.63.0 — URB open and sealed double-row full complement cylindrical roller bearings
 
 - Added 30 open and 15 sealed designations from URB v.15_2019, pp. 244–249. Withheld six inconsistent source entries. Total: 44,084 records.
