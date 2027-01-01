@@ -9,7 +9,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'44,253');
+ assert.equal(await page.locator('#recordCount').innerText(),'44,278');
  assert.equal(await page.locator('#brandCount').innerText(),'16');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;

@@ -1,5 +1,9 @@
 # Version history
 
+## 0.66.0 — URB extended-inner-ring and split cylindrical roller bearings
+
+- Added 25 designations from URB v.15_2019, pp. 262–263. Withheld spherical outside diameter and boreless roller assembly records. Total: 44,278 records.
+
 ## 0.65.0 — URB nonstandard cylindrical roller bearings
 
 - Added 78 designations from URB v.15_2019, pp. 256–260. Withheld one implausible mass and ten combined radial/thrust entries requiring a distinct rating basis. Conflicting NF5306 NV speed limits withheld. Total: 44,253 records.
