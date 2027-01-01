@@ -579,3 +579,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB spherical roller bearings, pages 332–335
 
 `data/urb_spherical_332_335.csv` adds 50 exact designations (25 on each rating page 332 and 334; lubricant-specific speeds and masses on facing pages 333 and 335). Published radial ratings are in kN. Published load factors e, Y1, Y2 and Y0 are reference notes only and are not automatically applied. All masses pass the nominal solid steel annular envelope screen. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=332).
+
+## URB spherical roller bearings, pages 336–339
+
+`data/urb_spherical_336_339.csv` adds 50 exact designations (25 on each rating page 336 and 338; lubricant-specific speeds and masses on facing pages 337 and 339). Published radial ratings are in kN. Published load factors e, Y1, Y2 and Y0 are reference notes only and are not automatically applied. All masses pass the nominal solid steel annular envelope screen. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=336).
