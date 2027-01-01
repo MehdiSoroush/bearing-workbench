@@ -1,5 +1,9 @@
 # Version history
 
+## 0.92.0 — URB thrust bearings
+
+- Added 31 double-direction thrust ball and 62 standard cylindrical roller thrust bearings from URB v.15_2019, pp. 466–469 and 490–495. Seven ambiguous bore groupings deferred. Total: 45,832 records.
+
 ## 0.91.0 — URB thrust ball bearings
 
 - Added 89 single-direction and 16 double-direction thrust ball designations from URB v.15_2019, pp. 454–465. Four conflicting rows deferred and ten masses withheld. Total: 45,739 records.

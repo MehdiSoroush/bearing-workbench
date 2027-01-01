@@ -27,7 +27,7 @@ The top-right language selector offers English, Farsi, French, German, Spanish a
 
 ## Catalog coverage
 
-The bundled dataset contains **45,739 unique manufacturer and designation combinations** across 16 brands and 49 bearing family labels.
+The bundled dataset contains **45,832 unique manufacturer and designation combinations** across 16 brands and 49 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
@@ -46,9 +46,11 @@ The bundled dataset contains **45,739 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 854 |
 | THK | 195 |
-| URB | 3411 |
+| URB | 3504 |
 
 Catalogue expansion prioritizes common bearing families, useful alternatives and verifiable manufacturer data. New families and brands can be added through the documented CSV format. [Data schema](docs/DATA_SCHEMA.md)
+
+Version 0.92.0 adds 31 double-direction thrust ball and 62 standard cylindrical roller thrust bearings. Seven ambiguous bore groupings deferred. [URB catalogue, pp. 466–469](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=466), [pp. 490–495](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=490)
 
 Version 0.91.0 adds 89 single-direction and 16 double-direction thrust ball bearings (10–560 mm bores). Four conflicting rows deferred and ten masses withheld. [URB catalogue, pp. 454–465](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=454)
 
