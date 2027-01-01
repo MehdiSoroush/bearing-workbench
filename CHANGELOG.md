@@ -1,5 +1,9 @@
 # Version history
 
+## 0.63.0 — URB open and sealed double-row full complement cylindrical roller bearings
+
+- Added 30 open and 15 sealed designations from URB v.15_2019, pp. 244–249. Withheld six inconsistent source entries. Total: 44,084 records.
+
 ## 0.62.0 — URB double-row full complement cylindrical roller bearings
 
 - Added 60 NNC, NNCF and NNCL designations from URB v.15_2019, pp. 238–243, covering 260–420 mm bores. Total: 44,039 records.
