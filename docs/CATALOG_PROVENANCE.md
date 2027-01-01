@@ -611,3 +611,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB spherical roller bearings, pages 364–367
 
 `data/urb_spherical_364_367.csv` adds 50 exact designations (25 on each rating page 364 and 366; lubricant-specific speeds and masses on facing pages 365 and 367). Published radial ratings are in kN. Published load factors e, Y1, Y2 and Y0 are reference notes only and are not automatically applied. All 50 published masses pass the nominal solid steel annular envelope screen. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=364).
+
+## URB spherical roller bearings, pages 368–371
+
+`data/urb_spherical_368_371.csv` adds 50 exact designations (25 on each rating page 368 and 370; lubricant-specific speeds and masses on facing pages 369 and 371). Published radial ratings are in kN. Published load factors e, Y1, Y2 and Y0 are reference notes only and are not automatically applied. The published 22234 MBK grease/oil speed limits (1300/1100 rpm) are withheld pending manufacturer confirmation; the exact printed pair is recorded in notes. The printed 23134 C mass (27.3 kg) exceeds its nominal solid steel annular envelope (26.86 kg) and is withheld; its differing ratings are flagged. All other 49 masses pass the envelope screen. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=368).
