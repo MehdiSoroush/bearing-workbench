@@ -52,14 +52,14 @@ test('Requested Farsi failure-frequency label and complete scope paragraphs loca
  assert.ok(dictionary.get('Scope and attribution').every(x=>x));
 });
 test('Preliminary lubricant form and exclusion of unclassified source data',()=>{
- for(const id of ['lubeScreenForm','lubeScreenFields','ls_reference','ls_custom40','ls_custom100','ls_confirm','lubeScreenOut']){
+ for(const id of ['lubeScreenForm','lubeScreenFields','ls_reference','ls_custom40','ls_custom100','ls_confirm','ls_extrapolate','lubeScreenOut']){
   assert.match(html,new RegExp('id="'+id+'"'));
  }
  assert.match(source,/Bearing\.lubricantScreen/);
  assert.match(source,/set\('ls_d',r\.d\);set\('ls_D',r\.D\)/);
  assert.match(source,/lubeScreenForm'\)\.addEventListener\('input',\(\)=>invalidate\('lubeScreenOut'\)\)/);
  assert.match(html,/Viscosity matches are not lubricant approvals/);
- for(const k of ['Lubricant candidate screening','Viscosity screen','Within viscosity target','OEM lubricant category','Screen lubricant candidates']){
+ for(const k of ['Lubricant candidate screening','Viscosity screen','Within viscosity target','OEM lubricant category','Screen lubricant candidates','Estimated within target','Indicative grades / classes (extrapolated)','Turbine oil (OEM specified)']){
   assert.ok(dictionary.get(k)?.every(x=>x),k);
  }
 });

@@ -1,5 +1,11 @@
 # Version history
 
+## 0.99.1 — Multi-manufacturer lubricant screening
+- Expanded the separate lubricant reference library from 15 to 97 products, including 92 oils across six manufacturers and five SKF greases.
+- Added distinct turbine, HV/HVLP hydraulic and OEM-specified EP gear/bearing oil classes; added manufacturer names to grade shortlists and retained source links.
+- Added explicit exploratory temperature extrapolation to 20–120 °C for circulating, turbine and hydraulic oils; ordinary screening remains 40–100 °C, with no extrapolated matches or results outside the numerical model range.
+- Preserved all 45,943 bearing catalogue records, offline runtime, formulas, existing grease/custom workflows and RTL PDF fixes.
+
 ## 0.99.0 — RTL printing and typeset methods
 
 - Introduced physical print-page geometry independent of workspace text direction, bounded wrapping tables, repeated headers and landscape paper for wide comparison, screening and lubrication views.

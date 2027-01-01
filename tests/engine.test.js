@@ -2241,22 +2241,23 @@ test('ISO VG bands: no fictitious grade or nearest-grade rounding',()=>{
  assert.equal(B.isoVGBand(41.4),46);assert.equal(B.isoVGBand(50.6),46);assert.equal(B.isoVGBand(55),null);
  assert.equal(B.isoVGBand(220),220);assert.throws(()=>B.isoVGBand(0));
 });
-test('source reference library contains the verified 15 PDS property pairs',()=>{
- assert.equal(B.lubricantReferences.length,15);
+test('source reference library contains the original 15 property pairs and 82 new products',()=>{
+ assert.equal(B.lubricantReferences.length,97);
  const expected=[
  ['Mobil DTE Light',31,5.5],['Mobil DTE Medium',44.5,6.9],['Mobil DTE Heavy Medium',65.1,8.7],['Mobil DTE Heavy',95.1,10.9],
  ['Mobil DTE 21 Ultra',10.7,2.8],['Mobil DTE 22 Ultra',21.4,4.4],['Mobil DTE 24 Ultra',33.4,5.8],['Mobil DTE 25 Ultra',46.2,7.1],['Mobil DTE 26 Ultra',68.6,8.9],['Mobil DTE 27 Ultra',100.2,11.9],
  ['SKF LGLT 2',17,3.8],['SKF LGHP 2',96,10.5],['SKF LGMT 2',110,10],['SKF LGMT 3',125,12],['SKF LGEP 2',200,16]];
- assert.deepEqual(B.lubricantReferences.map(x=>[x.name,x.v40,x.v100]),expected);
+ assert.deepEqual(B.lubricantReferences.slice(0,15).map(x=>[x.name,x.v40,x.v100]),expected);
  assert.ok(B.lubricantReferences.every(x=>x.source.startsWith('https://')));
 });
 test('lubricant shortlist separates OEM categories and screens the 6205 example',()=>{
  const v={d:25,D:52,rpm:1500,temperature:65,mode:'circulating'};
  const a=B.lubricantScreen(v);
  assert.ok(Math.abs(a.required-18.725633517970778)<1e-12);
- assert.deepEqual(a.matches.map(r=>r.grade),['ISO VG 68','ISO VG 100']);
- assert.equal(a.rows.length,4);
- for(const [mode,count] of [['hydraulic',6],['grease',5],['grease-ep',1]]){
+ assert.deepEqual([...new Set(a.matches.map(r=>r.grade))],['ISO VG 68','ISO VG 100','ISO VG 150','ISO VG 220']);
+ assert.equal(new Set(a.matches.filter(r=>r.grade==='ISO VG 68').map(r=>r.manufacturer)).size,3);
+ assert.equal(a.rows.length,18);
+ for(const [mode,count] of [['hydraulic',25],['hydraulic-hv',12],['gear',23],['grease',5],['grease-ep',1]]){
   const r=B.lubricantScreen({...v,mode});
   assert.equal(r.rows.length,count);
   assert.ok(r.rows.every(x=>x.mode===(mode==='grease-ep'?'grease':mode)));
@@ -2269,8 +2270,8 @@ test('manufacturer override, inclusive kappa boundaries and custom input guard',
  for(const [ref,expected] of [[31,1],[31/4,4]]){
   const a=B.lubricantScreen({...v,referenceOverride:ref});
   assert.equal(a.referenceBasis,'Manufacturer reference viscosity');
-  assert.equal(a.rows[0].kappa,expected);
-  assert.equal(a.rows[0].status,'Within viscosity target');
+  const mobil=a.rows.find(r=>r.name==='Mobil DTE Light');assert.equal(mobil.kappa,expected);
+  assert.equal(mobil.status,'Within viscosity target');
  }
  assert.doesNotThrow(()=>B.lubricantScreen({...v,rpm:1,referenceOverride:31}));
  assert.throws(()=>B.lubricantScreen({...v,referenceOverride:0}));
@@ -2282,4 +2283,37 @@ test('manufacturer override, inclusive kappa boundaries and custom input guard',
  assert.equal(g.grade,'NLGI not assessed');
  const no=B.lubricantScreen({...v,referenceOverride:500});
  assert.equal(no.matches.length,0);
+});
+
+test('oil reference identities, grades, and application classes remain traceable',()=>{
+ const refs=B.lubricantReferences, oils=refs.filter(r=>r.mode!=='grease');
+ assert.equal(new Set(refs.map(r=>r.name)).size,97);
+ assert.deepEqual([...new Set(oils.map(x=>x.manufacturer))].sort(),['Castrol','FUCHS','Klüber','Mobil','Shell','TotalEnergies']);
+ for(const r of oils){assert.equal(B.isoVGBand(r.v40),Number(r.grade.slice(7)));assert.ok(r.v100>=2&&r.v40>r.v100&&r.source.startsWith('https://'));}
+ const v={d:25,D:52,rpm:1500,temperature:65,mode:'turbine'};
+ const t=B.lubricantScreen(v);
+ assert.equal(t.rows.length,18);assert.equal(new Set(t.rows.map(r=>r.manufacturer)).size,5);
+ assert.equal(new Set(t.matches.filter(r=>r.grade==='ISO VG 68').map(r=>r.manufacturer)).size,5);
+ assert.ok(t.rows.every(r=>r.mode==='turbine'||r.mode==='circulating'&&r.manufacturer==='Mobil'));
+ const gear=B.lubricantScreen({...v,mode:'gear'});
+ assert.equal(new Set(gear.rows.map(r=>r.manufacturer)).size,3);
+ assert.ok(gear.rows.some(r=>r.name==='Klüberoil GEM 1-68 N'));
+});
+test('explicit exploratory oil temperature range separates estimates from normal matches',()=>{
+ const v={d:25,D:52,rpm:1500,temperature:20,mode:'circulating',allowExtrapolation:true};
+ for(const temperature of [20,39,101,120]){
+  const a=B.lubricantScreen({...v,temperature});
+  assert.equal(a.extrapolated,true);assert.equal(a.matches.length,0);
+  assert.ok(a.rows.every(r=>r.status.startsWith('Estimated')||r.status==='Outside numerical model range'));
+  assert.ok(a.rows.filter(r=>r.viscosity!==null).every(r=>r.viscosity>=2&&r.viscosity<=10000));
+ }
+ for(const temperature of [40,100]) assert.equal(B.lubricantScreen({...v,temperature}).extrapolated,false);
+ for(const temperature of [19,121])assert.throws(()=>B.lubricantScreen({...v,temperature}));
+ assert.throws(()=>B.lubricantScreen({...v,allowExtrapolation:false}));
+ for(const mode of ['grease','grease-ep','gear'])assert.throws(()=>B.lubricantScreen({...v,mode}));
+ const low=B.lubricantScreen({...v,temperature:120,mode:'hydraulic'});
+ assert.ok(low.rows.some(r=>r.viscosity===null&&r.kappa===null));
+ assert.ok(low.rows.some(r=>r.viscosity!==null));
+ const hi=B.lubricantScreen({...v,custom:{v40:10000,v100:2,confirmed:true}});
+ assert.equal(hi.rows.find(r=>r.source===null).status,'Outside numerical model range');
 });

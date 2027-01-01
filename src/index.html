@@ -19,7 +19,7 @@
  <button data-view="data"><span>⊞</span> Catalog management</button>
  <button data-view="about"><span>ⓘ</span> Methods &amp; references</button>
  </nav>
- <div class="sidebar-foot"><div class="online"><i></i> Offline workspace</div><small>Engineering preview · v0.99.0</small></div>
+ <div class="sidebar-foot"><div class="online"><i></i> Offline workspace</div><small>Engineering preview · v0.99.1</small></div>
 </aside>
 <main>
 <header><div class="breadcrumb">Engineering workspace <span>/</span> <b id="crumb">Catalog explorer</b></div><div class="header-actions"><button id="print" class="secondary">Print / Save PDF</button><label class="language-control"><span id="languageLabel">Language</span><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="fa" lang="fa">فارسی</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="zh-CN" lang="zh-CN">简体中文</option></select></label></div></header>
@@ -50,9 +50,10 @@
         <label>Custom ν at 100 °C (optional, mm²/s)<input id="ls_custom100" type="number" min="2" max="10000" step="any"></label>
       </div>
       <label class="check"><input id="ls_confirm" type="checkbox"> Custom product category is confirmed in its datasheet (including EP, if selected).</label>
+      <label class="check"><input id="ls_extrapolate" type="checkbox"> Allow exploratory oil estimates at 20–120 °C (not qualified matches).</label>
       <button class="primary">Screen lubricant candidates</button>
     </form>
-    <p class="note localized-text">Typical product data are interpolated only between 40 and 100 °C. For grease, enter base-oil viscosity, not grease consistency. The automatic reference estimate is bounded to the published chart; a manufacturer value may override it.</p>
+    <p class="note localized-text">Default interpolation: 40–100 °C. Optional exploratory estimates: 20–120 °C for circulating, turbine and hydraulic oils only. Grease uses base-oil viscosity. A manufacturer reference viscosity may override the chart estimate.</p>
     <div id="lubeScreenOut" class="output" aria-live="polite"></div>
     <p class="note localized-text">Viscosity matches are not lubricant approvals. Verify the exact OEM oil specification, additive package, grease thickener, NLGI consistency, load, seals, speed limits, temperature limits, compatibility and replenishment method. Do not mix lubricants without authorization.</p>
   </div>
@@ -62,7 +63,7 @@
   </div>
 </section>
  <section id="data" class="view"><div class="intro"><div><p class="eyebrow">DATA GOVERNANCE</p><h1>Catalog management</h1><p>Import manufacturer records from a CSV file. Files remain on this device.</p></div></div><div class="panel"><h2>Import data</h2><p class="muted">The SKF catalog dataset is already included. Add other catalogs through the multi-brand schema, or select a default brand for brandless CSV files. Units: mm, kN, rpm, kg. C must be rated for one million revolutions.</p><div class="form-grid"><label>Default manufacturer (if CSV has no brand)<input id="importBrand" list="brands" placeholder="e.g. SKF"><datalist id="brands"><option>SKF</option><option>FAG</option><option>NSK</option><option>NTN</option><option>Timken</option><option>JTEKT / Koyo</option><option>INA</option><option>NACHI</option><option>IKO</option></datalist></label><label>CSV file<input id="file" type="file" accept=".csv,text/csv"></label></div><label class="check"><input type="checkbox" id="confirmImport"> I am authorized to use these records locally and understand that their values are not independently validated by this application.</label><div class="actions"><button id="import" class="primary">Validate &amp; import</button><button id="template" class="secondary">Download CSV template</button></div><div id="importOut" class="output"></div></div><div class="panel spaced"><h2>Workspace data</h2><p id="storageStatus" class="muted"></p><div id="dataOverview"></div><div class="actions"><button class="secondary" id="exportAll">Export all records</button><button id="clearImports" class="danger">Remove imported records</button></div><p class="note">Export catalog data only if you have the required permissions. The bundled SKF dataset contains catalog-derived values; NTN 2203E covers six families. NSK E1103c and E1237d cover nine family labels. FAG and INA include historical Schaeffler HR 1 ratings (2006). Imported rows are not verified; duplicate brand + designation rows do not replace existing entries.</p></div></section>
- <section id="about" class="view"><div class="intro"><div><p class="eyebrow">TECHNICAL DOCUMENTATION</p><h1>Methods &amp; references</h1><p><span class="localized-text">Independent engineering software</span> · Mehdi Soroush · <span class="localized-text">Version</span> 0.99.0</p></div></div>
+ <section id="about" class="view"><div class="intro"><div><p class="eyebrow">TECHNICAL DOCUMENTATION</p><h1>Methods &amp; references</h1><p><span class="localized-text">Independent engineering software</span> · Mehdi Soroush · <span class="localized-text">Version</span> 0.99.1</p></div></div>
 <div class="panel prose">
  <h2>Calculation basis</h2>
  <h3>Basic and modified rating life</h3>
@@ -92,7 +93,7 @@
  <p class="localized-text">Mean bearing diameter is in mm, rotational speed in rpm and viscosity in mm²/s. The reference estimate is limited to the published chart ranges: mean diameter 10–1000 mm, speed 2–100000 rpm and estimated viscosity 3–1000 mm²/s. A manufacturer reference viscosity may be entered instead.</p>
  <div class="formula" dir="ltr">ln(ln(<i>ν</i> + 0.7)) = <i>A</i> − <i>B</i> ln(<i>T</i><sub>K</sub>)</div>
  <p class="localized-text">The constants A and B are fitted to the two datasheet viscosities at 40 and 100 °C; absolute temperature is in kelvin. Grease screening uses the base-oil viscosity, not grease consistency.</p>
- <p class="localized-text">The screening range is 1 ≤ κ ≤ 4. Interpolation is restricted to 40–100 °C and verified input values satisfying the viscosity limits below. This is not an approval or full lubricant-selection model.</p>
+ <p class="localized-text">The screening range is 1 ≤ κ ≤ 4. The default interpolation range is 40–100 °C. Optional extrapolation to 20–120 °C is exploratory only for circulating, turbine and hydraulic oils, and does not establish product service limits. Values outside the numerical viscosity range are excluded. This is not a full lubricant-selection model.</p>
  <div class="formula" dir="ltr">2 ≤ <i>ν</i><sub>100</sub> &lt; <i>ν</i><sub>40</sub> ≤ 10000 mm²/s</div>
  <p class="localized-text">The preliminary product library is extensible. Additional products require the exact product name, OEM-compatible category, published class, viscosities at 40 and 100 °C (base oil for grease), explicit EP designation when applicable, and a traceable manufacturer datasheet.</p>
  <ul><li><a target="_blank" rel="noopener" href="https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi_301_de_en.pdf#page=41">Schaeffler TPI 301, p. 41</a></li><li><a class="localized-text" target="_blank" rel="noopener" href="https://evolution.skf.com/us/towards-standardization-in-upgrading-industrial-fans-3/">SKF Evolution — viscosity ratio guidance</a></li><li><a class="localized-text" target="_blank" rel="noopener" href="https://help.technicaltoolboxes.com/knowledge-base/astm-d-341-viscosity-temperature-relations-for-hydrocarbons/">Technical Toolboxes — viscosity-temperature relation</a></li></ul>

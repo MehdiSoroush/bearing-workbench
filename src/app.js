@@ -149,12 +149,22 @@ fields('lubeScreenFields',[
  ['ls_temperature','Operating temperature (°C)',65],
  ['ls_mode','OEM lubricant category','circulating',[
   ['circulating','Circulating / bearing oil'],
-  ['hydraulic','Hydraulic oil (OEM specified)'],
+  ['turbine','Turbine oil (OEM specified)'],
+  ['hydraulic','Hydraulic oil HM / HLP (OEM specified)'],
+  ['hydraulic-hv','High-VI hydraulic oil HV / HVLP (OEM specified)'],
+  ['gear','EP gear / bearing oil (OEM specified)'],
   ['grease','Bearing grease'],
   ['grease-ep','EP bearing grease (OEM specified)']
  ]]
 ]);
-$('ls_temperature').min=40;$('ls_temperature').max=100;
+function syncLubeTemperature(){
+ const allowed=['circulating','turbine','hydraulic','hydraulic-hv'].includes($('ls_mode').value),toggle=$('ls_extrapolate');
+ toggle.disabled=!allowed;if(!allowed)toggle.checked=false;
+ $('ls_temperature').min=toggle.checked?20:40;$('ls_temperature').max=toggle.checked?120:100;
+}
+syncLubeTemperature();
+$('ls_mode').addEventListener('change',syncLubeTemperature);
+$('ls_extrapolate').addEventListener('change',syncLubeTemperature);
 const optionalNumber=id=>$(id).value.trim()===''?null:n(id);
 const localText=s=>'<span class="localized-text">'+E(s)+'</span>';
 const lubricantGrade=s=>s.endsWith(' band')?E(s.slice(0,-5))+' · '+localText('Viscosity band only'):localText(s);
@@ -164,11 +174,18 @@ function calcLubeScreen(){
   const v40=optionalNumber('ls_custom40'),v100=optionalNumber('ls_custom100');
   if((v40===null)!==(v100===null))throw Error('Enter both custom viscosity values or leave both blank.');
   const custom=v40===null?null:{v40,v100,confirmed:$('ls_confirm').checked};
-  const a=Bearing.lubricantScreen({...v,mode,referenceOverride:optionalNumber('ls_reference'),custom});
-  const classifications=[...new Set(a.matches.map(r=>r.grade))].map(lubricantGrade).join(' · ');
-  const headline=a.matches.length?'<p class="lube-shortlist"><strong class="localized-text">Viscosity-matched grades / classes</strong><br>'+classifications+'</p>':'<p class="warn localized-text">No reference candidate meets the viscosity target. Check additional manufacturer-approved products.</p>';
-  $('lubeScreenOut').innerHTML='<div class="metric-grid">'+metric(a.referenceBasis,a.required,'mm²/s')+metric('Upper viscosity target (κ = 4)',a.upper,'mm²/s')+metric('Mean diameter dₘ',a.dm,'mm')+metric('Speed factor n dₘ',a.ndm,'mm·rpm')+'</div>'+headline+
-   resultTable(a.rows,[['Product',r=>localText(r.name)],['Grade / class',r=>lubricantGrade(r.grade)],['ν40 (mm²/s)',r=>fmt(r.v40)],['ν100 (mm²/s)',r=>fmt(r.v100)],['Operating viscosity (mm²/s)',r=>fmt(r.viscosity)],['Viscosity ratio κ',r=>fmt(r.kappa)],['Viscosity screen',r=>'<span class="lube-status '+(r.status==='Within viscosity target'?'lube-match':'lube-review')+' localized-text">'+E(r.status)+'</span>'],['Source',r=>r.source?'<a target="_blank" rel="noopener" href="'+E(r.source)+'">PDS</a>':localText('User entry — unverified')]],true);
+  const a=Bearing.lubricantScreen({...v,mode,referenceOverride:optionalNumber('ls_reference'),custom,allowExtrapolation:$('ls_extrapolate').checked});
+  const candidates=a.extrapolated?a.indicativeMatches:a.matches;
+  const brands=new Set(candidates.map(r=>r.manufacturer).filter(Boolean));
+  const classifications=[...new Set(candidates.map(r=>r.grade))].map(grade=>{
+   const names=[...new Set(candidates.filter(r=>r.grade===grade).map(r=>r.manufacturer).filter(Boolean))].sort();
+   return lubricantGrade(grade)+(names.length?' ('+names.map(E).join(', ')+')':'');
+  }).join(' · ');
+  const heading=a.extrapolated?'Indicative grades / classes (extrapolated)':'Viscosity-matched grades / classes';
+  const headline=candidates.length?'<p class="lube-shortlist"><strong class="localized-text">'+heading+'</strong> · '+brands.size+' '+localText('Manufacturers')+'<br>'+classifications+'</p>':'<p class="warn localized-text">No reference candidate meets the viscosity target. Check additional manufacturer-approved products.</p>';
+  const warning=a.extrapolated?'<p class="warn localized-text">Exploratory extrapolation: estimates only, not qualified matches. Confirm viscosity at this temperature and OEM service limits.</p>':'';
+  $('lubeScreenOut').innerHTML='<div class="metric-grid">'+metric(a.referenceBasis,a.required,'mm²/s')+metric('Upper viscosity target (κ = 4)',a.upper,'mm²/s')+metric('Mean diameter dₘ',a.dm,'mm')+metric('Speed factor n dₘ',a.ndm,'mm·rpm')+'</div>'+warning+headline+
+   resultTable(a.rows,[['Product',r=>localText(r.name)+'<br><small class="localized-text">'+E(r.service)+'</small>'],['Grade / class',r=>lubricantGrade(r.grade)],['ν40 (mm²/s)',r=>fmt(r.v40)],['ν100 (mm²/s)',r=>fmt(r.v100)],['Operating viscosity (mm²/s)',r=>fmt(r.viscosity)],['Viscosity ratio κ',r=>fmt(r.kappa)],['Viscosity screen',r=>'<span class="lube-status '+(r.status==='Within viscosity target'?'lube-match':'lube-review')+' localized-text">'+E(r.status)+'</span>'],['Source',r=>r.source?'<a target="_blank" rel="noopener" href="'+E(r.source)+'"><span class="localized-text">Source</span></a>':localText('User entry — unverified')]],true);
  }catch(e){fail('lubeScreenOut',e)}
 }
 $('lubeScreenForm').onsubmit=e=>{e.preventDefault();calcLubeScreen();};
