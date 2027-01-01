@@ -429,7 +429,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  assert.ok((await page.locator('.sidebar-foot small').innerText()).includes('v'+version));
  // Reload with one damaged stored row: valid records must survive recovery.
  await page.evaluate(()=>{const key='ms-bearing-workbench-v1';const rows=JSON.parse(localStorage.getItem(key));rows.push({...rows[0],code:'Broken',C:0});localStorage.setItem(key,JSON.stringify(rows));});
- await page.reload();assert.equal(await page.locator('#recordCount').innerText(),'44,178');
+ await page.reload();assert.equal(await page.locator('#recordCount').innerText(),(records.length+3).toLocaleString('en-US'));
  assert.match(await page.locator('#storageStatus').textContent(),/1 invalid and 0 duplicate saved records/);
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed.');
