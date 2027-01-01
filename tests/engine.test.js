@@ -2211,3 +2211,75 @@ test('reviewed catalogue preserves source archive and guards the 22 audit observ
  const match=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);assert.ok(match);
  const embedded=vm.runInNewContext(match[1]+'\n;JSON.stringify(SEED)');assert.deepEqual(JSON.parse(embedded),reviewed);
 });
+
+test('lubricant reference viscosity: both speed branches, transition and bounded domain',()=>{
+ const {referenceViscosity}=B;
+ // Independent expressions using positive denominators.
+ assert.ok(Math.abs(referenceViscosity({d:25,D:75,rpm:500})-45000/(500**.83*Math.sqrt(50)))<1e-12);
+ assert.ok(Math.abs(referenceViscosity({d:25,D:75,rpm:1000})-4500/Math.sqrt(1000*50))<1e-12);
+ assert.throws(()=>referenceViscosity({d:52,D:25,rpm:1500}),/exceed bore/);
+ assert.throws(()=>referenceViscosity({d:2,D:5,rpm:1500}),/chart range/);
+ assert.throws(()=>referenceViscosity({d:25,D:52,rpm:1}),/chart range/);
+ assert.throws(()=>referenceViscosity({d:25,D:52,rpm:1e6}),/chart range/);
+});
+test('operating viscosity uses exact endpoints and bounded Walther interpolation',()=>{
+ const {operatingViscosity}=B,v40=44.5,v100=6.9;
+ assert.equal(operatingViscosity({v40,v100,temperature:40}),v40);
+ assert.equal(operatingViscosity({v40,v100,temperature:100}),v100);
+ // Independently evaluate base-10 Walther line rather than natural-log interpolation.
+ const Y=x=>Math.log10(Math.log10(x+.7)),denom=Math.log10(373.15/313.15);
+ const slope=(Y(v40)-Y(v100))/denom;
+ const predicted=10**(10**(Y(v40)-slope*Math.log10(338.15/313.15)))-.7;
+ assert.ok(Math.abs(operatingViscosity({v40,v100,temperature:65})-predicted)<1e-10);
+ assert.ok(Math.abs(predicted-17.307715029010012)<1e-10);
+ const vals=Array.from({length:61},(_,i)=>operatingViscosity({v40,v100,temperature:40+i}));
+ assert.ok(vals.every((v,i)=>i===0||v<vals[i-1]));
+ for(const p of [{v40,v100,temperature:39},{v40,v100,temperature:101},{v40,v100:1,temperature:65},{v40:5,v100,temperature:65},{v40,v100,temperature:NaN}]) assert.throws(()=>operatingViscosity(p));
+});
+test('ISO VG bands: no fictitious grade or nearest-grade rounding',()=>{
+ assert.equal(B.isoVGBand(9),10);assert.equal(B.isoVGBand(11),10);assert.equal(B.isoVGBand(11.01),null);
+ assert.equal(B.isoVGBand(41.4),46);assert.equal(B.isoVGBand(50.6),46);assert.equal(B.isoVGBand(55),null);
+ assert.equal(B.isoVGBand(220),220);assert.throws(()=>B.isoVGBand(0));
+});
+test('source reference library contains the verified 15 PDS property pairs',()=>{
+ assert.equal(B.lubricantReferences.length,15);
+ const expected=[
+ ['Mobil DTE Light',31,5.5],['Mobil DTE Medium',44.5,6.9],['Mobil DTE Heavy Medium',65.1,8.7],['Mobil DTE Heavy',95.1,10.9],
+ ['Mobil DTE 21 Ultra',10.7,2.8],['Mobil DTE 22 Ultra',21.4,4.4],['Mobil DTE 24 Ultra',33.4,5.8],['Mobil DTE 25 Ultra',46.2,7.1],['Mobil DTE 26 Ultra',68.6,8.9],['Mobil DTE 27 Ultra',100.2,11.9],
+ ['SKF LGLT 2',17,3.8],['SKF LGHP 2',96,10.5],['SKF LGMT 2',110,10],['SKF LGMT 3',125,12],['SKF LGEP 2',200,16]];
+ assert.deepEqual(B.lubricantReferences.map(x=>[x.name,x.v40,x.v100]),expected);
+ assert.ok(B.lubricantReferences.every(x=>x.source.startsWith('https://')));
+});
+test('lubricant shortlist separates OEM categories and screens the 6205 example',()=>{
+ const v={d:25,D:52,rpm:1500,temperature:65,mode:'circulating'};
+ const a=B.lubricantScreen(v);
+ assert.ok(Math.abs(a.required-18.725633517970778)<1e-12);
+ assert.deepEqual(a.matches.map(r=>r.grade),['ISO VG 68','ISO VG 100']);
+ assert.equal(a.rows.length,4);
+ for(const [mode,count] of [['hydraulic',6],['grease',5],['grease-ep',1]]){
+  const r=B.lubricantScreen({...v,mode});
+  assert.equal(r.rows.length,count);
+  assert.ok(r.rows.every(x=>x.mode===(mode==='grease-ep'?'grease':mode)));
+  if(mode==='grease-ep')assert.equal(r.rows[0].name,'SKF LGEP 2');
+ }
+ assert.throws(()=>B.lubricantScreen({...v,mode:'oil'}),/OEM lubricant category/);
+});
+test('manufacturer override, inclusive kappa boundaries and custom input guard',()=>{
+ const v={d:25,D:52,rpm:1500,temperature:40,mode:'circulating'};
+ for(const [ref,expected] of [[31,1],[31/4,4]]){
+  const a=B.lubricantScreen({...v,referenceOverride:ref});
+  assert.equal(a.referenceBasis,'Manufacturer reference viscosity');
+  assert.equal(a.rows[0].kappa,expected);
+  assert.equal(a.rows[0].status,'Within viscosity target');
+ }
+ assert.doesNotThrow(()=>B.lubricantScreen({...v,rpm:1,referenceOverride:31}));
+ assert.throws(()=>B.lubricantScreen({...v,referenceOverride:0}));
+ assert.throws(()=>B.lubricantScreen({...v,custom:{v40:46,v100:7,confirmed:false}}),/Confirm/);
+ assert.throws(()=>B.lubricantScreen({...v,custom:{v40:46,v100:null,confirmed:true}}));
+ const r=B.lubricantScreen({...v,custom:{v40:46,v100:7,confirmed:true}}).rows.find(x=>x.source===null);
+ assert.equal(r.grade,'ISO VG 46 band');assert.equal(r.viscosity,46);
+ const g=B.lubricantScreen({...v,mode:'grease',custom:{v40:100,v100:9,confirmed:true}}).rows.find(x=>x.source===null);
+ assert.equal(g.grade,'NLGI not assessed');
+ const no=B.lubricantScreen({...v,referenceOverride:500});
+ assert.equal(no.matches.length,0);
+});

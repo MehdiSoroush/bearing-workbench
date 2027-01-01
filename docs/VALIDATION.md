@@ -1,4 +1,4 @@
-# Validation — v0.95.0
+# Validation — v0.98.0
 
 | Verification area | Scope |
 |---|---|
@@ -211,3 +211,13 @@ Version 0.92.0 adds 93 URB thrust records and preserves all previous 45,739 reco
 Version 0.93.0 adds 102 URB double-row cylindrical roller records and preserves all previous 45,832 records byte-for-byte. Checks cover source page counts, NN30 and NNU49 variants, radial ratings, lubricant-specific speeds, facing-page masses, flagged rating progressions and mass plausibility. The multilingual interface is unchanged apart from version metadata.
 
 Version 0.94.0 adds nine URB double-direction thrust ball records. Regression checks cover the exact previous catalogue prefix SHA-256, all nine numerical tuples, page references, axial rating basis, and nominal mass bounds.
+
+## Numbered outputs and localization
+
+Browser regression checks are defined for sequential filtered row numbers, print-visible designations, all 49 family labels in all six languages, canonical values, source-note wording, vector geometry and the six independent signature lanes. The engineering engine and both catalogue CSVs are unchanged.
+
+The five non-English dictionaries contain all 49 bundled family labels. An exact-sentence coverage audit of the 31,953 records with nonempty notes identified 16,959 completely covered and 27,249 with at least one covered sentence. Unmapped sentences are deliberately left unchanged; translations are not independently reviewed by native-language technical editors. Source CSV and reviewed CSV remain canonical.
+
+## v0.98.0 — Preliminary lubricant screening
+
+The 151 calculation/catalogue groups and five static/interface groups cover the two reference-viscosity branches, chart bounds and override, independent base-10 versus natural-log Walther interpolation, exact endpoints and monotonicity, ISO VG interval boundaries, verified typical PDS property tuples, OEM-category separation, inclusive κ target limits, custom-input validation, exact requested Persian label and complete scope localization. Browser regression definitions additionally check the translated scope and heading, all screen categories, custom confirmation, results invalidation and localized mode values. Native Windows browser and print checks remain required for release acceptance.

@@ -51,3 +51,7 @@ See [Catalogue references](CATALOG_REFERENCES.md) for all catalogue documents an
 Not certified; independently verify operating conditions, catalog variant, fits, clearance, tolerances, arrangement, lubrication, temperature, contamination, minimum loads, axial loads, misalignment and actual operating speed before decisions.
 
 Numerical safeguards: all reported life outputs must be positive finite numbers. Intermediate overflow or underflow can be recovered in logarithmic form. Screening reports candidates that cannot be evaluated within this range separately from valid matches. A reported grease speed above the reported oil speed triggers a manufacturer-confirmation warning, without modifying either rating or changing the speed pass criterion.
+
+### Preliminary lubricant viscosity screening
+
+See [lubricant methods and source register](LUBRICANT_SCREENING.md) for the reference-viscosity equation, bounded temperature interpolation, product source register and limitations.

@@ -69,6 +69,77 @@ function frequencyHarmonics(v){
  return {fundamentals,rows};
 }
 function lubrication({visc,required,D,B,rpm}){numeric({visc,required,D,B,rpm},['visc','required','D','B','rpm']);return {kappa:checked(visc/required),grease:checked(0.005*D*B),surfaceSpeed:checked(Math.PI*D*rpm/60000)};}
+// Source-linked, typical PDS properties; not a substitute for OEM approval.
+// Each source is retained in the application and documentation.
+const circulatingPDS='https://www.mobil.com/en-ba/industrial/pds/eu-xx-mobil-dte-oil-named-series';
+const hydraulicPDS='https://www.mobil.com/en-ae/industrial/pds/gl-xx-mobil-dte-20-ultra-series';
+const lubricantReferences=Object.freeze([
+ ['Mobil DTE Light','circulating','ISO VG 32',31,5.5,circulatingPDS],
+ ['Mobil DTE Medium','circulating','ISO VG 46',44.5,6.9,circulatingPDS],
+ ['Mobil DTE Heavy Medium','circulating','ISO VG 68',65.1,8.7,circulatingPDS],
+ ['Mobil DTE Heavy','circulating','ISO VG 100',95.1,10.9,circulatingPDS],
+ ['Mobil DTE 21 Ultra','hydraulic','ISO VG 10',10.7,2.8,hydraulicPDS],
+ ['Mobil DTE 22 Ultra','hydraulic','ISO VG 22',21.4,4.4,hydraulicPDS],
+ ['Mobil DTE 24 Ultra','hydraulic','ISO VG 32',33.4,5.8,hydraulicPDS],
+ ['Mobil DTE 25 Ultra','hydraulic','ISO VG 46',46.2,7.1,hydraulicPDS],
+ ['Mobil DTE 26 Ultra','hydraulic','ISO VG 68',68.6,8.9,hydraulicPDS],
+ ['Mobil DTE 27 Ultra','hydraulic','ISO VG 100',100.2,11.9,hydraulicPDS],
+ ['SKF LGLT 2','grease','NLGI 2',17,3.8,'https://www.skf.com/ca/en/products/lubrication-management/lubricants/low-temperature-extremely-high-speed',false],
+ ['SKF LGHP 2','grease','NLGI 2–3',96,10.5,'https://www.skf.com/mena/products/lubrication-management/lubricants/high-performance-high-temperature',false],
+ ['SKF LGMT 2','grease','NLGI 2',110,10,'https://www.skf.com/mena/products/lubrication-management/lubricants/general-purpose-nlgi2',false],
+ ['SKF LGMT 3','grease','NLGI 3',125,12,'https://cdn.skfmediahub.skf.com/api/public/0901d19680063467/pdf_preview_medium/12053_EN_LGMT_3_Product_data_sheet_2025_pdf_preview_medium.pdf#page=2',false],
+ ['SKF LGEP 2','grease','NLGI 2 · EP',200,16,'https://www.skf.com/my/products/lubrication-management/lubricants/high-load-extreme-pressure',true]
+].map(([name,mode,grade,v40,v100,source,explicitEP=false])=>Object.freeze({name,mode,grade,v40,v100,source,explicitEP})));
+const viscosityGrades=Object.freeze([2,3,5,7,10,15,22,32,46,68,100,150,220,320,460,680,1000,1500,2200,3200]);
+function isoVGBand(v40){
+ pos(v40,'Viscosity at 40 °C');
+ // ISO VG bands are ±10% of nominal grade; do not round to a nearest grade.
+ return viscosityGrades.find(g=>v40>=g*.9-1e-12*g&&v40<=g*1.1+1e-12*g)??null;
+}
+function referenceViscosity({d,D,rpm}){
+ numeric({d,D,rpm},['d','D','rpm']);
+ if(D<=d)throw Error('Outer diameter must exceed bore.');
+ const dm=d/2+D/2;
+ // Bounded to the published reference chart's diameter, speed and viscosity ranges.
+ if(dm<10||dm>1000||rpm<2||rpm>100000)throw Error('Reference chart range exceeded. Enter a manufacturer reference viscosity instead.');
+ const required=checked((rpm<1000?45000*rpm**(-.83):4500*rpm**(-.5))*dm**(-.5));
+ if(required<3||required>1000)throw Error('Reference chart range exceeded. Enter a manufacturer reference viscosity instead.');
+ return required;
+}
+function operatingViscosity({v40,v100,temperature}){
+ numeric({v40,v100},['v40','v100']);
+ if(v100<2||v40>10000||v40<=v100)throw Error('Enter decreasing viscosity data: 2 ≤ ν100 < ν40 ≤ 10000 mm²/s.');
+ if(!Number.isFinite(temperature)||temperature<40||temperature>100)throw Error('Viscosity interpolation is limited to 40–100 °C.');
+ if(temperature===40)return v40;
+ if(temperature===100)return v100;
+ // Simplified Walther relation, Z ≈ ν+0.7 for ν >= 2 mm²/s.
+ // Linear interpolation in ln(ln(Z)) vs ln(T[K]); no extrapolation.
+ const y40=Math.log(Math.log(v40+.7)),y100=Math.log(Math.log(v100+.7));
+ const f=(Math.log(temperature+273.15)-Math.log(313.15))/(Math.log(373.15)-Math.log(313.15));
+ return checked(Math.exp(Math.exp(y40+f*(y100-y40)))-.7);
+}
+function lubricantScreen({d,D,rpm,temperature,mode,referenceOverride=null,custom=null}){
+ numeric({d,D,rpm},['d','D','rpm']);
+ if(D<=d)throw Error('Outer diameter must exceed bore.');
+ if(!['circulating','hydraulic','grease','grease-ep'].includes(mode))throw Error('Choose the OEM lubricant category.');
+ if(!Number.isFinite(temperature)||temperature<40||temperature>100)throw Error('Viscosity interpolation is limited to 40–100 °C.');
+ const dm=d/2+D/2,ndm=checked(rpm*dm);
+ const required=referenceOverride===null?referenceViscosity({d,D,rpm}):pos(referenceOverride,'Manufacturer reference viscosity');
+ const upper=checked(4*required),baseMode=mode==='grease-ep'?'grease':mode;
+ let candidates=lubricantReferences.filter(r=>r.mode===baseMode&&(mode!=='grease-ep'||r.explicitEP));
+ if(custom!==null){
+  if(custom.confirmed!==true)throw Error('Confirm the custom product category from its datasheet.');
+  const {v40,v100}=custom;
+  operatingViscosity({v40,v100,temperature}); // validate before classification
+  const vg=baseMode==='grease'?null:isoVGBand(v40);
+  candidates=[...candidates,{name:'Custom datasheet entry',mode:baseMode,grade:baseMode==='grease'?'NLGI not assessed':vg===null?'Outside ISO VG bands':'ISO VG '+vg+' band',v40,v100,source:null,explicitEP:mode==='grease-ep'}];
+ }
+ const rows=candidates.map(r=>{
+  const viscosity=operatingViscosity({...r,temperature}),kappa=checked(viscosity/required);
+  return {...r,viscosity,kappa,status:kappa<1?'Below viscosity target':kappa>4?'Above viscosity target':'Within viscosity target'};
+ }).sort((a,b)=>a.kappa-b.kappa);
+ return {dm,ndm,required,upper,referenceBasis:referenceOverride===null?'Estimated reference viscosity':'Manufacturer reference viscosity',rows,matches:rows.filter(r=>r.status==='Within viscosity target')};
+}
 function validateSpeedMode(mode){if(!['grease','oil','general'].includes(mode))throw Error('Choose grease, oil or general speed limit.');}
 function speedLimit(r,mode){validateSpeedMode(mode);return mode==='grease'?(r.grease??r.limiting):mode==='oil'?(r.oil??r.limiting):r.limiting;}
 function speedWarning(r){return r.grease!=null&&r.oil!=null&&r.grease>r.oil?'Reported grease speed exceeds oil speed; confirm both limits with the manufacturer.':'';}
@@ -91,5 +162,5 @@ function screenDetailed(records,v){
 }
 // Preserve the array API without silently discarding out-of-range candidates.
 function screen(records,v){const result=screenDetailed(records,v);if(result.excluded.length)throw new RangeError('Some candidates are outside the supported numerical range; use screenDetailed for partial results.');return result.matches;}
-return {exponent,familyType,isStudTrackRoller,isRacewayCombined,equivalent,life,duty,frequency,frequencyHarmonics,lubrication,screen,screenDetailed,speedLimit,speedWarning};
+return {exponent,familyType,isStudTrackRoller,isRacewayCombined,equivalent,life,duty,frequency,frequencyHarmonics,lubrication,lubricantReferences,isoVGBand,referenceViscosity,operatingViscosity,lubricantScreen,screen,screenDetailed,speedLimit,speedWarning};
 });

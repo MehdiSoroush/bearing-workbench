@@ -10,7 +10,11 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 Open `dist/BearingWorkbench.html` from the extracted release ZIP. The [user guide](USER_GUIDE.md) covers setup, a worked example and the catalog tools.
 
-The top-right language selector offers English, Farsi, French, German, Spanish and Simplified Chinese. English is the default. Navigation, core controls and selected family/result labels are localized; source notes, detailed warnings, charts and technical documentation remain in English. Farsi uses right-to-left workspace text. The preference is retained locally when browser storage is available.
+The top-right language selector offers English, Farsi, French, German, Spanish and Simplified Chinese. English is the default. Navigation, core controls, all 49 bundled bearing-family labels and the vector chart headings and axes are localized. Common source-note sentences are translated in place with original wording available on hover; other source text, detailed warnings and documentation remain in English. Farsi uses right-to-left workspace text. The preference is retained locally when browser storage is available.
+
+## Engineering workspace
+
+The workspace groups catalogue tools, engineering calculations, condition and maintenance modules, and resources. The catalogue uses a compact results table and persistent desktop inspector; smaller screens stack the inspector beneath the results. Clear filters restores the complete catalogue, and the active record is highlighted.
 
 ## Engineering modules
 
@@ -22,7 +26,7 @@ The top-right language selector offers English, Farsi, French, German, Spanish a
 | Variable duty | Revolution-weighted equivalent load, mean speed and peak static load |
 | Selection | Screen by mounting envelope, basic life, static safety and applicable speed limits |
 | Diagnostics | Ideal rolling-element defect frequencies, harmonics and CSV export |
-| Lubrication | Viscosity ratio and side-fed grease replenishment estimate |
+| Lubrication | Reference-viscosity and product viscosity screening; manual viscosity ratio and side-fed grease replenishment estimate |
 | Data management | Validated local CSV import, deduplication, filtered CSV export and print/PDF |
 
 ## Catalog coverage
@@ -301,3 +305,11 @@ Bearing Workbench is an independently developed engineering application intended
 Manufacturer names, product designations and technical catalog data are used for identification and engineering reference. Third-party catalog data remains subject to applicable intellectual property rights, database rights and manufacturer terms. Its inclusion in this repository does not grant permission to reproduce, redistribute, commercially exploit or incorporate that data into other products.
 
 Users of the application or repository are responsible for obtaining any permissions or licenses required for their intended use, reproduction or redistribution of third-party manufacturer data, and for complying with applicable rights and terms. Rights to use the software do not extend to third-party catalog data. Educational intent does not replace any required authorization.
+
+### Numbered outputs and vector diagnostics
+
+Catalogue results are numbered continuously within the filtered list, including across pages. Print / Save PDF prints the active view (the displayed catalogue page, not every match) with bearing designations and row numbers. CSV exports remain canonical. Comparison and screening tables are numbered independently. The SVG plots preserve sharpness under zoom and printing. Frequency lanes distinguish coincident kinematic lines; marker height is a display convention, not measured amplitude.
+
+### Lubricant viscosity screening
+
+The optional preliminary screen compares temperature-dependent viscosity for 15 source-linked example products (four circulating oils, six hydraulic oils and five bearing greases), selected by the OEM-specified category. It also accepts a confirmed custom product datasheet pair and a manufacturer reference viscosity override. A viscosity-ratio match is not an approval or an interchangeable-product claim. The method is limited to interpolation from 40 to 100 °C; consult the manufacturer for conditions outside that range or non-viscosity requirements. See [lubricant methods and source register](docs/LUBRICANT_SCREENING.md).

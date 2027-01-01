@@ -15,6 +15,7 @@ jobs:
           python-version: '3.12'
       - run: node --test tests/engine.test.js
       - run: python build.py
+      - run: node --test tests/interface.test.js
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.test.js
