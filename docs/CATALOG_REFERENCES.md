@@ -103,3 +103,6 @@
 - [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 256–261](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=256)
 
 - [URB Group · General Rolling Bearings, v.15_2019, nonstandard cylindrical roller bearings, pp. 262–264](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=262)
+
+- [URB Group · General Rolling Bearings, v.15_2019, single-row tapered roller bearings, pp. 290–293](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=290)
+- [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 290–293](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=290)

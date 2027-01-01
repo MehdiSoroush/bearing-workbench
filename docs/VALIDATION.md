@@ -1,4 +1,4 @@
-# Validation — v0.66.0
+# Validation — v0.67.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 116 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 44,278 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 117 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 44,358 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -155,3 +155,5 @@ Version 0.64.0 preserves the previous 44,084 records byte-for-byte and adds 91 U
 Version 0.65.0 adds 78 URB nonstandard cylindrical roller bearings and retains all 44,175 prior identities; one prior record, NF5306 NV, has its conflicting speed limits withheld and an explanatory note. Regression checks cover exact page counts, facing-page masses, multi-row family labels, mass-envelope plausibility, speed-limit withholding and exclusion of unresolved source records.
 
 Version 0.66.0 adds 25 URB records and preserves all previous 44,253 records byte-for-byte. Checks cover exact source page counts, dimensions, split grease-only speeds and withheld geometries.
+
+Version 0.67.0 adds 80 URB tapered roller records and preserves all previous 44,278 records byte-for-byte. Checks cover exact source page counts, overall mounting width T, facing-page speed limits and mass, and the withheld mass of 32006 XA.

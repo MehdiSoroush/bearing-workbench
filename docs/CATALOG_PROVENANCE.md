@@ -539,3 +539,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB extended-inner-ring and split cylindrical roller bearings, pages 262–264
 
 `data/urb_cylindrical_262_263.csv` contains 20 NUB and five split single-row cylindrical roller bearings. Overall width B is retained; outer ring width C and drawing figure are documented in notes. Split records retain the grease-only speed limits. 493829 VC4NAS1 is withheld because figure 3 specifies a spherical outside diameter; 482916 VHS0 is withheld because only roller complement diameter F is given, not a shaft bore d. Pages 265–267 contain no additional rating table.
+
+## URB single-row tapered roller bearings, pages 290–293
+
+`data/urb_tapered_290_293.csv` adds 80 standard metric designations (40 per rating page 290 and 292; speed limits and masses on facing pages 291 and 293). Overall mounting width T is stored in the schema width field; cone width B and cup width C are retained in notes. Basic dynamic and static radial ratings are in kN. Equivalent-load factors are not inferred or imported. The printed mass of 32006 XA (0.017 kg) is withheld because it is inconsistent with comparable bearing sizes; no replacement value is inferred. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=290).
