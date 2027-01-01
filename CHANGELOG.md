@@ -1,5 +1,9 @@
 # Version history
 
+## 0.69.0 — URB single-row tapered roller bearings
+
+- Added 40 standard metric designations from URB v.15_2019, pp. 298–299. Flanged outer-ring variants deferred pending dimensional schema support. Total: 44,478 records.
+
 ## 0.68.0 — URB single-row tapered roller bearings
 
 - Added 80 standard metric designations from URB v.15_2019, pp. 294–297. Retained overall mounting width T, withheld one implausible mass and flagged one nonmonotonic dynamic rating. Total: 44,438 records.
