@@ -148,3 +148,6 @@
 
 - [URB Group · General Rolling Bearings, v.15_2019, spherical roller bearings, pp. 352–355](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=352)
 - [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 352–355](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=352)
+
+- [URB Group · General Rolling Bearings, v.15_2019, spherical roller bearings, pp. 356–359](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=356)
+- [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 356–359](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=356)
