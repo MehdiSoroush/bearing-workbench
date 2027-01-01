@@ -50,6 +50,8 @@ The bundled dataset contains **45,943 unique manufacturer and designation combin
 
 Catalogue expansion prioritizes common bearing families, useful alternatives and verifiable manufacturer data. New families and brands can be added through the documented CSV format. [Data schema](docs/DATA_SCHEMA.md)
 
+Version 0.95.0 introduces a catalogue review layer. Twenty-two source observations are annotated; the URB 72830CMA mass and LYC 306/22 grease/oil speeds are withheld from engineering use pending manufacturer confirmation. The archival normalized catalogue remains unchanged. C&U coverage is deferred pending accessible manufacturer data. [Catalogue audit](docs/CATALOG_AUDIT.md)
+
 Version 0.94.0 adds nine URB double-direction thrust ball bearings whose shaft bores are confirmed by the manufacturer mounting table on p. 447. Two conflicting 52205 rows remain excluded. [URB mounting table](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=447)
 
 Version 0.93.0 adds 102 standard NN30/NNU49 double-row cylindrical roller bearings (30–420 mm bores), completing the selected URB catalogue scope. [URB catalogue, pp. 272–279](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=272)
@@ -248,7 +250,7 @@ cd bearing-workbench
 python build.py
 ```
 
-Open `dist/BearingWorkbench.html` in a browser. On Windows, `Open Bearing Workbench.cmd` opens the generated application. The normalized catalog is also generated as `dist/catalog.csv`.
+Open `dist/BearingWorkbench.html` in a browser. On Windows, `Open Bearing Workbench.cmd` opens the generated application. The source-preserved normalized catalog is generated as `dist/catalog.csv`; `dist/catalog_reviewed.csv` matches the engineering view embedded in the application and includes audit notes and withheld fields. Use the reviewed CSV for engineering workflows.
 
 An optional Windows executable embeds the application and opens it in the default browser. Build with Go 1.22 or later:
 

@@ -1,5 +1,10 @@
 # Version history
 
+## 0.95.0 — Catalogue review safeguards
+
+- Preserved the source-normalized catalogue and generated a reviewed engineering view with 22 annotated observations. Withheld the implausible URB 72830CMA mass and anomalous LYC 306/22 lubricant-specific speeds pending confirmation.
+- Added regression coverage for the exact review set, unchanged core fields and application/CSV parity. Selected catalogue coverage is frozen for interface development; C&U is deferred.
+
 ## 0.94.0 — URB thrust bearing catalogue audit
 
 - Added nine previously deferred double-direction thrust ball bearings, with shaft bores independently confirmed by the manufacturer mounting table, p. 447. Total: 45,943 records; two conflicting 52205 rows remain excluded.

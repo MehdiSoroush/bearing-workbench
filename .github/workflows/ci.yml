@@ -39,3 +39,4 @@ jobs:
             dist/BearingWorkbench.exe
             dist/BearingWorkbench.html
             dist/catalog.csv
+            dist/catalog_reviewed.csv
