@@ -11,7 +11,7 @@ Bearing Workbench supports bearing lookup, preliminary screening, fatigue calcul
 ## Find and check a bearing
 
 1. Search for the designation, including its suffix. Use **Manufacturer** and **Family** to narrow the results. Use **Bore d** when the bearing has an inner-ring bore.
-2. Select the matching row. Check the dimensions, dynamic and static ratings, speed basis, variant notes and linked source. Read the manufacturer’s drawing for the exact fit and axial dimensions. Stud and shaft-raceway designs identify their mounting dimension in the details.
+2. Select the matching row. Check the dimensions, dynamic and static ratings, speed basis, variant notes and linked source. Read the manufacturer’s drawing for the exact fit and axial dimensions. Catalogue audit notes identify uncertain optional fields. A withheld field is unavailable, not zero. Use `dist/catalog_reviewed.csv` or the application export for engineering work; `dist/catalog.csv` preserves earlier source observations for traceability. Stud and shaft-raceway designs identify their mounting dimension in the details.
 3. Use **Compare dimensions** for matching bore, outside diameter and width. Confirm clearance, cage, seal, tolerances, arrangement, lubrication and load capability before substituting a bearing. A matching envelope is one part of that check.
 4. Use **Use in life** to transfer ratings for an eligible bearing. Enter the actual operating values and verify the rating basis. Combined bearings and other specialized designs may require the manufacturer’s method or separate component calculations.
 

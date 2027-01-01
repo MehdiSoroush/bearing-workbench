@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a self-contained offline HTML artifact with no external dependencies."""
 from html import escape
+from catalog_audit import reviewed_catalog
 from pathlib import Path
 from urllib.parse import urldefrag
 import csv, json, re, shutil
@@ -195,7 +196,8 @@ def render_catalog_references(rows):
 
 
 rows,alternate=build_catalog()
-seed='const SEED = '+json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
+reviewed=reviewed_catalog(rows)
+seed='const SEED = '+json.dumps(reviewed,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 seed+='\nconst ALTERNATE = '+json.dumps(alternate,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 html=(src/'index.html').read_text(encoding='utf-8')
 for tag,content in {'STYLE':(src/'style.css').read_text(encoding='utf-8'), 'ENGINE':(src/'engine.js').read_text(encoding='utf-8'), 'CATALOG':(src/'catalog.js').read_text(encoding='utf-8'), 'REFERENCES':render_catalog_references(rows), 'SEED':seed, 'APP':(src/'app.js').read_text(encoding='utf-8'), 'I18N':(src/'i18n.js').read_text(encoding='utf-8')}.items():
@@ -204,5 +206,7 @@ for tag,content in {'STYLE':(src/'style.css').read_text(encoding='utf-8'), 'ENGI
 (root/'dist/BearingWorkbench.html').write_text(html,encoding='utf-8',newline='\n')
 with (root/'dist/catalog.csv').open('w',encoding='utf-8',newline='') as f:
     w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+with (root/'dist/catalog_reviewed.csv').open('w',encoding='utf-8',newline='') as f:
+    w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(reviewed)
 shutil.copyfile(root/'dist/BearingWorkbench.html',root/'launcher/BearingWorkbench.html')
 print(f'Built dist/BearingWorkbench.html with {len(rows):,} unique records and {len(alternate)} alternate source records.')

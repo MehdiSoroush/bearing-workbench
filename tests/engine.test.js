@@ -2189,3 +2189,25 @@ test('URB double-direction thrust audit pages 447 and 464–469',()=>{
  for(const r of rows){assert.equal(r.family,'Double-direction thrust ball');assert.equal(B.familyType(r.family),'ball');assert.match(r.note,/mounting table p\. 447/);assert.match(r.note,/axial ratings/);assert.equal(r.pdf_page,r.page);assert.ok(r.grease>0&&r.oil>=r.grease,r.code);assert.ok(r.mass>0&&r.mass<Math.PI/4*(r.D*r.D-r.d*r.d)*r.B*7.85e-6,r.code);}
  assert.ok(!C.parseCSV(raw.toString('utf8')).some(r=>r.brand==='URB'&&r.code==='52205'));
 });
+
+test('reviewed catalogue preserves source archive and guards the 22 audit observations',()=>{
+ const path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
+ const archive=fs.readFileSync(path.join(root,'dist/catalog.csv'));
+ assert.equal(crypto.createHash('sha256').update(archive).digest('hex'),'f341de3b3d3aa2898751fc7f63edde5d154a07412ec7011a68fbcd066fb9f3bc');
+ const raw=C.parseCSV(archive.toString('utf8')),reviewed=C.parseCSV(fs.readFileSync(path.join(root,'dist/catalog_reviewed.csv'),'utf8'));
+ assert.equal(raw.length,45943);assert.equal(reviewed.length,raw.length);
+ let annotated=0,withheld=0;
+ for(let i=0;i<raw.length;i++){
+  const a=raw[i],b=reviewed[i];assert.equal(C.key(a),C.key(b));
+  const mass=a.brand==='URB'&&a.code==='72830CMA',speed=a.brand==='LYC'&&a.code==='306/22';
+  const fields=Object.keys(a).filter(k=>a[k]!==b[k]);
+  if(fields.length){annotated++;assert.match(b.note,/Catalogue audit:/);}
+  if(mass){assert.equal(b.mass,'');withheld++;assert.deepEqual(fields.sort(),['mass','note']);}
+  else if(speed){assert.equal(b.grease,'');assert.equal(b.oil,'');withheld++;assert.deepEqual(fields.sort(),['grease','note','oil']);assert.equal(B.speedLimit(C.validate(b),'grease'),null);assert.equal(B.speedLimit(C.validate(b),'oil'),null);}
+  else assert.ok(fields.length===0||(fields.length===1&&fields[0]==='note'),C.key(a));
+ }
+ assert.equal(annotated,22);assert.equal(withheld,2);
+ const html=fs.readFileSync(path.join(root,'dist/BearingWorkbench.html'),'utf8');
+ const match=html.match(/<script>(const SEED = .*?;\nconst ALTERNATE = .*?;)<\/script>/s);assert.ok(match);
+ const embedded=vm.runInNewContext(match[1]+'\n;JSON.stringify(SEED)');assert.deepEqual(JSON.parse(embedded),reviewed);
+});
