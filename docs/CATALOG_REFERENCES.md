@@ -188,3 +188,6 @@
 
 - [URB Group · General Rolling Bearings, v.15_2019, standard double-row cylindrical roller bearings, pp. 272–279](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=272)
 - [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, pp. 272–279](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=272)
+
+- [URB Group · General Rolling Bearings, v.15_2019, double-direction thrust ball mounting table, p. 447](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=447)
+- [URB Group · General Rolling Bearings, v.15_2019, distributor-hosted copy, p. 447](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=447)
