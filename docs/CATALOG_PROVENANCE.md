@@ -563,3 +563,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB inch-series single-row tapered roller bearings, pages 310–311
 
 `data/urb_tapered_310_311.csv` adds seven cone/cup assemblies, 158.750–234.950 mm bore, with overall mounting width T and facing-page radial ratings, speed limits and masses. Two flanged variants (46780/46720 R and 8578/8520 R) are deferred because flange geometry cannot be represented in the existing schema.
+
+## URB spherical roller bearings, pages 320–323
+
+`data/urb_spherical_320_323.csv` adds 50 exact designations (25 on each rating page 320 and 322; lubricant-specific speeds and masses on facing pages 321 and 323). Published radial ratings are in kN. Published load factors e, Y1, Y2 and Y0 are retained in notes for reference only and are not automatically applied. The Y1 values for 22308 CKW33 and 22308 CW33 differ from adjacent C variants; retain as printed with confirmation warnings. Masses for 22308 MAKC4F80W33, 22209 MB and 22209 MBW33 exceed the nominal solid steel annular envelope and are withheld. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=320).
