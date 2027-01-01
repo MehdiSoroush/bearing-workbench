@@ -9,7 +9,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'44,774');
+ assert.equal(await page.locator('#recordCount').innerText(),'44,824');
  assert.equal(await page.locator('#brandCount').innerText(),'16');
  // Locale switching preserves canonical filter values and input state.
  assert.deepEqual(await page.locator('#language option').evaluateAll(o=>o.map(x=>x.value)),['en','fa','fr','de','es','zh-CN']);
@@ -22,7 +22,7 @@ const C=require('../src/catalog');const fs=require('node:fs');
   assert.equal(await page.locator('#catalog h1').innerText(),title);
   assert.equal(await page.locator('#familyFilter').inputValue(),'Tapered roller');
   assert.equal(await page.locator('#search').inputValue(),'320');
-  assert.equal(await page.locator('#recordCount').innerText(),'44,774');
+  assert.equal(await page.locator('#recordCount').innerText(),'44,824');
  }
  await page.locator('#language').selectOption('fa');
  await page.locator('[data-view="life"]').click();
