@@ -1,5 +1,9 @@
 # Version history
 
+## 0.93.0 — Complete selected URB catalogue
+
+- Added 102 standard NN30/NNU49 double-row cylindrical roller designations from URB v.15_2019, pp. 272–279. Selected URB catalogue scope completed, with nonstandard configurations deferred. Total: 45,934 records.
+
 ## 0.92.0 — URB thrust bearings
 
 - Added 31 double-direction thrust ball and 62 standard cylindrical roller thrust bearings from URB v.15_2019, pp. 466–469 and 490–495. Seven ambiguous bore groupings deferred. Total: 45,832 records.
