@@ -1,5 +1,10 @@
 # Version history
 
+## 0.72.0 — URB tapered roller bearings and interface localization
+
+- Added seven cone/cup assemblies from URB v.15_2019, pp. 310–311. Two flanged variants deferred. Total: 44,624 records.
+- Added an offline six-language interface selector with a local preference, right-to-left Farsi workspace and original catalog values. Technical documentation and detailed warnings remain in English.
+
 ## 0.71.0 — URB inch-series tapered roller bearings
 
 - Added 67 cone/cup assemblies from URB v.15_2019, pp. 306–309. Eight flanged variants and one unrated assembly deferred; two implausible masses withheld. Total: 44,617 records.

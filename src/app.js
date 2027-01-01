@@ -18,7 +18,7 @@ function updateData(){records=[...built,...imports];$('recordCount').textContent
  setOptions('familyFilter',families,'All families');
  setOptions('s_family',families.filter(Bearing.familyType),'All eligible families');
  $('storageStatus').textContent=built.length.toLocaleString()+' bundled records · '+imports.length+' locally imported records · '+(storageOK?'Local storage available; browser storage settings may still clear data.':'Session only — browser storage failed or was unavailable. Export data before closing.')+storageWarning;$('dataOverview').innerHTML='<div class="metric-grid">'+distinct('brand').map(b=>metric(b,records.filter(r=>r.brand===b).length,'records')).join('')+'</div>';page=0;renderCatalog();invalidate('compareOut');invalidate('screenOut');}
-function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('selected',x.dataset.view===id));$('crumb').textContent=document.querySelector('[data-view="'+id+'"]').textContent.replace(/^\s*[^\w]+\s*/,'').trim();window.scrollTo(0,0);}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('selected',x.dataset.view===id));const heading=document.querySelector('#'+id+' h1');$('crumb').textContent=heading.dataset.englishTitle||heading.textContent;window.scrollTo(0,0);}
 document.querySelectorAll('[data-view]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.go)));
 $('print').onclick=()=>window.print();
@@ -58,7 +58,7 @@ function inspect(r){
   oneWay?'Use the manufacturer’s clutch selection method for torque, speed and service life.':
   'Life transfer requires a single bearing type (ball or roller).';
  $('detail').innerHTML='<div class="detail-brand">'+E(r.brand)+'</div><div class="detail-title">'+E(r.code)+'</div>'+
-  '<p class="muted">'+E(r.family)+' · '+E(r.status)+'</p>'+
+  '<p class="muted"><span class="localized-family">'+E(r.family)+'</span> · '+E(r.status)+'</p>'+
   '<div class="metric-list">'+metrics.map(x=>detailMetric(...x)).join('')+'</div>'+
   '<p class="source"><b>Source</b> '+source+(r.page?' · p. '+E(r.page):'')+
   (r.pdf_page?' (PDF p. '+E(r.pdf_page)+')':'')+(r.note?'<br>'+E(r.note):'')+'</p>'+

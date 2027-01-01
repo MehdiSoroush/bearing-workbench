@@ -53,3 +53,7 @@ Use mm for dimensions, kN for loads and ratings, rpm for speed, kg for catalog m
 Before selecting or replacing a bearing, confirm the current manufacturer specification and the machine’s fit, load, speed, temperature and lubrication requirements. The project is for education, research and engineering training. Obtain any permissions required to use, reproduce or redistribute manufacturer catalog data. See the [catalog references](docs/CATALOG_REFERENCES.md) and [calculation methods](docs/METHODS.md).
 
 For backup, retain the original exported CSV without editing it in a spreadsheet. The application preserves escaped text on direct reimport when the optional `bw_escaped_fields` column is present. If saved imports are damaged, valid records are recovered when possible and a recovery warning is shown; export the recovered records before closing.
+
+## Interface language
+
+Choose English, فارسی, Français, Deutsch, Español or 简体中文 using the selector at the top right. Language changes do not alter inputs, manufacturer records, numeric units or CSV output. The interface localization covers navigation and core controls; source notes, detailed warnings, charts and technical documentation remain in English.

@@ -9,8 +9,31 @@ const C=require('../src/catalog');const fs=require('node:fs');
  const page=await b.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve('dist/BearingWorkbench.html')).href);
- assert.equal(await page.locator('#recordCount').innerText(),'44,617');
+ assert.equal(await page.locator('#recordCount').innerText(),'44,624');
  assert.equal(await page.locator('#brandCount').innerText(),'16');
+ // Locale switching preserves canonical filter values and input state.
+ assert.deepEqual(await page.locator('#language option').evaluateAll(o=>o.map(x=>x.value)),['en','fa','fr','de','es','zh-CN']);
+ await page.locator('#familyFilter').selectOption('Tapered roller');
+ await page.locator('#search').fill('320');
+ for(const [lang,title] of [['fa','جستجوی کاتالوگ'],['fr','Explorateur de catalogue'],['de','Katalogsuche'],['es','Explorador de catálogos'],['zh-CN','目录查询'],['en','Catalog explorer']]){
+  await page.locator('#language').selectOption(lang);
+  assert.equal(await page.locator('html').getAttribute('lang'),lang);
+  assert.equal(await page.locator('html').getAttribute('dir'),lang==='fa'?'rtl':'ltr');
+  assert.equal(await page.locator('#catalog h1').innerText(),title);
+  assert.equal(await page.locator('#familyFilter').inputValue(),'Tapered roller');
+  assert.equal(await page.locator('#search').inputValue(),'320');
+  assert.equal(await page.locator('#recordCount').innerText(),'44,624');
+ }
+ await page.locator('#language').selectOption('fa');
+ await page.locator('[data-view="life"]').click();
+ assert.equal(await page.locator('#crumb').innerText(),'عمر نامی و بار');
+ await page.locator('#language').selectOption('fr');
+ await page.reload();assert.equal(await page.locator('#language').inputValue(),'fr');
+ assert.equal(await page.locator('#catalog h1').innerText(),'Explorateur de catalogue');
+ await page.locator('#language').selectOption('en');
+ await page.locator('[data-view="catalog"]').click();
+ await page.locator('#familyFilter').selectOption('');
+ await page.locator('#search').fill('');
  const records=C.importCSV(fs.readFileSync('dist/catalog.csv','utf8'),'').records;
  const matches=records.filter(r=>r.d===25&&r.D===52&&r.B===15).length;
  assert.equal(await page.locator('#familyCount').innerText(),'49');

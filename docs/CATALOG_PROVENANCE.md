@@ -559,3 +559,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB inch-series single-row tapered roller bearings, pages 306–309
 
 `data/urb_tapered_306_309.csv` adds 67 cone/cup assemblies (36 from page 306 and 31 from page 308; ratings, speed limits and masses on facing pages 307 and 309). Printed millimetre dimensions and overall mounting width T are retained; cone width B and cup width C are recorded in notes. Basic radial ratings are in kN; equivalent-load factors are not imported or inferred. Eight flanged variants are deferred: 72212/72487 R, 3982/3920 R, 594/592 R, 42381/42587 R, 780/772 R, 74525/74850 R, 74537/74850 R and 74550/74850 R. The 795/792 assembly is withheld because its facing-page rating row is blank. Printed masses for 567/563 (2.68 kg) and 663/653 (3.73 kg) exceed the nominal solid steel annular envelopes (2.43 and 3.69 kg); both mass fields are withheld pending manufacturer confirmation. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=306).
+
+## URB inch-series single-row tapered roller bearings, pages 310–311
+
+`data/urb_tapered_310_311.csv` adds seven cone/cup assemblies, 158.750–234.950 mm bore, with overall mounting width T and facing-page radial ratings, speed limits and masses. Two flanged variants (46780/46720 R and 8578/8520 R) are deferred because flange geometry cannot be represented in the existing schema.

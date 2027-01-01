@@ -129,6 +129,7 @@ def build_catalog():
         'urb_tapered_298_299.csv': {'URB'},
         'urb_tapered_302_305.csv': {'URB'},
         'urb_tapered_306_309.csv': {'URB'},
+        'urb_tapered_310_311.csv': {'URB'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
@@ -174,7 +175,7 @@ rows,alternate=build_catalog()
 seed='const SEED = '+json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 seed+='\nconst ALTERNATE = '+json.dumps(alternate,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 html=(src/'index.html').read_text(encoding='utf-8')
-for tag,content in {'STYLE':(src/'style.css').read_text(encoding='utf-8'), 'ENGINE':(src/'engine.js').read_text(encoding='utf-8'), 'CATALOG':(src/'catalog.js').read_text(encoding='utf-8'), 'REFERENCES':render_catalog_references(rows), 'SEED':seed, 'APP':(src/'app.js').read_text(encoding='utf-8')}.items():
+for tag,content in {'STYLE':(src/'style.css').read_text(encoding='utf-8'), 'ENGINE':(src/'engine.js').read_text(encoding='utf-8'), 'CATALOG':(src/'catalog.js').read_text(encoding='utf-8'), 'REFERENCES':render_catalog_references(rows), 'SEED':seed, 'APP':(src/'app.js').read_text(encoding='utf-8'), 'I18N':(src/'i18n.js').read_text(encoding='utf-8')}.items():
     html=html.replace('/*'+tag+'*/',content)
 (root/'dist').mkdir(exist_ok=True)
 (root/'dist/BearingWorkbench.html').write_text(html,encoding='utf-8',newline='\n')
