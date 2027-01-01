@@ -623,3 +623,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB spherical roller bearings, pages 376–379
 
 `data/urb_spherical_376_379.csv` adds 50 exact designations (25 on each rating page 376 and 378; lubricant-specific speeds and masses on facing pages 377 and 379). Published radial ratings are in kN. Published load factors e, Y1, Y2 and Y0 are reference notes only and are not automatically applied. Five designations retain their printed unspaced suffixes. The published e factor for 24140 CK30W33 (.14 versus .4 for CW33) is retained with a confirmation warning. All 50 published masses pass the nominal solid steel annular envelope screen. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=376).
+
+## URB spherical roller bearings, pages 380–383
+
+`data/urb_spherical_380_383.csv` adds 50 exact designations (25 on each rating page 380 and 382; lubricant-specific speeds and masses on facing pages 381 and 383). Published radial ratings are in kN. Published load factors e, Y1, Y2 and Y0 are reference notes only and are not automatically applied. The published oil speed limit of 759 rpm for 24060 MBK30W33 is retained with a confirmation warning. All 50 published masses pass the nominal solid steel annular envelope screen. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=380).

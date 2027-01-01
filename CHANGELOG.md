@@ -1,5 +1,9 @@
 # Version history
 
+## 0.88.0 — URB spherical roller bearings
+
+- Added 50 designations from URB v.15_2019, pp. 380–383. Published load factors retained as reference notes; one unusual oil speed flagged. Total: 45,424 records.
+
 ## 0.87.0 — URB spherical roller bearings
 
 - Added 50 designations from URB v.15_2019, pp. 376–379. Published load factors retained as reference notes; one differing e factor flagged. Total: 45,374 records.
