@@ -10,7 +10,7 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 Open `dist/BearingWorkbench.html` from the extracted release ZIP. The [user guide](USER_GUIDE.md) covers setup, a worked example and the catalog tools.
 
-The top-right language selector offers English, Farsi, French, German, Spanish and Simplified Chinese. English is the default. Navigation, core controls, all 49 bundled bearing-family labels and the vector chart headings and axes are localized. Common source-note sentences are translated in place with original wording available on hover; other source text, detailed warnings and documentation remain in English. Farsi uses right-to-left workspace text. The preference is retained locally when browser storage is available.
+The top-right language selector offers English, Farsi, French, German, Spanish and Simplified Chinese. English is the default. Navigation, core controls, all 49 bundled bearing-family labels and the vector chart headings and axes are localized. Common source-note sentences are translated in place with original wording available on hover. Methods & references calculation explanations, scope, headings and standards descriptions are localized; official source titles, other source notes and some detailed warnings remain in English. Farsi uses right-to-left workspace text. The preference is retained locally when browser storage is available. Print / Save PDF uses fixed-width, wrapping tables and repeated headers, with landscape paper for wide comparison, screening and lubrication views. Mathematical notation remains left-to-right in every locale.
 
 ## Engineering workspace
 

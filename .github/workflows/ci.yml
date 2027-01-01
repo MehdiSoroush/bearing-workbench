@@ -19,6 +19,8 @@ jobs:
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.test.js
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - run: node tests/print.test.js
   windows-build:
     runs-on: windows-latest
     steps:

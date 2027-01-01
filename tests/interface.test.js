@@ -63,3 +63,31 @@ test('Preliminary lubricant form and exclusion of unclassified source data',()=>
   assert.ok(dictionary.get(k)?.every(x=>x),k);
  }
 });
+
+test('Methods formulas use semantic indices, isolated direction and fully localized explanatory paragraphs',()=>{
+ const about=html.slice(html.indexOf('<section id="about"'),html.indexOf('</section>',html.indexOf('<section id="about"')));
+ assert.equal((about.match(/<div class="formula" dir="ltr">/g)||[]).length,15);
+ assert.match(about,/<i>L<\/i><sub>10<\/sub> = \(<i>C<\/i>\/<i>P<\/i>\)<sup><i>p<\/i><\/sup>/);
+ assert.match(about,/<i>P<\/i><sub>i<\/sub><sup><i>p<\/i><\/sup>/);
+ assert.match(about,/<i>ν<\/i><sub>1<\/sub> = 45000 <i>n<\/i><sup>−0\.83<\/sup>/);
+ assert.match(about,/<i>a<\/i><sub>ISO<\/sub>/);
+ for(const [,key] of about.matchAll(/<p(?: id="[^"]+")? class="localized-text">([^<]+)<\/p>/g)){
+  assert.ok(dictionary.get(key)?.every(x=>x&&x!==key),key);
+ }
+ for(const [,key] of about.matchAll(/<h[23]>([^<]+)<\/h[23]>/g)){
+  assert.ok(dictionary.get(key)?.every(x=>x),key);
+ }
+ for(const [,key] of fs.readFileSync('docs/CATALOG_REFERENCES.md','utf8').matchAll(/^## (.+)$/gm))assert.ok(dictionary.get(key)?.every(x=>x),key);
+ assert.doesNotMatch(about,/P_eq|n⁻|L₁₀h/);
+ assert.match(style,/\.formula sub,\.formula sup\{font-size:/);
+});
+test('Print overrides bound all visible tables, preserve row pagination and physically isolate RTL',()=>{
+ assert.match(style,/@page wide\{size:A4 landscape/);
+ assert.match(style,/html,html\[dir=rtl\],body,html\[dir=rtl\] body\{direction:ltr!important/);
+ assert.match(style,/html\[dir=rtl\] #workspace\{direction:rtl\}/);
+ assert.match(style,/table-layout:fixed!important;width:100%!important/);
+ assert.match(style,/white-space:normal!important;overflow-wrap:anywhere/);
+ assert.match(style,/table thead\{position:static;display:table-header-group\}/);
+ assert.match(source,/<span class="localized-text">exact boundary matches<\/span>/);
+ assert.match(source,/<span class="localized-text">screening matches<\/span>/);
+});

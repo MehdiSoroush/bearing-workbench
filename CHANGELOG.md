@@ -1,5 +1,12 @@
 # Version history
 
+## 0.99.0 — RTL printing and typeset methods
+
+- Introduced physical print-page geometry independent of workspace text direction, bounded wrapping tables, repeated headers and landscape paper for wide comparison, screening and lubrication views.
+- Retained numerical symbols and properly typeset subscripts, exponents and fractions in Methods & references; added documented equivalent-load, ideal frequency and lubricant-screening assumptions.
+- Localized calculation explanations, reference-section headings and comparison/screening counts in all five non-English locales. Official source titles and product identifiers remain unchanged.
+- Documented the extensible source-linked lubricant library. No calculation engine or bearing data changes.
+
 ## 0.98.0 — Lubricant viscosity screening and scope localization
 
 - Added bounded reference-viscosity estimation, two-point operating-temperature interpolation, and a source-linked reference library of 15 typical oil and grease products.

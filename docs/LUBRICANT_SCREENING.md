@@ -56,3 +56,7 @@ Product data reviewed 2027-01-01. Viscosities are kinematic in mm²/s at the two
 ## Limitations and verification
 
 Not modelled: EHL film thickness, pressure-viscosity, thermal balance, churning, starvation, sliding, high-speed grease behavior, viscosity under pressure/shear, oil supply, relubrication interval, contamination, additives, grease compatibility, seals, load, orientation or operating temperature limits. The speed factor is shown for separate OEM review. No automatic choice of grease versus oil. Obtain lubricant and equipment manufacturer approval before use on equipment. The manual viscosity / replenishment calculator remains unchanged.
+
+## Extending the reference library
+
+The current 15 example entries do not impose a product-count limit. A new source-linked entry in `src/engine.js` requires the exact manufacturer/product designation, one supported category, published grade or consistency class, typical kinematic viscosity at 40 and 100 °C (base oil for grease), a traceable manufacturer datasheet URL and an explicit EP classification only when supported by the product documentation. Add the corresponding row, source edition or review date and applicable limitations to this register. Validate the values against the bounded viscosity interpolation method and add category, source and numerical regression tests before release. Prefer verified equipment-specific product data to generic grade assumptions. For products not yet in the library, the confirmed custom-datasheet input can screen a single entry without changing the built-in database.
