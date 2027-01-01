@@ -1,5 +1,9 @@
 # Version history
 
+## 0.71.0 — URB inch-series tapered roller bearings
+
+- Added 67 cone/cup assemblies from URB v.15_2019, pp. 306–309. Eight flanged variants and one unrated assembly deferred; two implausible masses withheld. Total: 44,617 records.
+
 ## 0.70.0 — URB inch-series tapered roller bearings
 
 - Added 72 cone/cup assemblies from URB v.15_2019, pp. 302–305. Two conflicting cone-bore entries and two flanged variants deferred. Total: 44,550 records.

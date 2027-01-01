@@ -128,6 +128,7 @@ def build_catalog():
         'urb_tapered_294_297.csv': {'URB'},
         'urb_tapered_298_299.csv': {'URB'},
         'urb_tapered_302_305.csv': {'URB'},
+        'urb_tapered_306_309.csv': {'URB'},
     }
     for filename, brands in catalogs.items():
         for row in read_rows(root / 'data' / filename):
