@@ -10,6 +10,8 @@ Bearing Workbench is a portable engineering application for multi-manufacturer r
 
 Open `dist/BearingWorkbench.html` from the extracted release ZIP. The [user guide](USER_GUIDE.md) covers setup, a worked example and the catalog tools.
 
+The top-right language selector offers English, Farsi, French, German, Spanish and Simplified Chinese. English is the default. Navigation, core controls and selected family/result labels are localized; source notes, detailed warnings, charts and technical documentation remain in English. Farsi uses right-to-left workspace text. The preference is retained locally when browser storage is available.
+
 ## Engineering modules
 
 | Module | Capabilities |
@@ -25,7 +27,7 @@ Open `dist/BearingWorkbench.html` from the extracted release ZIP. The [user guid
 
 ## Catalog coverage
 
-The bundled dataset contains **44,617 unique manufacturer and designation combinations** across 16 brands and 49 bearing family labels.
+The bundled dataset contains **44,624 unique manufacturer and designation combinations** across 16 brands and 49 bearing family labels.
 
 | Manufacturer | Records |
 |---|---:|
@@ -44,9 +46,11 @@ The bundled dataset contains **44,617 unique manufacturer and designation combin
 | IKO | 639 |
 | INA | 854 |
 | THK | 195 |
-| URB | 2289 |
+| URB | 2296 |
 
 Catalogue expansion prioritizes common bearing families, useful alternatives and verifiable manufacturer data. New families and brands can be added through the documented CSV format. [Data schema](docs/DATA_SCHEMA.md)
+
+Version 0.72.0 adds seven large-bore inch-series tapered roller assemblies from URB pp. 310–311 and an offline six-language interface selector.
 
 Version 0.71.0 adds 67 inch-series single-row tapered roller cone/cup assemblies (53.975–139.700 mm bores). Eight flanged variants and one unrated assembly are deferred; two implausible masses are withheld. [URB catalogue, pp. 306–309](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=306)
 
