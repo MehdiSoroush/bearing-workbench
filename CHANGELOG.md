@@ -1,5 +1,9 @@
 # Version history
 
+## 0.73.0 — URB spherical roller bearings
+
+- Added 50 designations from URB v.15_2019, pp. 320–323. Withheld three implausible masses; published load factors retained as reference notes. Total: 44,674 records.
+
 ## 0.72.0 — URB tapered roller bearings and interface localization
 
 - Added seven cone/cup assemblies from URB v.15_2019, pp. 310–311. Two flanged variants deferred. Total: 44,624 records.
