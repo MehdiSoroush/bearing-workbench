@@ -647,3 +647,7 @@ The 2018 extraction lists 0.26 kg for both 22205 E and 22205 EK (printed p. 792)
 ## URB standard double-row cylindrical roller bearings, pages 272–279
 
 `data/urb_double_row_272_279.csv` adds all 102 printed NN30 and NNU49 designations (28 each on rating pages 272, 274 and 276; 18 on 278). Published radial ratings and lubricant-specific speeds are retained, with masses from facing pages. The lower published ratings for NN3048 and NNU4964 KMW33 relative to the preceding same-series sizes are flagged for confirmation, not adjusted. All 102 masses pass the nominal solid steel annular envelope screen. Nonstandard, multi-bearing sets and ringless configurations beginning on page 280 are deferred. This completes the selected URB catalogue scope, subject to documented exclusions and final audit. [Distributor-hosted catalogue](https://static.ticimax.cloud/79038/uploads/dosyalar/kataloglar/urb-rulman-katalogu.pdf#page=272).
+
+## URB double-direction thrust ball audit, pages 447 and 464–469
+
+`data/urb_thrust_audit_447_464_469.csv` resolves nine previously deferred designations by matching shaft bores against the series-specific mounting table on p. 447 and retaining the ratings, overall heights, speeds and masses from pp. 464–469. All nine masses pass the nominal steel annular envelope screen. The two conflicting 52205 rows remain excluded; the printed 52208 mass remains withheld. [Mounting table](https://www.urbgroup.com/wp-content/uploads/2024/11/urb-catalog.pdf#page=447).

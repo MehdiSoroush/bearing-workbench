@@ -1,4 +1,4 @@
-# Validation — v0.93.0
+# Validation — v0.94.0
 
 | Verification area | Scope |
 |---|---|
@@ -8,7 +8,7 @@
 | Browser smoke test | Offline initialization, search, dimensional comparison, rating life, duty cycles, screening, diagnostics, lubrication and CSV import |
 | Windows build | Compilation of the embedded-HTML launcher |
 
-The calculation and catalog suite contains 143 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 45,934 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
+The calculation and catalog suite contains 144 automated test groups. The original SKF CSV contains 3,911 unique identities. The normalized catalog contains 45,943 unique records and four additional alternate source observations. The build tests compare the normalized rows against the SKF numerical fields, each NTN, NSK, HR 1, BS004EN, B2100E-4, Timken, RKB, IKO, THK, ZKL, NKE and KRW catalog row in the repository, and all 25 non-SKF product records.
 
 The Schaeffler tests cover source volumes, printed page ranges, dimensional examples, speed classifications, mass omissions and the exclusion of combined bearings from single-exponent life screening. Browser tests exercise the disabled life control, dimensional comparison and restoration of life transfer when an eligible record is selected.
 
@@ -209,3 +209,5 @@ Version 0.91.0 adds 105 URB thrust ball records and preserves all previous 45,63
 Version 0.92.0 adds 93 URB thrust records and preserves all previous 45,739 records byte-for-byte. Checks cover source page counts, axial ratings, complete assembly heights, seven deferred designations, speed limits and mass plausibility. The multilingual interface is unchanged apart from version metadata.
 
 Version 0.93.0 adds 102 URB double-row cylindrical roller records and preserves all previous 45,832 records byte-for-byte. Checks cover source page counts, NN30 and NNU49 variants, radial ratings, lubricant-specific speeds, facing-page masses, flagged rating progressions and mass plausibility. The multilingual interface is unchanged apart from version metadata.
+
+Version 0.94.0 adds nine URB double-direction thrust ball records. Regression checks cover the exact previous catalogue prefix SHA-256, all nine numerical tuples, page references, axial rating basis, and nominal mass bounds.
