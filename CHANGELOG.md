@@ -1,5 +1,12 @@
 # Version history
 
+## 1.0.0 — Initial stable engineering release
+
+- Consolidated offline engineering workspace with 45,943 bearing records, 16 bearing manufacturers and 49 families.
+- Includes rating life, equivalent loads, duty cycles, candidate screening, defect-frequency markers and 97 source-linked lubricant products.
+- Includes six-language interface, vector charts, numbered tables and RTL-aware PDF printing.
+- Preserves catalogue and calculation engine from 0.99.1; educational and preliminary engineering scope remains unchanged.
+
 ## 0.99.1 — Multi-manufacturer lubricant screening
 - Expanded the separate lubricant reference library from 15 to 97 products, including 92 oils across six manufacturers and five SKF greases.
 - Added distinct turbine, HV/HVLP hydraulic and OEM-specified EP gear/bearing oil classes; added manufacturer names to grade shortlists and retained source links.

@@ -1,5 +1,7 @@
 # Bearing Workbench
 
+**Version 1.0.0**
+
 **Mehdi Soroush** | Rotating equipment engineering
 
 Bearing Workbench is a portable engineering application for multi-manufacturer rolling-bearing selection, catalog analysis, fatigue-rating calculations and condition-monitoring support. The application runs locally without a server or runtime dependencies beyond a web browser.
