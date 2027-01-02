@@ -1,5 +1,43 @@
 # Version history
 
+## 1.0.0 — Initial stable engineering release
+
+- Consolidated offline engineering workspace with 45,943 bearing records, 16 bearing manufacturers and 49 families.
+- Includes rating life, equivalent loads, duty cycles, candidate screening, defect-frequency markers and 97 source-linked lubricant products.
+- Includes six-language interface, vector charts, numbered tables and RTL-aware PDF printing.
+- Preserves catalogue and calculation engine from 0.99.1; educational and preliminary engineering scope remains unchanged.
+
+## 0.99.1 — Multi-manufacturer lubricant screening
+- Expanded the separate lubricant reference library from 15 to 97 products, including 92 oils across six manufacturers and five SKF greases.
+- Added distinct turbine, HV/HVLP hydraulic and OEM-specified EP gear/bearing oil classes; added manufacturer names to grade shortlists and retained source links.
+- Added explicit exploratory temperature extrapolation to 20–120 °C for circulating, turbine and hydraulic oils; ordinary screening remains 40–100 °C, with no extrapolated matches or results outside the numerical model range.
+- Preserved all 45,943 bearing catalogue records, offline runtime, formulas, existing grease/custom workflows and RTL PDF fixes.
+
+## 0.99.0 — RTL printing and typeset methods
+
+- Introduced physical print-page geometry independent of workspace text direction, bounded wrapping tables, repeated headers and landscape paper for wide comparison, screening and lubrication views.
+- Retained numerical symbols and properly typeset subscripts, exponents and fractions in Methods & references; added documented equivalent-load, ideal frequency and lubricant-screening assumptions.
+- Localized calculation explanations, reference-section headings and comparison/screening counts in all five non-English locales. Official source titles and product identifiers remain unchanged.
+- Documented the extensible source-linked lubricant library. No calculation engine or bearing data changes.
+
+## 0.98.0 — Lubricant viscosity screening and scope localization
+
+- Added bounded reference-viscosity estimation, two-point operating-temperature interpolation, and a source-linked reference library of 15 typical oil and grease products.
+- Separated circulating, OEM-specified hydraulic and grease/EP categories; enabled confirmed custom datasheet entries and reference overrides. Reported viscosity matches are not product approvals.
+- Applied requested Farsi navigation/heading wording and localized the complete scope and attribution paragraphs in all five non-English locales.
+- Preserved all bearing catalogue and prior manual lubrication functionality.
+
+## 0.97.0 — Numbered outputs, localization and vector diagnostics
+
+- Numbered filtered catalogue pages and comparison/screening result tables. Restored designation visibility during printing.
+- Localized all 49 bundled family labels and common exact source-note sentences while retaining canonical records and original note text.
+- Replaced raster life and frequency charts with SVG plots. Added color-keyed frequency descriptions and separate signature lanes, explicitly distinguishing markers from measured amplitudes.
+
+## 0.96.0 — Engineering workspace
+
+- Introduced grouped module navigation, a compact workspace, responsive catalogue layout, persistent desktop inspector, active-record highlighting, clear-filters control and navigation accessibility states.
+- Retained all existing calculation modules and the reviewed catalogue without numerical changes.
+
 ## 0.95.0 — Catalogue review safeguards
 
 - Preserved the source-normalized catalogue and generated a reviewed engineering view with 22 annotated observations. Withheld the implausible URB 72830CMA mass and anomalous LYC 306/22 lubricant-specific speeds pending confirmation.

@@ -15,9 +15,12 @@ jobs:
           python-version: '3.12'
       - run: node --test tests/engine.test.js
       - run: python build.py
+      - run: node --test tests/interface.test.js
       - run: npm install --no-save playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.test.js
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - run: node tests/print.test.js
   windows-build:
     runs-on: windows-latest
     steps:
@@ -40,3 +43,43 @@ jobs:
             dist/BearingWorkbench.html
             dist/catalog.csv
             dist/catalog_reviewed.csv
+
+  publish-v1:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Bearing Workbench v1.0.0'
+    needs: [verify, windows-build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: BearingWorkbench-Windows
+          path: release-build
+      - name: Assemble and verify release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -qx 'version: 1.0.0' CITATION.cff
+          printf '%s  %s\n' f341de3b3d3aa2898751fc7f63edde5d154a07412ec7011a68fbcd066fb9f3bc release-build/catalog.csv | sha256sum -c
+          printf '%s  %s\n' 40c81d8d17b0c43503fed4dc1057e703e1cf6e4113652dbff3595ab27d7715ae release-build/catalog_reviewed.csv | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/package"
+          git archive --prefix=Bearing_Workbench_v1.0.0/ HEAD | tar -xf - -C "$RUNNER_TEMP/package"
+          root="$RUNNER_TEMP/package/Bearing_Workbench_v1.0.0"
+          mkdir -p "$root/dist"
+          cp release-build/BearingWorkbench.exe release-build/BearingWorkbench.html release-build/catalog.csv release-build/catalog_reviewed.csv "$root/dist/"
+          cp "$root/dist/BearingWorkbench.html" "$root/launcher/BearingWorkbench.html"
+          cd "$RUNNER_TEMP/package"
+          zip -q -r "$GITHUB_WORKSPACE/Bearing_Workbench_v1.0.0.zip" Bearing_Workbench_v1.0.0
+          cd "$GITHUB_WORKSPACE"
+          unzip -tq Bearing_Workbench_v1.0.0.zip
+          sha256sum Bearing_Workbench_v1.0.0.zip > SHA256SUMS.txt
+      - name: Publish initial stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git ls-remote --tags origin refs/tags/v1.0.0)"
+          gh release create v1.0.0 Bearing_Workbench_v1.0.0.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Bearing Workbench v1.0.0" --notes "Initial stable offline engineering release. Includes 45,943 bearing records across 16 manufacturers and 49 families, 97 lubricant references, six interface languages, vector charts, and RTL-aware PDF export. Automated engine, browser, PDF and Windows build checks passed. For education, research and preliminary engineering screening; verify current OEM specifications and obtain required data permissions. Native Windows visual acceptance is not independently certified."

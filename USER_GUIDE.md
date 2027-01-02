@@ -8,6 +8,10 @@ Bearing Workbench supports bearing lookup, preliminary screening, fatigue calcul
 2. On Windows, double-click `Open Bearing Workbench.cmd`. On any platform, open `dist/BearingWorkbench.html` in a browser.
 3. Start in **Catalog explorer**. The app runs offline. Opening a manufacturer source link requires internet access.
 
+## Navigate the workspace
+
+Choose a module from the grouped navigation. On wide screens the catalogue inspector stays beside the results; on smaller screens it appears below the table. The highlighted row identifies the inspected bearing when it is on the current page. Use **Clear filters** to restore the full catalogue. Rows are numbered from the first matching record, continuing across pages; clearing or changing filters restarts the numbering.
+
 ## Find and check a bearing
 
 1. Search for the designation, including its suffix. Use **Manufacturer** and **Family** to narrow the results. Use **Bore d** when the bearing has an inner-ring bore.
@@ -48,7 +52,7 @@ Use mm for dimensions, kN for loads and ratings, rpm for speed, kg for catalog m
 1. In **Catalog management**, use **Download CSV template**. Match the header names and units in the [data schema](docs/DATA_SCHEMA.md).
 2. Choose a default manufacturer if your file has no brand column. Select the CSV, confirm your authorization, then select **Validate & import**. Review the reported errors and duplicates. Existing brand and designation pairs take precedence. Use decimal or scientific notation without units or thousands separators. Unrecognized family labels can be stored but are not eligible for automated rating life or screening.
 3. Use **Export results CSV** for the current catalog filter or **Export all records** for the workspace. Imported records use browser-local storage where available. Export an authorized backup before clearing imports, switching browsers or moving the app.
-4. Use **Print / Save PDF** for a copy of the active view. Keep the operating inputs, exact product designation and source edition with your results.
+4. Use **Print / Save PDF** for a copy of the active view. In the catalogue, this prints the current page of results with its row numbers and designations. Comparison prints every matching row; candidate screening prints the displayed candidates (up to 150). Wide comparison, screening and lubrication views request A4 landscape; other views request A4 portrait. If the print dialog overrides paper orientation, choose landscape for wide tables and use the preview to confirm all columns. Long source notes wrap and table headers repeat on subsequent pages. Farsi PDF retains right-to-left prose and left-to-right engineering table order. To retrieve all matching data, use Export results CSV. Keep the operating inputs, exact product designation and source edition with your results.
 
 Before selecting or replacing a bearing, confirm the current manufacturer specification and the machine’s fit, load, speed, temperature and lubrication requirements. The project is for education, research and engineering training. Obtain any permissions required to use, reproduce or redistribute manufacturer catalog data. See the [catalog references](docs/CATALOG_REFERENCES.md) and [calculation methods](docs/METHODS.md).
 
@@ -56,4 +60,19 @@ For backup, retain the original exported CSV without editing it in a spreadsheet
 
 ## Interface language
 
-Choose English, فارسی, Français, Deutsch, Español or 简体中文 using the selector at the top right. Language changes do not alter inputs, manufacturer records, numeric units or CSV output. The interface localization covers navigation and core controls; source notes, detailed warnings, charts and technical documentation remain in English.
+Choose English, فارسی, Français, Deutsch, Español or 简体中文 using the selector at the top right. Language changes do not alter inputs, manufacturer records, numeric units or CSV output. The interface localization covers navigation, core controls, all 49 bundled family labels, chart labels and common note sentences. In comparison, Variant / source note records configuration, rating basis and source-specific cautions. It does not decode arbitrary suffixes. Common notes are translated; hover over a note segment to read the original. Unknown or complex notes, detailed warnings and documentation retain the original wording.
+
+### Reading frequency markers
+
+1× identifies shaft rotation; FTF identifies cage circulation; BPFO and BPFI identify rolling-element pass frequencies at the outer and inner race; BSF is rolling-element spin frequency. 2×BSF is a possible rolling-element defect impact frequency. Each signature has a corresponding colored lane; a tall marker is the fundamental and a short marker is an integer harmonic. Separate lanes retain coincident marker visibility. These are ideal frequencies, not an FFT or measured vibration amplitude.
+
+### Lubricant candidate screening
+
+1. Open **Lubrication** or transfer dimensions from a reviewed catalogue bearing. Confirm the OEM lubricant category, bore, outside diameter, operating speed and temperature.
+2. If the OEM provides the required operating reference viscosity, enter that value as the override. Otherwise the bounded reference-viscosity equation is used.
+3. For a locally available product, enter both typical kinematic viscosities at 40 and 100 °C from its data sheet; for grease use the base oil values. Confirm that the datasheet establishes the selected category (including EP when required).
+4. Select **Screen lubricant candidates**. Candidate rows are classified by κ < 1, 1 ≤ κ ≤ 4 or κ > 4. Open the source link to check the exact product. The bundled 97-product reference library is extensible; an additional product requires verified datasheet values at both temperatures, an applicable OEM category, the published grade/class and a traceable source. Use the custom entry to assess a product not yet included in the library. ISO VG indicates viscosity at 40 °C; NLGI is grease consistency and is never inferred from base-oil viscosity.
+5. For circulating, turbine or hydraulic oil only, optionally enable exploratory estimates from 20–120 °C. Outside 40–100 °C the outputs are extrapolated and clearly marked as indicative; values outside the numerical model range are not reported. These are not verified temperature limits or qualified matches. Gear oils and greases remain limited to 40–100 °C in this screen.
+6. Verify OEM approval, service temperatures, speed/load limits, grease compatibility, thickener, additives, materials and relubrication before real machine use. The standalone manual calculator remains available below for known operating/reference viscosity or replenishment estimates.
+
+Example: d=25 mm, D=52 mm, n=1500 rpm, T=65 °C, circulating oil gives ν₁≈18.7256 mm²/s. The ordinary circulating-oil screen includes VG 68 and VG 100 candidates from Mobil, Shell and FUCHS, plus VG 150 and VG 220 Shell examples. Results depend on actual published viscosity pairs, not just nominal grades. This is a viscosity-only comparison under illustrative conditions.
